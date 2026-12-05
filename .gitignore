@@ -139,6 +139,6 @@ crashlytics-build.properties
 
 .idea/
 .DS_Store
-# Import these third-party packages locally. Their source redistribution rights are unverified.
+# Import MINIMO locally. Only tracked ZENRIN map dependencies are distributed.
 /Assets/Minimo/
 /Assets/ZRNAssets/
