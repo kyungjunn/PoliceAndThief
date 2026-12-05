@@ -126,9 +126,12 @@ namespace CatchMe
             if (!IsSpawned || !IsOwner || !view) return;
             if (round.State.Value == Phase.Waiting)
             {
-                var target = transform.position + Vector3.up * .95f;
-                view.transform.position = target + new Vector3(.65f, .22f, 3.4f);
-                view.transform.LookAt(target);
+                var first = RoundController.LobbyPosition(0);
+                var last = RoundController.LobbyPosition((ulong)(round.config.capacity - 1));
+                var target = (first + last) * .5f + Vector3.up * .72f;
+                float halfHeight = Mathf.Max(1.52f, (Mathf.Abs(last.x - first.x) * .5f + 1) / view.aspect);
+                float lobbyDistance = halfHeight / Mathf.Tan(view.fieldOfView * .5f * Mathf.Deg2Rad);
+                view.transform.SetPositionAndRotation(target + Vector3.forward * lobbyDistance, Quaternion.Euler(0, 180, 0));
                 return;
             }
             if (!InRound) return;

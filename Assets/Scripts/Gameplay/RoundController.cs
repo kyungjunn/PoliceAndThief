@@ -75,6 +75,12 @@ namespace CatchMe
             switch (State.Value)
             {
                 case Phase.Waiting:
+                    for (int i = 0; i < players.Length; i++)
+                    {
+                        var slot = LobbyPosition((ulong)i);
+                        if ((players[i].transform.position - slot).sqrMagnitude > .001f)
+                            players[i].Relocate(slot);
+                    }
                     if (players.Length == config.capacity && players.All(p => p.Ready.Value))
                     {
                         State.Value = Phase.Loading;
@@ -297,7 +303,7 @@ namespace CatchMe
             Debug.Log($"[Classic] Round {RoundId.Value} ended: {outcome}.");
         }
 
-        public static Vector3 LobbyPosition(ulong owner) => new Vector3((float)owner * 5f, 0, -65);
+        public static Vector3 LobbyPosition(ulong owner) => new Vector3(-(float)owner * 1.65f, 0, -65);
 
         public void ReturnToLobby()
         {
