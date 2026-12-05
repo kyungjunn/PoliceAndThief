@@ -1,0 +1,65 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e701e3ddb4c474a6a9aceab78a66b567, type: 3}
+  m_Name: Amber
+  m_EditorClassIdentifier: Assembly-CSharp::CatchMe.CostumePreset
+  id: 22
+  displayName: Amber
+  parts:
+  - slot: 11
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.93, g: 0.61, b: 0.19, a: 1}
+  - slot: 2
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.93, g: 0.61, b: 0.19, a: 1}
+  - slot: 3
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.93, g: 0.61, b: 0.19, a: 1}
+  - slot: 0
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.93, g: 0.61, b: 0.19, a: 1}
+  - slot: 1
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.93, g: 0.61, b: 0.19, a: 1}
+  - slot: 6
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.35, g: 0.21, b: 0.17, a: 1}
+  - slot: 7
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.35, g: 0.21, b: 0.17, a: 1}
+  - slot: 8
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.35, g: 0.21, b: 0.17, a: 1}
+  - slot: 9
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.14, g: 0.17, b: 0.21, a: 1}
+  - slot: 10
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.14, g: 0.17, b: 0.21, a: 1}
+  - slot: 4
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.29, g: 0.31, b: 0.34, a: 1}
+  - slot: 5
+    swapMesh: 0
+    variantIndex: 0
+    color: {r: 0.29, g: 0.31, b: 0.34, a: 1}

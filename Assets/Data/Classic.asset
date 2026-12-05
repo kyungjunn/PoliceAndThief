@@ -1,0 +1,35 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 584efc72908af49989969704fc0de1f0, type: 3}
+  m_Name: Classic
+  m_EditorClassIdentifier: Assembly-CSharp::CatchMe.RoundConfig
+  capacity: 4
+  preparationSeconds: 10
+  matchSeconds: 180
+  policeSpeed: 6.2
+  thiefSpeed: 5.5
+  sprintSpeed: 7.5
+  staminaMax: 100
+  staminaDrain: 25
+  staminaRegen: 20
+  regenDelay: 1
+  dashDistance: 3
+  dashSeconds: 0.25
+  dashCooldown: 12
+  arrestRange: 1.6
+  arrestHalfAngle: 50
+  arrestCooldown: 2.5
+  jailIntakeRange: 2.25
+  rescueRange: 1.5
+  rescueTime: 3
+  rescueCooldown: 20
+  protection: 5
