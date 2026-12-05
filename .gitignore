@@ -136,3 +136,9 @@ crashlytics-build.properties
 
 # Auto-generated cache in Assets folder
 /[Aa]ssets/[Ss]ceneDependencyCache*
+
+.idea/
+.DS_Store
+# Import these third-party packages locally. Their source redistribution rights are unverified.
+/Assets/Minimo/
+/Assets/ZRNAssets/
