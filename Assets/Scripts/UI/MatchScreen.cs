@@ -13,7 +13,7 @@ namespace CatchMe
             var net = session.manager;
             var round = session.round;
             GUILayout.BeginArea(HudArea, GUI.skin.box);
-            GUILayout.Label("CATCH ME!   /   CLASSIC");
+            GUILayout.Label("ThiefTag   /   CLASSIC");
             if (!net.IsListening)
             {
                 GUILayout.Label("Direct connection   ·   UDP 7777");

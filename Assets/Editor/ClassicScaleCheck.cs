@@ -12,7 +12,7 @@ public static class ClassicScaleCheck
 {
     const string ArenaPath = "Assets/Scenes/Classic_Blockout.unity";
 
-    [MenuItem("Tools/Catch Me/Check classic map scale")]
+    [MenuItem("Tools/ThiefTag/Check classic map scale")]
     public static void CheckMap() => Debug.Log(MeasureRoutes());
 
     public static string MeasureRoutes()
