@@ -5,7 +5,7 @@ namespace CatchMe
     public enum Phase : byte { Waiting, Loading, Preparing, Playing, Finished }
     public enum Outcome : byte { None, AllThievesCaughtOrLeft, TimeExpired, PoliceLeft }
 
-    [CreateAssetMenu(menuName = "Catch Me/Classic rules")]
+    [CreateAssetMenu(menuName = "ThiefTag/Classic rules")]
     public class RoundConfig : ScriptableObject
     {
         public int capacity = 4, preparationSeconds = 10, matchSeconds = 180;

@@ -3,7 +3,7 @@ using Slot = MinimoCharacterCustomizer.PartSlot;
 
 namespace CatchMe
 {
-    [CreateAssetMenu(menuName = "Catch Me/MINIMO costume")]
+    [CreateAssetMenu(menuName = "ThiefTag/MINIMO costume")]
     public class CostumePreset : ScriptableObject
     {
         [System.Serializable]
