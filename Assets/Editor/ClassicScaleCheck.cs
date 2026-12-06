@@ -30,7 +30,7 @@ public static class ClassicScaleCheck
                 if (root.TryGetComponent(out arena)) break;
             if (!arena) throw new InvalidOperationException("Missing ClassicArena.");
             var rules = AssetDatabase.LoadAssetAtPath<RoundConfig>("Assets/Data/Classic.asset");
-            var capsule = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/BasePlayer.prefab").GetComponent<CharacterController>();
+            var capsule = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Players/BasePlayer.prefab").GetComponent<CharacterController>();
             var settings = NavMesh.GetSettingsByIndex(0);
             settings.agentRadius = capsule.radius;
             settings.agentHeight = capsule.height;

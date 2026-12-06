@@ -315,7 +315,7 @@ docs/
 
 ### 13.4 적용 결과
 
-[BasePlayer](../Assets/Prefabs/BasePlayer.prefab)는 로비 플레이어이며 [PolicePlayer](../Assets/Prefabs/PolicePlayer.prefab)와 [ThiefPlayer](../Assets/Prefabs/ThiefPlayer.prefab)가 공통 동작을 상속한다. 기본 복장과 공통 의상은 [Costumes](../Assets/Data/Costumes)에 있다. 코스튬 선택은 한 방의 로비·경기·재경기 사이에 유지된다. 아래 이미지는 두 역할의 기본 복장을 Unity에서 렌더링한 결과다.
+[BasePlayer](../Assets/Prefabs/Players/BasePlayer.prefab)는 로비 플레이어이며 [PolicePlayer](../Assets/Prefabs/Players/PolicePlayer.prefab)와 [ThiefPlayer](../Assets/Prefabs/Players/ThiefPlayer.prefab)가 공통 동작을 상속한다. 기본 복장과 공통 의상은 [Costumes](../Assets/Data/Costumes)에 있다. 코스튬 선택은 한 방의 로비·경기·재경기 사이에 유지된다. 아래 이미지는 두 역할의 기본 복장을 Unity에서 렌더링한 결과다.
 
 ![경찰 기본 제복과 도둑 기본 복장](references/ClassicRoleOutfits.png)
 
