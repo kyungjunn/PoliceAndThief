@@ -14,4 +14,10 @@ Unity 6000.3.10f1에서 프로젝트를 엽니다. 새로 복제했다면 MINIMO
 
 `Assets/Prefabs/UI/Canvases`의 `IntroCanvas`, `TeamLobbyCanvas`, `MainCanvas`를 Prefab Mode에서 열어 각 화면의 배치를 편집할 수 있습니다. 세 캔버스 모두 Screen Space – Overlay와 1920×1080 기준 해상도를 사용합니다. 인트로와 로비의 카메라는 고정되어 있고 경기의 독립된 `Chase Camera`가 로컬 플레이어를 따라갑니다.
 
+## 프리팹
+
+- `UI/Canvases`에는 화면별 캔버스, `UI/Controls`에는 버튼과 주소 입력칸, `UI/Panels`에는 배경과 슬롯 등 공통 UI를 둡니다.
+- `Players`에는 `BasePlayer`와 경찰·도둑 Variant를 둡니다.
+- `Gameplay`에는 구출 장치와 감옥 창살, `Environment`에는 도로 표시와 공원 소품을 둡니다.
+
 [게임 기획서](docs/GameDesign.md)
