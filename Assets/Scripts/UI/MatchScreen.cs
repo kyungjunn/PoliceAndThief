@@ -9,8 +9,8 @@ namespace CatchMe
     public class MatchScreen : MonoBehaviour
     {
         public InputField address;
-        public Text notice, heading, readyLabel, role, timer, team, hint, skill, outcome, totals;
-        public Text[] seats;
+        public Text notice, heading, readyLabel, role, timer, hint, skill, outcome, totals, personalTotals;
+        public Text[] seats, seatStates, thiefNames, thiefStates;
         public Button[] costumes;
         public GameObject hud, results, resume, leave, rematch;
         SessionConnector session;
@@ -52,7 +52,11 @@ namespace CatchMe
             {
                 heading.text = $"팀 대기실   {roster.Length} / {round.config.capacity}";
                 for (int i = 0; i < seats.Length; i++)
-                    seats[i].text = i < roster.Length ? $"플레이어 {roster[i].OwnerClientId + 1}{(roster[i] == p ? " · 나" : "")}\n{(roster[i].Ready.Value ? "준비 완료" : "대기")}" : "빈 자리";
+                {
+                    var occupant = i < roster.Length ? roster[i] : null;
+                    seats[i].text = occupant ? $"플레이어 {occupant.OwnerClientId + 1}{(occupant == p ? " · 나" : "")}" : "빈 자리";
+                    seatStates[i].text = occupant ? (occupant.Ready.Value ? "준비 완료" : "대기") : "";
+                }
                 readyLabel.text = p.Ready.Value ? "준비 취소" : "준비하기";
                 var w = p.GetComponent<PlayerWardrobe>();
                 for (int i = 0; i < costumes.Length; i++)
@@ -65,7 +69,8 @@ namespace CatchMe
             if (done)
             {
                 outcome.text = round.Result.Value switch { Outcome.TimeExpired => "도둑 승리 · 시간 만료", Outcome.AllThievesCaughtOrLeft => "경찰 승리 · 전원 수감 또는 이탈", _ => "무효 경기 · 경찰 이탈" };
-                totals.text = $"팀 체포 {round.TotalArrests.Value} · 구출 {round.TotalRescues.Value}\n내 체포 {p.Arrests.Value} · 구출 {p.Rescues.Value}";
+                totals.text = $"팀 체포 {round.TotalArrests.Value} · 구출 {round.TotalRescues.Value}";
+                personalTotals.text = $"내 체포 {p.Arrests.Value} · 구출 {p.Rescues.Value}";
                 rematch.SetActive(session.manager.IsHost);
                 return;
             }
@@ -74,7 +79,19 @@ namespace CatchMe
             int sec = Mathf.Max(0, Mathf.CeilToInt((float)(round.Deadline.Value - now)));
             timer.text = $"{(round.State.Value == Phase.Preparing ? "준비 " : "")}{sec/60:00}:{sec%60:00}";
             role.text = (p.Police.Value ? "경찰" : "도둑") + (p.IsCarrying || p.Dragged.Value ? " · 호송 중" : p.Captured.Value ? " · 수감 중" : "");
-            team.text = string.Join("\n", Array.ConvertAll(Array.FindAll(roster, t => !t.Police.Value), t => $"도둑 {t.OwnerClientId+1}   {(t.Captured.Value ? "수감" : t.Dragged.Value ? "호송 중" : "자유")}"));
+            int row = 0;
+            foreach (var thief in roster)
+            {
+                if (thief.Police.Value || row >= thiefNames.Length) continue;
+                thiefNames[row].text = $"도둑 {thief.OwnerClientId + 1}";
+                thiefStates[row].text = thief.Captured.Value ? "수감" : thief.Dragged.Value ? "호송 중" : "자유";
+                row++;
+            }
+            for (; row < thiefNames.Length; row++)
+            {
+                thiefNames[row].text = "";
+                thiefStates[row].text = "";
+            }
             skill.text = p.Police.Value ? "좌클릭  체포" : $"체력 {p.Stamina.Value:0} · Q 대시";
             if (p.SkillReady.Value > now) skill.text += $"   {Math.Ceiling(p.SkillReady.Value-now)}초";
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
