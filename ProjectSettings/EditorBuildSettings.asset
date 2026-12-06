@@ -9,11 +9,14 @@ EditorBuildSettings:
     path: Assets/Scenes/Bootstrap.unity
     guid: 2391938c88f5b43f9bb57af5a37cf33d
   - enabled: 1
+    path: Assets/Scenes/Intro.unity
+    guid: 9b8295e6229f3443b871a08fd5799831
+  - enabled: 1
+    path: Assets/Scenes/TeamLobby.unity
+    guid: a9ecb150d805542c99c5ab4a34708c78
+  - enabled: 1
     path: Assets/Scenes/Classic_Blockout.unity
     guid: 459b9da77d0ce4848a4db9c1c132a6aa
-  - enabled: 1
-    path: Assets/Scenes/SampleScene.unity
-    guid: 99c9720ab356a0642a771bea13969a05
   m_configObjects:
     com.unity.input.settings.actions: {fileID: -944628639613478452, guid: 052faaac586de48259a63d0c4782560b, type: 3}
   m_UseUCBPForAssetBundles: 0

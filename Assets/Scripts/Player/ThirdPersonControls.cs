@@ -24,7 +24,7 @@ namespace CatchMe
             if (!IsOwner) return;
             round = FindFirstObjectByType<RoundController>();
             player = GetComponent<ChasePlayer>();
-            view = Camera.main;
+
             controls = bindings.FindActionMap("Player", true).Clone();
             move = controls["Move"];
             look = controls["Look"];
@@ -92,7 +92,7 @@ namespace CatchMe
                 var mouse = Mouse.current;
                 // Leave the HUD buttons usable while the cursor is released.
                 if (mouse != null && mouse.leftButton.wasPressedThisFrame &&
-                    !MatchScreen.HudArea.Contains(new Vector2(mouse.position.x.ReadValue(), Screen.height - mouse.position.y.ReadValue())))
+                    !(UnityEngine.EventSystems.EventSystem.current && UnityEngine.EventSystems.EventSystem.current.IsPointerOverGameObject()))
                 {
                     ResumeInput();
                 }
@@ -123,18 +123,13 @@ namespace CatchMe
 
         void LateUpdate()
         {
-            if (!IsSpawned || !IsOwner || !view) return;
-            if (round.State.Value == Phase.Waiting)
+            if (!IsSpawned || !IsOwner || !InRound) return;
+            if (!view)
             {
-                var first = RoundController.LobbyPosition(0);
-                var last = RoundController.LobbyPosition((ulong)(round.config.capacity - 1));
-                var target = (first + last) * .5f + Vector3.up * .72f;
-                float halfHeight = Mathf.Max(1.52f, (Mathf.Abs(last.x - first.x) * .5f + 1) / view.aspect);
-                float lobbyDistance = halfHeight / Mathf.Tan(view.fieldOfView * .5f * Mathf.Deg2Rad);
-                view.transform.SetPositionAndRotation(target + Vector3.forward * lobbyDistance, Quaternion.Euler(0, 180, 0));
-                return;
+                var arena = FindFirstObjectByType<ClassicArena>();
+                if (!arena || !arena.chaseCamera) return;
+                view = arena.chaseCamera;
             }
-            if (!InRound) return;
             var pivot = transform.position + Vector3.up * 1.45f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = rotation * Vector3.back;

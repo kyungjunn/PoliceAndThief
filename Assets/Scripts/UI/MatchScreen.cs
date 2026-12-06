@@ -1,223 +1,96 @@
-using System;
 using UnityEngine;
+using UnityEngine.UI;
+using System;
+using System.Collections;
+using UnityEngine.SceneManagement;
 
 namespace CatchMe
 {
-    [DefaultExecutionOrder(100)]
     public class MatchScreen : MonoBehaviour
     {
-        public SessionConnector session;
-        static readonly Color Ink = new Color32(21, 40, 53, 249);
-        static readonly Color Slate = new Color32(58, 80, 94, 255);
-        static readonly Color Mint = new Color32(123, 247, 175, 255);
-        static readonly Color Cream = new Color32(255, 247, 224, 255);
-        Texture2D street;
-        SpriteRenderer lobbyBackdrop;
-        Sprite lobbySprite;
-        Font font;
-        GUIStyle label, button, field;
+        public InputField address;
+        public Text notice, heading, readyLabel, role, timer, team, hint, skill, outcome, totals;
+        public Text[] seats;
+        public Button[] costumes;
+        public GameObject hud, results, resume, leave, rematch;
+        SessionConnector session;
         ClassicArena arena;
-        string address = "127.0.0.1";
-        float Width => Screen.width / Scale;
-        float Height => Screen.height / Scale;
-        static float Scale => Mathf.Min(Screen.width / 1280f, Screen.height / 720f);
-        public static Rect HudArea => new(16 * Scale, Screen.height - 86 * Scale, 360 * Scale, 76 * Scale);
-
-        void Awake()
+        ChasePlayer Local => session?.manager.LocalClient?.PlayerObject?.GetComponent<ChasePlayer>();
+        IEnumerator Start()
         {
-            street = Resources.Load<Texture2D>("ThiefTagStreet");
-            font = Font.CreateDynamicFontFromOSFont(new[] { "Apple SD Gothic Neo", "Malgun Gothic", "Noto Sans CJK KR", "Arial" }, 24);
-        }
-
-        void OnDestroy()
-        {
-            if (font) Destroy(font);
-            if (lobbySprite) Destroy(lobbySprite);
-            if (lobbyBackdrop) Destroy(lobbyBackdrop.gameObject);
-        }
-
-        void LateUpdate()
-        {
-            bool waiting = session.manager.IsListening && session.round.IsSpawned && session.round.State.Value == Phase.Waiting;
-            if (!waiting)
+            session = FindFirstObjectByType<SessionConnector>();
+            if (!session && address)
             {
-                if (lobbyBackdrop) lobbyBackdrop.enabled = false;
-                return;
+                yield return SceneManager.LoadSceneAsync("Bootstrap", LoadSceneMode.Additive);
+                session = FindFirstObjectByType<SessionConnector>();
             }
-            var cam = Camera.main;
-            if (!cam) return;
-            if (!lobbyBackdrop)
-            {
-                var art = Resources.Load<Texture2D>("ThiefTagLobby");
-                if (!art) return;
-                lobbySprite = Sprite.Create(art, new Rect(0, 0, art.width, art.height), new Vector2(.5f, .5f), 100);
-                lobbyBackdrop = new GameObject("Lobby street backdrop").AddComponent<SpriteRenderer>();
-                lobbyBackdrop.sprite = lobbySprite;
-                lobbyBackdrop.transform.SetParent(cam.transform, false);
-                lobbyBackdrop.transform.localPosition = Vector3.forward * 30;
-            }
-            lobbyBackdrop.enabled = true;
-            float height = 60 * Mathf.Tan(cam.fieldOfView * .5f * Mathf.Deg2Rad);
-            var size = lobbySprite.bounds.size;
-            float scale = Mathf.Max(height / size.y, height * cam.aspect / size.x);
-            lobbyBackdrop.transform.localScale = Vector3.one * scale;
         }
-
-        void OnGUI()
+        public void Host() { if (session) session.Connect(true, "127.0.0.1"); }
+        public void Join() { if (session) session.Connect(false, address.text.Trim()); }
+        public void Leave() => session.Leave();
+        public void Ready() { var p = Local; if (p) p.ReadyRpc(!p.Ready.Value); }
+        public void Costume(int index)
         {
-            if (Screen.width < 1 || Screen.height < 1) return;
-            label ??= new GUIStyle(GUI.skin.label) { font = font, padding = new RectOffset() };
-            button ??= new GUIStyle(GUIStyle.none) { font = font, fontSize = 23, fontStyle = FontStyle.Bold, alignment = TextAnchor.MiddleCenter };
-            field ??= new GUIStyle(GUI.skin.textField) { font = font, fontSize = 24, alignment = TextAnchor.MiddleLeft, padding = new RectOffset(14, 10, 4, 4) };
-            var old = GUI.matrix;
-            GUI.matrix = Matrix4x4.Scale(new Vector3(Scale, Scale, 1));
-            try { Draw(); }
-            finally { GUI.matrix = old; }
+            var player = Local;
+            if (!player || player.Ready.Value) return;
+            var w = player.GetComponent<PlayerWardrobe>();
+            if (index == 0 || index <= w.choices.Length) w.SelectRpc(index == 0 ? 0 : w.choices[index - 1].id);
         }
+        public void Resume() => Local.GetComponent<ThirdPersonControls>().ResumeInput();
+        public void Rematch() => session.round.ReturnToLobby();
 
-        void Draw()
+        void Update()
         {
-            var net = session.manager;
+            if (!session) return;
+            if (notice) { notice.text = session.Notice ?? ""; return; }
             var round = session.round;
-            if (!net.IsListening) { StartScreen(); return; }
-            var local = net.LocalClient?.PlayerObject?.GetComponent<ChasePlayer>();
-            if (!local || !round.IsSpawned || round.State.Value == Phase.Loading)
+            if (!round.IsSpawned || !session.manager.IsConnectedClient) return;
+            var p = Local;
+            if (!p) return;
+            var roster = round.Roster();
+            if (heading)
             {
-                Panel(new Rect(Width / 2 - 160, Height / 2 - 50, 320, 100), Ink);
-                Text(new Rect(Width / 2 - 160, Height / 2 - 50, 320, 50), "경기장 연결 중…", 25);
-                if (Button(new Rect(Width / 2 - 65, Height / 2, 130, 40), "나가기")) session.Leave();
+                heading.text = $"팀 대기실   {roster.Length} / {round.config.capacity}";
+                for (int i = 0; i < seats.Length; i++)
+                    seats[i].text = i < roster.Length ? $"플레이어 {roster[i].OwnerClientId + 1}{(roster[i] == p ? " · 나" : "")}\n{(roster[i].Ready.Value ? "준비 완료" : "대기")}" : "빈 자리";
+                readyLabel.text = p.Ready.Value ? "준비 취소" : "준비하기";
+                var w = p.GetComponent<PlayerWardrobe>();
+                for (int i = 0; i < costumes.Length; i++)
+                    costumes[i].interactable = !p.Ready.Value && (i == 0 || i <= w.choices.Length) &&
+                        w.Selection.Value != (i == 0 ? 0 : w.choices[i-1].id);
                 return;
             }
-            switch (round.State.Value)
+            bool done = round.State.Value == Phase.Finished;
+            hud.SetActive(!done); results.SetActive(done);
+            if (done)
             {
-                case Phase.Waiting: Lobby(local, round); break;
-                case Phase.Finished: Results(local, round); break;
-                default: Match(local, round, net.ServerTime.Time); break;
+                outcome.text = round.Result.Value switch { Outcome.TimeExpired => "도둑 승리 · 시간 만료", Outcome.AllThievesCaughtOrLeft => "경찰 승리 · 전원 수감 또는 이탈", _ => "무효 경기 · 경찰 이탈" };
+                totals.text = $"팀 체포 {round.TotalArrests.Value} · 구출 {round.TotalRescues.Value}\n내 체포 {p.Arrests.Value} · 구출 {p.Rescues.Value}";
+                rematch.SetActive(session.manager.IsHost);
+                return;
             }
-        }
-
-        static void Panel(Rect rect, Color color)
-        {
-            GUI.DrawTexture(rect, Texture2D.whiteTexture, ScaleMode.StretchToFill, true, 0, color, 0, 8);
-        }
-
-        void Text(Rect rect, string value, int size, bool left = false, Color? color = null)
-        {
-            label.fontSize = size;
-            label.fontStyle = FontStyle.Bold;
-            label.alignment = left ? TextAnchor.MiddleLeft : TextAnchor.MiddleCenter;
-            label.normal.textColor = color ?? Cream;
-            GUI.Label(rect, value, label);
-        }
-
-        bool Button(Rect rect, string value, bool primary = false)
-        {
-            Color bg = primary ? Mint : Slate;
-            if (rect.Contains(Event.current.mousePosition) && GUI.enabled) bg = Color.Lerp(bg, Color.white, .13f);
-            Panel(rect, bg);
-            button.normal.textColor = button.hover.textColor = button.active.textColor = primary ? Ink : Cream;
-            return GUI.Button(rect, value, button);
-        }
-
-        void StartScreen()
-        {
-            if (street) GUI.DrawTexture(new Rect(0, 0, Width, Height), street, ScaleMode.ScaleAndCrop);
-            float w = Mathf.Clamp(Width * .31f, 380, 500);
-            Panel(new Rect(-8, -8, w + 8, Height + 16), Ink);
-            float x = 32, y = Height / 2 - 275, inner = w - 64;
-            Text(new Rect(x, y, inner, 104), "ThiefTag", 72, true);
-            Panel(new Rect(x, y + 106, 66, 7), Mint);
-            Text(new Rect(x, y + 130, inner, 48), "클래식  ·  4인", 26, true);
-            if (Button(new Rect(x, y + 220, inner, 65), "방 만들기", true)) session.Connect(true, "127.0.0.1");
-            Text(new Rect(x, y + 310, inner, 35), "호스트 IP", 20, true);
-            address = GUI.TextField(new Rect(x, y + 350, inner, 54), address, 45, field);
-            if (Button(new Rect(x, y + 422, inner, 60), "방 참가")) session.Connect(false, address.Trim());
-            Text(new Rect(x, y + 494, inner, 64), session.Notice ?? "", 16, true);
-        }
-
-        void Lobby(ChasePlayer local, RoundController round)
-        {
-            var roster = round.Roster();
-            Badge(new Rect(20, 20, 166, 54), "ThiefTag", 30);
-            Badge(new Rect(Width / 2 - 152, 20, 304, 64), $"팀 대기실   {roster.Length} / {round.config.capacity}", 32);
-            var cam = Camera.main;
-            foreach (var p in roster)
-            {
-                if (!cam) break;
-                var point = cam.WorldToViewportPoint(p.transform.position);
-                float x = Mathf.Clamp(point.x * Width - 83, 8, Width - 174);
-                float y = Mathf.Clamp((1 - point.y) * Height + 6, 110, Height - 176);
-                Panel(new Rect(x, y, 166, 72), Ink);
-                Text(new Rect(x, y, 166, 37), $"플레이어 {p.OwnerClientId + 1}{(p == local ? " · 나" : "")}", 19);
-                Text(new Rect(x, y + 35, 166, 32), p.Ready.Value ? "준비 완료" : "대기", 19, false, p.Ready.Value ? Mint : Cream);
-            }
-            float bar = Height - 88;
-            Panel(new Rect(-8, bar, Width + 16, 98), Ink);
-            if (Button(new Rect(24, bar + 18, 123, 52), "나가기")) session.Leave();
-            var wardrobe = local.GetComponent<PlayerWardrobe>();
-            int count = wardrobe.choices.Length + 1;
-            float item = Mathf.Min(165, (Width - 460) / count);
-            GUI.enabled = !local.Ready.Value;
-            for (int i = 0; i < count; i++)
-            {
-                var preset = i == 0 ? null : wardrobe.choices[i - 1];
-                int id = preset ? preset.id : 0;
-                string name = preset ? preset.displayName : "역할 기본 의상";
-                if (Button(new Rect((Width - item * count) / 2 + i * item, bar + 18, item - 5, 52), name, wardrobe.Selection.Value == id))
-                    wardrobe.SelectRpc(id);
-            }
-            GUI.enabled = true;
-            if (Button(new Rect(Width - 225, bar + 18, 200, 52), local.Ready.Value ? "준비 취소" : "준비하기", true))
-                local.ReadyRpc(!local.Ready.Value);
-        }
-
-        void Badge(Rect rect, string value, int size)
-        {
-            Panel(rect, Ink);
-            Text(rect, value, size);
-        }
-
-        void Match(ChasePlayer local, RoundController round, double now)
-        {
-            bool police = local.Police.Value;
-            string status = local.Captured.Value ? "수감 중" : local.Dragged.Value ? "호송당하는 중" : local.IsCarrying ? "호송 중" : "추격 중";
-            Badge(new Rect(18, 18, 228, 54), $"{(police ? "경찰" : "도둑")}   ·   {status}", 23);
+            double now = session.manager.ServerTime.Time;
+            var controls = p.GetComponent<ThirdPersonControls>();
             int sec = Mathf.Max(0, Mathf.CeilToInt((float)(round.Deadline.Value - now)));
-            Badge(new Rect(Width / 2 - 93, 16, 186, 56), $"{(round.State.Value == Phase.Preparing ? "준비  " : "")}{sec / 60:00}:{sec % 60:00}", 33);
-            float y = 16;
-            foreach (var p in round.Roster())
+            timer.text = $"{(round.State.Value == Phase.Preparing ? "준비 " : "")}{sec/60:00}:{sec%60:00}";
+            role.text = (p.Police.Value ? "경찰" : "도둑") + (p.IsCarrying || p.Dragged.Value ? " · 호송 중" : p.Captured.Value ? " · 수감 중" : "");
+            team.text = string.Join("\n", Array.ConvertAll(Array.FindAll(roster, t => !t.Police.Value), t => $"도둑 {t.OwnerClientId+1}   {(t.Captured.Value ? "수감" : t.Dragged.Value ? "호송 중" : "자유")}"));
+            skill.text = p.Police.Value ? "좌클릭  체포" : $"체력 {p.Stamina.Value:0} · Q 대시";
+            if (p.SkillReady.Value > now) skill.text += $"   {Math.Ceiling(p.SkillReady.Value-now)}초";
+            if (!arena) arena = FindFirstObjectByType<ClassicArena>();
+            string message = "";
+            if (arena && round.State.Value == Phase.Playing)
             {
-                if (p.Police.Value) continue;
-                Badge(new Rect(Width - 205, y, 188, 34), $"도둑 {p.OwnerClientId + 1}     {(p.Captured.Value ? "수감" : p.Dragged.Value ? "호송 중" : "자유")}", 18);
-                y += 36;
+                if (p.IsCarrying) message = arena.CanDeposit(p.transform.position, round.config.jailIntakeRange) ? "[ E ] 도둑 수감" : $"감옥 입구로 호송   {Vector3.Distance(p.transform.position,arena.jailIntake.position):0} m";
+                else if (p.Captured.Value) message = "수감 중 · 팀원의 구출을 기다리세요";
+                else if (p.Dragged.Value) message = "경찰에게 호송되는 중";
+                else if (now < p.ProtectedUntil.Value) message = $"석방 보호   {Math.Ceiling(p.ProtectedUntil.Value-now)}초";
+                else if (!p.Police.Value && round.HasPrisoner.Value) message = RescuePrompt(p, controls, round.config, now);
             }
-            var controls = local.GetComponent<ThirdPersonControls>();
-            string prompt = "";
-            if (round.State.Value == Phase.Playing)
-            {
-                if (!arena) arena = FindFirstObjectByType<ClassicArena>();
-                if (local.IsCarrying && arena && arena.jailIntake)
-                    prompt = arena.CanDeposit(local.transform.position, round.config.jailIntakeRange) ? "[ E ]   도둑 수감" :
-                        $"노란 감옥 입구로 호송   {Vector3.Distance(local.transform.position, arena.jailIntake.position):0} m";
-                else if (local.Captured.Value) prompt = "수감 중   ·   팀원의 구출을 기다리세요";
-                else if (local.Dragged.Value) prompt = "경찰에게 호송되는 중";
-                else if (local.ProtectedUntil.Value > now) prompt = $"석방 보호   {Math.Ceiling(local.ProtectedUntil.Value - now)}초";
-                else if (!police && round.HasPrisoner.Value && arena) prompt = RescuePrompt(local, controls, round.config, now);
-            }
-            if (prompt.Length > 0) Badge(new Rect(Width / 2 - 207, Height - 88, 414, 54), prompt, 21);
-            if (controls.NeedsCursor)
-            {
-                if (Button(new Rect(16, Height - 80, 175, 52), "조작 재개")) controls.ResumeInput();
-                if (Button(new Rect(200, Height - 80, 120, 52), "나가기")) session.Leave();
-            }
-            else
-            {
-                int cd = Mathf.Max(0, Mathf.CeilToInt((float)(local.SkillReady.Value - now)));
-                string skill = police ? "좌클릭  체포" : $"체력 {local.Stamina.Value:0}   ·   Q  대시";
-                Badge(new Rect(16, Height - 65, 296, 43), cd > 0 ? $"{skill}   {cd}초" : skill, 17);
-            }
+            hint.text = message;
+            hint.transform.parent.gameObject.SetActive(message.Length > 0);
+            resume.SetActive(controls.NeedsCursor); leave.SetActive(controls.NeedsCursor);
         }
-
         string RescuePrompt(ChasePlayer local, ThirdPersonControls controls, RoundConfig config, double now)
         {
             RescueTerminal nearest = null;
@@ -252,17 +125,5 @@ namespace CatchMe
             };
         }
 
-        void Results(ChasePlayer local, RoundController round)
-        {
-            float x = Width / 2 - 230, y = Height / 2 - 150;
-            Panel(new Rect(x, y, 460, 300), Ink);
-            string title = round.Result.Value switch {
-                Outcome.TimeExpired => "도둑 승리 · 시간 만료", Outcome.AllThievesCaughtOrLeft => "경찰 승리 · 전원 수감 또는 이탈", _ => "무효 경기 · 경찰 이탈" };
-            Text(new Rect(x, y + 20, 460, 60), title, 25);
-            Text(new Rect(x, y + 92, 460, 36), $"팀 체포 {round.TotalArrests.Value}   ·   구출 {round.TotalRescues.Value}", 22);
-            Text(new Rect(x, y + 134, 460, 36), $"내 체포 {local.Arrests.Value}   ·   구출 {local.Rescues.Value}", 19);
-            if (session.manager.IsHost && Button(new Rect(x + 30, y + 208, 240, 54), "대기실로 돌아가기", true)) round.ReturnToLobby();
-            if (Button(new Rect(x + 290, y + 208, 140, 54), "나가기")) session.Leave();
-        }
     }
 }

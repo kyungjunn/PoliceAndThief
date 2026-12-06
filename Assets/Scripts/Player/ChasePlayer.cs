@@ -44,6 +44,9 @@ namespace CatchMe
         public override void OnNetworkSpawn()
         {
             round = FindFirstObjectByType<RoundController>();
+            // Presentation scenes unload independently on each peer.
+            if (gameObject.scene != round.gameObject.scene)
+                UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(gameObject, round.gameObject.scene);
             motor = GetComponent<CharacterController>();
             motor.enabled = IsServer;
             Pose.OnValueChanged += Animate;

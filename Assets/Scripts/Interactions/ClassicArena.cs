@@ -4,6 +4,7 @@ namespace CatchMe
 {
     public class ClassicArena : MonoBehaviour
     {
+        public Camera chaseCamera;
         public Transform policeSpawn, jail, jailIntake, fallbackExit;
         public Transform[] thiefSpawns, exits, terminals;
 
