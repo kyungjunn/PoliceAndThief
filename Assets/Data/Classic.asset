@@ -20,6 +20,12 @@ MonoBehaviour:
   policeSpeed: 6.2
   thiefSpeed: 5.5
   sprintSpeed: 7.5
+  stealthWalkMultiplier: 0.5
+  policeSprintSpeed: 7.5
+  walkFootstepInterval: 0.5
+  sprintFootstepInterval: 0.3
+  walkFootstepDistance: 12
+  sprintFootstepDistance: 22
   staminaMax: 100
   staminaDrain: 25
   staminaRegen: 20
@@ -30,6 +36,10 @@ MonoBehaviour:
   arrestRange: 1.6
   arrestHalfAngle: 50
   arrestCooldown: 2.5
+  prisonerSpeed: 3
+  helpCooldown: 10
+  boostSeconds: 3
+  escapeMultiplier: 1.15
   jailIntakeRange: 2.25
   rescueRange: 1.5
   hackTime: 3
@@ -39,7 +49,3 @@ MonoBehaviour:
   rescueTime: 2.5
   rescueCooldown: 2
   grilleCycle: 1.2
-  prisonerSpeed: 3
-  helpCooldown: 10
-  boostSeconds: 3
-  escapeMultiplier: 1.15

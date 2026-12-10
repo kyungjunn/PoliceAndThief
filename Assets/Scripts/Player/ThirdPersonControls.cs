@@ -8,7 +8,7 @@ namespace CatchMe
     {
         public InputActionAsset bindings;
         InputActionMap controls;
-        InputAction move, look, jump, sprint, dash, interact, attack;
+        InputAction move, look, jump, sprint, stealth, dash, interact, attack;
         RoundController round;
         ClassicArena arena;
         ChasePlayer player;
@@ -32,6 +32,7 @@ namespace CatchMe
             sprint = controls["Sprint"];
             interact = controls["Interact"];
             attack = controls["Attack"];
+            stealth = controls["Crouch"];
             dash = controls.AddAction("Dash", InputActionType.Button, "<Keyboard>/q");
             interact.canceled += InteractCanceled;
             controls.Enable();
@@ -57,7 +58,7 @@ namespace CatchMe
             ++sequence;
             if (wasInteractSent && !sendingRescue) lastReleaseSequence = sequence;
             player.InputRpc(roundId, sequence, active ? move.ReadValue<Vector2>() : Vector2.zero,
-                yaw, active && sprint.IsPressed(), sendingRescue, lastReleaseSequence);
+                yaw, active && sprint.IsPressed(), active && stealth.IsPressed(), sendingRescue, lastReleaseSequence);
             if (sendingRescue != wasInteractSent)
                 player.RescueInputRpc(roundId, sequence, sendingRescue, lastReleaseSequence);
             wasInteractSent = sendingRescue;

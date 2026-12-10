@@ -46,11 +46,13 @@ namespace CatchMe
             Animator.StringToHash("Base Layer.Fall"), Animator.StringToHash("Base Layer.DashJump")
         };
 
+        public RoundController Round => round;
+        public NetworkVariable<GroundMotion> Gait = new();
         RoundController round;
         CharacterController motor;
         Vector2 move;
         float yaw, vertical;
-        bool sprint;
+        bool sprint, stealth;
         RescueHoldInput rescueInput;
         int lastInputTick;
         uint lastState, lastAction;
@@ -97,7 +99,7 @@ namespace CatchMe
             (round.State.Value == Phase.Preparing || (round.State.Value == Phase.Playing && NetworkManager.ServerTime.FixedTime < round.Deadline.Value));
 
         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable, InvokePermission = RpcInvokePermission.Owner)]
-        public void InputRpc(int id, uint sequence, Vector2 direction, float angle, bool running, bool usingDevice, uint releaseSequence)
+        public void InputRpc(int id, uint sequence, Vector2 direction, float angle, bool running, bool sneaking, bool usingDevice, uint releaseSequence)
         {
             if (!Accept(id) || sequence <= lastState || !float.IsFinite(direction.x) ||
                 !float.IsFinite(direction.y) || !float.IsFinite(angle)) return;
@@ -105,7 +107,8 @@ namespace CatchMe
             lastInputTick = NetworkManager.ServerTime.Tick;
             move = Vector2.ClampMagnitude(direction, 1);
             yaw = angle;
-            sprint = running && !Captured.Value;
+            stealth = sneaking;
+            sprint = running && !stealth && !Captured.Value;
             UpdateRescueInput(sequence, usingDevice, releaseSequence);
         }
 
@@ -148,10 +151,11 @@ namespace CatchMe
         {
             pending = 0;
             move = default;
-            sprint = false;
+            sprint = stealth = false;
             ClearRescueInput();
             vertical = 0;
             dashUntil = 0;
+            Gait.Value = GroundMotion.Idle;
             Pose.Value = Motion.Idle;
             motor.enabled = false;
             GetComponent<NetworkTransform>().Teleport(position, Quaternion.Euler(0, yaw, 0), transform.localScale);
@@ -161,6 +165,15 @@ namespace CatchMe
         public void SetCarriedPlayer(ChasePlayer prisoner)
         {
             CarriedPlayer.Value = prisoner ? new NetworkObjectReference(prisoner.NetworkObject) : EmptyHand;
+        }
+
+        void UpdateGait(Vector3 before, bool running, bool dash, float dt)
+        {
+            var moved = transform.position - before;
+            moved.y = 0;
+            bool walking = !dash && motor.isGrounded && move.sqrMagnitude > .001f && moved.sqrMagnitude > .01f * dt * dt;
+            Gait.Value = !walking ? GroundMotion.Idle : stealth ? GroundMotion.StealthWalk :
+                running ? GroundMotion.Sprint : GroundMotion.Walk;
         }
 
         public byte Step(double now, float dt, RoundConfig c, ClassicArena arena, bool playing)
@@ -184,11 +197,12 @@ namespace CatchMe
             if (Captured.Value)
             {
                 var at = transform.position;
-                var bounded = arena.Station.LimitCellMotion(at + direction * (c.prisonerSpeed * dt), motor.radius + motor.skinWidth);
+                var bounded = arena.Station.LimitCellMotion(at + direction * (c.prisonerSpeed * (stealth ? c.stealthWalkMultiplier : 1f) * dt), motor.radius + motor.skinWidth);
                 motor.Move(bounded - at + Vector3.down * (2 * dt));
                 // A diagonal collision may slide the capsule sideways at a corner.
                 var corrected = arena.Station.LimitCellMotion(transform.position, motor.radius + motor.skinWidth);
                 if ((corrected - transform.position).sqrMagnitude > .000001f) motor.Move(corrected - transform.position);
+                UpdateGait(at, false, false, dt);
                 Pose.Value = direction.sqrMagnitude > .001f ? Motion.Walk : Motion.Idle;
                 return 0;
             }
@@ -198,8 +212,8 @@ namespace CatchMe
                 SkillReady.Value = now + c.dashCooldown;
                 dashDirection = direction.sqrMagnitude > .001f ? direction.normalized : transform.forward;
             }
-            bool running = !Police.Value && sprint && move.sqrMagnitude > 0 && Stamina.Value >= c.staminaDrain * dt && !Dashing(now);
-            if (running)
+            bool running = sprint && move.sqrMagnitude > 0 && (Police.Value || Stamina.Value >= c.staminaDrain * dt) && !Dashing(now);
+            if (running && !Police.Value)
             {
                 Stamina.Value -= dt * c.staminaDrain;
                 regenAt = now + c.regenDelay;
@@ -207,7 +221,8 @@ namespace CatchMe
             else if (now >= regenAt) Stamina.Value = Mathf.Min(c.staminaMax, Stamina.Value + dt * c.staminaRegen);
             if (motor.isGrounded) vertical = (actions & Jump) != 0 ? 6 : -1;
             vertical -= 17 * dt;
-            var delta = direction * (Police.Value ? c.policeSpeed : running ? c.sprintSpeed : c.thiefSpeed) * dt;
+            float speed = Police.Value ? (running ? c.policeSprintSpeed : c.policeSpeed) : (running ? c.sprintSpeed : c.thiefSpeed);
+            var delta = direction * (speed * (stealth ? c.stealthWalkMultiplier : 1f) * dt);
             if (now < BoostUntil.Value) delta *= c.escapeMultiplier;
             if (Dashing(now)) delta = dashDirection * (c.dashDistance / c.dashSeconds) * Mathf.Min(dt, (float)(dashUntil - now));
             if (!playing && Police.Value)
@@ -216,11 +231,14 @@ namespace CatchMe
                 offset.y = 0;
                 delta += Vector3.ClampMagnitude(offset, 3) - offset;
             }
+            var before = transform.position;
+            bool dashStep = Dashing(now);
             var flags = motor.Move(delta + Vector3.up * (vertical * dt));
             if ((flags & CollisionFlags.Sides) != 0) dashUntil = 0;
+            UpdateGait(before, running, dashStep, dt);
             Pose.Value = Dashing(now) ? Motion.Dash :
                 !motor.isGrounded ? (vertical > 0 ? Motion.Jump : Motion.Fall) :
-                direction.sqrMagnitude < .001f ? Motion.Idle : running || Police.Value ? Motion.Run : Motion.Walk;
+                Gait.Value == GroundMotion.Idle ? Motion.Idle : running || (Police.Value && !stealth) ? Motion.Run : Motion.Walk;
             if (!playing || !Police.Value) return 0;
             if (IsCarrying) return (byte)(actions & Deposit);
             return now >= SkillReady.Value ? (byte)(actions & Arrest) : (byte)0;
