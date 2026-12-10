@@ -20,4 +20,14 @@ Unity 6000.3.10f1에서 프로젝트를 엽니다. 새로 복제했다면 MINIMO
 - `Players`에는 `BasePlayer`와 경찰·도둑 Variant를 둡니다.
 - `Gameplay`에는 구출 장치와 감옥 창살, `Environment`에는 도로 표시와 공원 소품을 둡니다.
 
+## 클래식 도시 공원
+
+`Classic_Blockout`은 남쪽 경찰서와 도시 공원으로 구성됩니다. 서쪽 산책길과 동쪽 카페 골목의 장치는 북쪽 순환로로 연결됩니다. 맵을 다른 체크아웃에서 열 때는 Elementary Dungeon Pack Lite, Mini World Studio City Starter Pack, Rozity Urban Props Pack의 원본 GUID를 유지해 임포트하세요.
+
+[PoliceStation.prefab](Assets/Prefabs/Gameplay/PoliceStation.prefab)에는 이중문, 수감 원, 좌우 구출 위치와 석방 위치가 들어 있습니다. 새 맵에서 경찰서를 회전하거나 옮길 때는 프리팹 루트를 배치하고 해당 인스턴스의 위치 마커를 `ClassicArena`에 연결하세요. 자유 도둑이 외곽 장치에서 E를 3초 유지하면 검은 셔터가 열립니다. 완전히 열린 뒤 25초 안에 경찰서 측면 조작점에서 E를 2.5초 유지하면 가장 오래 수감된 동료 한 명이 석방됩니다. 두 단계를 서로 다른 도둑이 맡을 수 있습니다.
+
+수감자는 유치장 안에서 WASD로 이동하고 G로 자유 상태 동료에게 구조 요청을 보낼 수 있습니다. 석방된 도둑은 3초간 이동속도가 15% 증가하며 즉시 재체포될 수 있습니다.
+
+[V2.0 구현 순서와 검증 기록](docs/ClassicJailV2.md)에서 서버 판정과 4인 시나리오 결과를 확인할 수 있습니다. 맵 충돌 구조를 수정한 뒤에는 **Tools → ThiefTag → Bake classic release routes**로 석방 경로 데이터를 갱신하세요. **Tools → ThiefTag → Check classic map scale**에서 수감 원과 각 장치 사이, 좌우 구출 지점 사이의 보행거리를 확인할 수 있습니다.
+
 [게임 기획서](docs/GameDesign.md)
