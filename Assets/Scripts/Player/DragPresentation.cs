@@ -16,6 +16,7 @@ namespace CatchMe
         {
             player = GetComponent<ChasePlayer>();
             model = player.animator.transform;
+            model.gameObject.AddComponent<PrisonerPose>();
             rightHand = player.animator.GetBoneTransform(HumanBodyBones.RightHand);
             restPosition = model.localPosition;
             restRotation = model.localRotation;
