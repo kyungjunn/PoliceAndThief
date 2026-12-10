@@ -30,6 +30,14 @@ MonoBehaviour:
   arrestCooldown: 2.5
   jailIntakeRange: 2.25
   rescueRange: 1.5
-  rescueTime: 3
-  rescueCooldown: 20
-  protection: 5
+  hackTime: 3
+  gateTravel: 0.8
+  openSeconds: 25
+  resetSeconds: 5
+  rescueTime: 2.5
+  rescueCooldown: 2
+  grilleCycle: 1.2
+  prisonerSpeed: 3
+  helpCooldown: 10
+  boostSeconds: 3
+  escapeMultiplier: 1.15

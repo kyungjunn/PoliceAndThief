@@ -6,7 +6,7 @@ using UnityEngine.SceneManagement;
 
 namespace CatchMe
 {
-    public class RoundController : NetworkBehaviour
+    public partial class RoundController : NetworkBehaviour
     {
         public const string ArenaName = "Classic_Blockout";
         public RoundConfig config;
@@ -22,13 +22,13 @@ namespace CatchMe
         bool loadComplete, loadFailed, unloading;
         ClassicArena arena;
         ChasePlayer carrier, dragged;
-        RescueTerminal[] terminals;
+
 
         public ChasePlayer[] Roster() => FindObjectsByType<ChasePlayer>(FindObjectsSortMode.None)
             .Where(p => p.IsSpawned).OrderBy(p => p.OwnerClientId).ToArray();
 
         public bool CanRequestRescue(Vector3 position) => State.Value == Phase.Playing &&
-            HasPrisoner.Value && arena && arena.IsNearRescueTerminal(position, config.rescueRange);
+            HasPrisoner.Value && arena && arena.IsNearPoint(position, Security.Value == GatePhase.Open, config.rescueRange);
 
         public override void OnNetworkSpawn()
         {
@@ -126,7 +126,9 @@ namespace CatchMe
         void Prepare(ChasePlayer[] players, double now)
         {
             arena = FindFirstObjectByType<ClassicArena>();
-            terminals = arena.terminals.Select(t => t.GetComponent<RescueTerminal>()).ToArray();
+            arena.PrepareRoutes();
+            hacking = arena.terminals.Select(_ => new RescueTerminal.Hold()).ToArray();
+            ResetSecurity();
             foreach (var p in players) policeTurns.TryAdd(p.OwnerClientId, 0);
             var police = policeTurns.Values.All(n => n == 0) ? players[Random.Range(0, players.Length)] :
                 players.OrderBy(p => policeTurns[p.OwnerClientId]).ThenBy(p => p.OwnerClientId <= lastPolice).First();
@@ -179,44 +181,13 @@ namespace CatchMe
             {
                 FollowOfficer();
                 if (officer == carrier && (action & ChasePlayer.Deposit) != 0 &&
-                    arena.CanDeposit(carrier.transform.position, config.jailIntakeRange))
+                    arena.CheckIntake(carrier.transform.position, carrier.Grounded, config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready)
                     DepositPrisoner();
             }
             else if (officer && (action & ChasePlayer.Arrest) != 0)
                 TryArrest(officer, players, now);
             UpdateRescue(players, now);
             if (players.All(p => p.Police.Value || p.Captured.Value)) Finish(Outcome.AllThievesCaughtOrLeft);
-        }
-
-        void UpdateRescue(ChasePlayer[] players, double now)
-        {
-            foreach (var terminal in terminals)
-            {
-                double before = terminal.ReadyAt.Value;
-                terminal.Step(players, jail, arena, now, config);
-                if (terminal.ReadyAt.Value > before) TotalRescues.Value++;
-            }
-            HasPrisoner.Value = jail.Count > 0;
-            foreach (var player in players)
-            {
-                if (!HasPrisoner.Value) player.ClearRescueInput();
-                var status = RescueTerminal.Status.None;
-                if (player.WantsRescue)
-                {
-                    RescueTerminal nearest = null;
-                    float closest = float.PositiveInfinity;
-                    foreach (var terminal in terminals)
-                    {
-                        float distance = terminal.DistanceFrom(player);
-                        if (distance >= closest) continue;
-                        nearest = terminal;
-                        closest = distance;
-                    }
-                    if (nearest)
-                        status = nearest.Evaluate(player, now, config);
-                }
-                player.RescueStatus.Value = status;
-            }
         }
 
         void TryArrest(ChasePlayer officer, ChasePlayer[] players, double now)
@@ -226,7 +197,7 @@ namespace CatchMe
             ChasePlayer target = null;
             foreach (var p in players)
             {
-                if (p.Police.Value || p.Captured.Value || p.Dragged.Value || now < p.ProtectedUntil.Value) continue;
+                if (p.Police.Value || p.Captured.Value || p.Dragged.Value) continue;
                 Vector3 offset = p.transform.position - officer.transform.position;
                 float distance = offset.magnitude;
                 offset.y = 0;
@@ -237,6 +208,10 @@ namespace CatchMe
                 target = p;
             }
             if (!target) return;
+            if (target.BoostUntil.Value > 0)
+                Debug.Log($"[Classic] round={RoundId.Value} recapture={target.OwnerClientId} after={now-target.BoostUntil.Value+config.boostSeconds:F2}");
+            target.BoostUntil.Value = 0;
+            target.HelpNoticeUntil.Value = 0;
             carrier = officer;
             dragged = target;
             officer.SetCarriedPlayer(target);
@@ -278,7 +253,9 @@ namespace CatchMe
             prisoner.Dragged.Value = false;
             carrier.SetCarriedPlayer(null);
             carrier = dragged = null;
-            prisoner.Relocate(arena.jail.position + Vector3.right * ((int)(prisoner.OwnerClientId % 3) - 1));
+            prisoner.Relocate(arena.PrisonerPosition(Roster(), prisoner));
+            prisoner.JailedAt = LastDepositAt.Value = NetworkManager.ServerTime.FixedTime;
+            Debug.Log($"[Classic] round={RoundId.Value} deposit={prisoner.OwnerClientId} at={prisoner.JailedAt:F2}");
             jail.Enqueue(prisoner);
         }
 
@@ -296,10 +273,14 @@ namespace CatchMe
         void Finish(Outcome outcome)
         {
             ClearEscort();
+            foreach (var p in jail)
+                if (p && p.IsSpawned && p.Captured.Value)
+                    Debug.Log($"[Classic] round={RoundId.Value} unrescued={p.OwnerClientId} wait={NetworkManager.ServerTime.FixedTime-p.JailedAt:F2}");
             Result.Value = outcome;
             State.Value = Phase.Finished;
             HasPrisoner.Value = false;
-            foreach (var terminal in terminals) terminal.Cancel();
+            ResetSecurity();
+            arena.Station.ApplyGates(0, 0);
             Debug.Log($"[Classic] Round {RoundId.Value} ended: {outcome}.");
         }
 

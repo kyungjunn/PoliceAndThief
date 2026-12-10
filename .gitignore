@@ -139,6 +139,12 @@ crashlytics-build.properties
 
 .idea/
 .DS_Store
-# Import MINIMO locally. Only tracked ZENRIN map dependencies are distributed.
+# Import Asset Store packs locally. Tracked ZENRIN map dependencies are distributed.
 /Assets/Minimo/
 /Assets/ZRNAssets/
+/Assets/Gridness Studios/
+/Assets/Gridness Studios.meta
+/Assets/MiniWorld Studio/
+/Assets/MiniWorld Studio.meta
+/Assets/Urban_Props_Pack_Rozity/
+/Assets/Urban_Props_Pack_Rozity.meta

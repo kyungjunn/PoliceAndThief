@@ -10,13 +10,35 @@ namespace CatchMe
         static readonly NetworkObjectReference EmptyHand = new((NetworkObject)null);
         public NetworkVariable<NetworkObjectReference> CarriedPlayer = new(EmptyHand);
         public bool IsCarrying => CarriedPlayer.Value.NetworkObjectId != EmptyHand.NetworkObjectId;
-        public NetworkVariable<double> ProtectedUntil = new(), SkillReady = new();
+        public NetworkVariable<double> BoostUntil = new(), SkillReady = new();
         public NetworkVariable<float> Stamina = new();
         public NetworkVariable<int> Arrests = new(), Rescues = new();
         public NetworkVariable<Motion> Pose = new();
         public NetworkVariable<RescueTerminal.Status> RescueStatus =
             new(readPerm: NetworkVariableReadPermission.Owner);
         public enum Motion : byte { Idle, Walk, Run, Jump, Fall, Dash }
+        public NetworkVariable<double> ActionEndsAt = new(readPerm: NetworkVariableReadPermission.Owner);
+        internal bool HoldInterrupted;
+        internal double JailedAt;
+        public NetworkVariable<double> HelpReadyAt = new(readPerm: NetworkVariableReadPermission.Owner);
+        public NetworkVariable<double> HelpNoticeUntil = new(readPerm: NetworkVariableReadPermission.Owner);
+        public void OnReleased(double now, RoundConfig config)
+        {
+            ClearRescueInput();
+            BoostUntil.Value = now + config.boostSeconds;
+        }
+
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
+        public void RequestHelpRpc(int id)
+        {
+            double now = NetworkManager.ServerTime.FixedTime;
+            if (id != round.RoundId.Value || round.State.Value != Phase.Playing || now >= round.Deadline.Value ||
+                !Captured.Value || now < HelpReadyAt.Value) return;
+            HelpReadyAt.Value = now + round.config.helpCooldown;
+            foreach (var ally in round.Roster())
+                if (!ally.Police.Value && !ally.Captured.Value && !ally.Dragged.Value)
+                    ally.HelpNoticeUntil.Value = now + 3;
+        }
         public Animator animator;
         static readonly int[] PoseHashes = {
             Animator.StringToHash("Base Layer.MoveIdleLeft"), Animator.StringToHash("Base Layer.MoveWalk"),
@@ -35,6 +57,9 @@ namespace CatchMe
         Vector3 dashDirection;
         byte pending;
         public const byte Jump = 1, Skill = 2, Arrest = 4, Deposit = 8;
+        public bool Grounded => motor && (motor.enabled ? motor.isGrounded :
+            Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, .24f, 1, QueryTriggerInteraction.Ignore));
+
         public bool WantsRescue => interact && !Captured.Value && !Dragged.Value && !Police.Value;
 
         public void ClearRescueInput() => interact = false;
@@ -66,8 +91,8 @@ namespace CatchMe
             if (round.State.Value == Phase.Waiting) Ready.Value = value;
         }
 
-        bool Accept(int id) => id == round.RoundId.Value && !Captured.Value && !Dragged.Value &&
-            (round.State.Value == Phase.Playing || round.State.Value == Phase.Preparing);
+        bool Accept(int id) => id == round.RoundId.Value && !Dragged.Value &&
+            (round.State.Value == Phase.Preparing || (round.State.Value == Phase.Playing && NetworkManager.ServerTime.FixedTime < round.Deadline.Value));
 
         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable, InvokePermission = RpcInvokePermission.Owner)]
         public void InputRpc(int id, uint sequence, Vector2 direction, float angle, bool running, bool usingDevice)
@@ -78,14 +103,14 @@ namespace CatchMe
             lastInputTick = NetworkManager.ServerTime.Tick;
             move = Vector2.ClampMagnitude(direction, 1);
             yaw = angle;
-            sprint = running;
+            sprint = running && !Captured.Value;
             UpdateRescueInput(sequence, usingDevice);
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         public void RescueInputRpc(int id, uint sequence, bool holding)
         {
-            if (Accept(id)) UpdateRescueInput(sequence, holding);
+            if (Accept(id) && !Captured.Value) UpdateRescueInput(sequence, holding);
         }
 
         void UpdateRescueInput(uint sequence, bool holding)
@@ -93,13 +118,15 @@ namespace CatchMe
             if (sequence <= lastRescueInput) return;
             lastRescueInput = sequence;
             lastRescueInputTick = NetworkManager.ServerTime.Tick;
-            interact = holding && !Police.Value && round.CanRequestRescue(transform.position);
+            bool eligible = holding && !Captured.Value && !Police.Value && round.CanRequestRescue(transform.position);
+            HoldInterrupted |= interact && !eligible;
+            interact = eligible;
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         public void ActionRpc(int id, uint sequence, byte buttons)
         {
-            if (!Accept(id) || sequence <= lastAction) return;
+            if (!Accept(id) || Captured.Value || sequence <= lastAction) return;
             lastAction = sequence;
             pending |= round.State.Value == Phase.Playing ? buttons : (byte)(buttons & Jump);
         }
@@ -109,10 +136,11 @@ namespace CatchMe
             Police.Value = police;
             Captured.Value = Dragged.Value = false;
             CarriedPlayer.Value = EmptyHand;
-            ProtectedUntil.Value = SkillReady.Value = regenAt = 0;
+            BoostUntil.Value = HelpReadyAt.Value = HelpNoticeUntil.Value = ActionEndsAt.Value = SkillReady.Value = regenAt = 0;
             Stamina.Value = config.staminaMax;
             Arrests.Value = Rescues.Value = 0;
             lastState = lastAction = lastRescueInput = 0;
+            HoldInterrupted = false;
             yaw = 0;
             Relocate(start);
         }
@@ -121,13 +149,14 @@ namespace CatchMe
         {
             pending = 0;
             move = default;
-            sprint = interact = false;
+            sprint = false;
+            ClearRescueInput();
             vertical = 0;
             dashUntil = 0;
             Pose.Value = Motion.Idle;
             motor.enabled = false;
             GetComponent<NetworkTransform>().Teleport(position, Quaternion.Euler(0, yaw, 0), transform.localScale);
-            motor.enabled = !Captured.Value && !Dragged.Value;
+            motor.enabled = !Dragged.Value;
         }
 
         public void SetCarriedPlayer(ChasePlayer prisoner)
@@ -139,7 +168,8 @@ namespace CatchMe
         {
             byte actions = pending;
             pending = 0;
-            if (Captured.Value || Dragged.Value) return 0;
+            if ((actions & (Jump | Skill)) != 0) HoldInterrupted = true;
+            if (Dragged.Value) return 0;
             int tick = NetworkManager.ServerTime.Tick;
             if (tick - lastInputTick >= 3)
             {
@@ -152,6 +182,17 @@ namespace CatchMe
                 ClearRescueInput();
             transform.rotation = Quaternion.Euler(0, yaw, 0);
             var direction = transform.rotation * new Vector3(move.x, 0, move.y);
+            if (Captured.Value)
+            {
+                var at = transform.position;
+                var bounded = arena.Station.LimitCellMotion(at + direction * (c.prisonerSpeed * dt), motor.radius + motor.skinWidth);
+                motor.Move(bounded - at + Vector3.down * (2 * dt));
+                // A diagonal collision may slide the capsule sideways at a corner.
+                var corrected = arena.Station.LimitCellMotion(transform.position, motor.radius + motor.skinWidth);
+                if ((corrected - transform.position).sqrMagnitude > .000001f) motor.Move(corrected - transform.position);
+                Pose.Value = direction.sqrMagnitude > .001f ? Motion.Walk : Motion.Idle;
+                return 0;
+            }
             if (playing && !Police.Value && (actions & Skill) != 0 && now >= SkillReady.Value)
             {
                 dashUntil = now + c.dashSeconds;
@@ -168,6 +209,7 @@ namespace CatchMe
             if (motor.isGrounded) vertical = (actions & Jump) != 0 ? 6 : -1;
             vertical -= 17 * dt;
             var delta = direction * (Police.Value ? c.policeSpeed : running ? c.sprintSpeed : c.thiefSpeed) * dt;
+            if (now < BoostUntil.Value) delta *= c.escapeMultiplier;
             if (Dashing(now)) delta = dashDirection * (c.dashDistance / c.dashSeconds) * Mathf.Min(dt, (float)(dashUntil - now));
             if (!playing && Police.Value)
             {

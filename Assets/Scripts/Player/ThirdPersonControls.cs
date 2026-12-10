@@ -38,7 +38,7 @@ namespace CatchMe
         }
 
         bool InRound => round && (round.State.Value == Phase.Preparing || round.State.Value == Phase.Playing);
-        bool CanPlay => InRound && Application.isFocused && !cursorReleased && !player.Captured.Value && !player.Dragged.Value;
+        bool CanPlay => InRound && Application.isFocused && !cursorReleased && !player.Dragged.Value;
         bool CanInput => CanPlay && Cursor.lockState == CursorLockMode.Locked;
 
         public void ResumeInput()
@@ -63,11 +63,11 @@ namespace CatchMe
         bool WantsRescue()
         {
             if (!CanPlay || round.State.Value != Phase.Playing || !round.HasPrisoner.Value ||
-                player.Police.Value || !interact.IsPressed()) return false;
+                player.Police.Value || player.Captured.Value || !interact.IsPressed()) return false;
 
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             // Allow for the difference between the interpolated client and server positions.
-            return arena && arena.IsNearRescueTerminal(transform.position, round.config.rescueRange + .25f);
+            return arena && arena.IsNearPoint(transform.position, round.Security.Value == GatePhase.Open, round.config.rescueRange + .25f);
         }
 
         void Update()
@@ -102,6 +102,11 @@ namespace CatchMe
             yaw = Mathf.Repeat(yaw + delta.x, 360);
             pitch = Mathf.Clamp(pitch - delta.y, -18, 68);
             if (!CanInput) return;
+            if (player.Captured.Value)
+            {
+                if (Keyboard.current?.gKey.wasPressedThisFrame == true) player.RequestHelpRpc(round.RoundId.Value);
+                return;
+            }
             byte actions = 0;
             if (jump.WasPressedThisFrame()) actions |= ChasePlayer.Jump;
             if (dash.WasPressedThisFrame()) actions |= ChasePlayer.Skill;
@@ -133,7 +138,7 @@ namespace CatchMe
             var pivot = transform.position + Vector3.up * 1.45f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = rotation * Vector3.back;
-            float distance = Physics.SphereCast(pivot, .18f, back, out var hit, 4.5f, 1) ? Mathf.Max(.15f, hit.distance - .08f) : 4.5f;
+            float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, 4.5f, 1) ? Mathf.Max(.15f, hit.distance - .08f) : 4.5f;
             view.transform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
 

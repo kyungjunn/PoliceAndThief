@@ -13,7 +13,9 @@ namespace CatchMe
         public float staminaMax = 100, staminaDrain = 25, staminaRegen = 20, regenDelay = 1;
         public float dashDistance = 3, dashSeconds = .25f, dashCooldown = 12;
         public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 2.5f;
+        public float prisonerSpeed = 3, helpCooldown = 10, boostSeconds = 3, escapeMultiplier = 1.15f;
         public float jailIntakeRange = 2.25f;
-        public float rescueRange = 1.5f, rescueTime = 3, rescueCooldown = 20, protection = 5;
+        public float rescueRange = 1.5f, hackTime = 3, gateTravel = .8f, openSeconds = 25, resetSeconds = 5;
+        public float rescueTime = 2.5f, rescueCooldown = 2, grilleCycle = 1.2f;
     }
 }
