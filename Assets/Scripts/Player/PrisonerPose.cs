@@ -79,7 +79,7 @@ namespace CatchMe
         void LateUpdate()
         {
             if (!player.IsSpawned) return;
-            bool wanted = player.Captured.Value;
+            bool wanted = player.Captured.Value || player.Dragged.Value;
             if (wanted && !leftCuff)
             {
                 leftCuff = Band("Left cuff", true);

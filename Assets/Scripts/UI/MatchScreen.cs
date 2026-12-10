@@ -169,6 +169,8 @@ namespace CatchMe
             }
             if (marker) UpdateMarker(p, p.IsCarrying ? "감옥" : "구조 요청");
             else if (jailMarker) jailMarker.gameObject.SetActive(false);
+            if (p.EscapeNoticeUntil > Time.time)
+                message = p.Police.Value ? "집단 탈출 발생! 호송 중인 도둑들이 벗어났습니다." : "탈출 성공! 수갑이 풀렸습니다.";
             hint.text = message;
             hint.transform.parent.gameObject.SetActive(message.Length > 0);
             resume.SetActive(controls.NeedsCursor); leave.SetActive(controls.NeedsCursor);

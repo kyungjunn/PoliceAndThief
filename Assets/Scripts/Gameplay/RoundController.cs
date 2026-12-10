@@ -20,7 +20,6 @@ namespace CatchMe
         ulong lastPolice;
         bool loadComplete, loadFailed, unloading, unloadStarted;
         ClassicArena arena;
-        ChasePlayer carrier, dragged;
 
         public ChasePlayer[] Roster() => FindObjectsByType<ChasePlayer>(FindObjectsSortMode.None)
             .Where(p => p.IsSpawned).OrderBy(p => p.OwnerClientId).ToArray();
@@ -34,7 +33,9 @@ namespace CatchMe
             State.Value = Phase.Waiting;
             Result.Value = Outcome.None;
             RoundId.Value = 0;
-            carrier = dragged = null;
+            escorts.Clear();
+            carrier = null;
+            nextEscapeCheck = 0;
             HasPrisoner.Value = false;
             InitLobby();
             policeTurns.Clear();
@@ -71,8 +72,7 @@ namespace CatchMe
         {
             RemoveLobbyMember(id);
             policeTurns.Remove(id);
-            if ((carrier && carrier.OwnerClientId == id) || (dragged && dragged.OwnerClientId == id))
-                ClearEscort();
+            DisconnectEscort(id);
             if (State.Value == Phase.Loading) loadFailed = true;
             if (State.Value == Phase.Preparing) ReturnToLobby();
         }
@@ -173,17 +173,12 @@ namespace CatchMe
             }
             if (!playing) return;
             Physics.SyncTransforms();
-            if ((carrier && (!dragged || !dragged.IsSpawned)) || (dragged && (!carrier || !carrier.IsSpawned)))
-                ClearEscort();
-            if (carrier && dragged)
-            {
-                FollowOfficer();
-                if (officer == carrier && (action & ChasePlayer.Deposit) != 0 &&
-                    arena.CheckIntake(carrier.transform.position, carrier.Grounded, config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready)
-                    DepositPrisoner();
-            }
+            if (officer && officer == carrier && (action & ChasePlayer.Deposit) != 0 &&
+                arena.CheckIntake(carrier.transform.position, carrier.Grounded, config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready)
+                DepositPrisoner(players, now);
             else if (officer && (action & ChasePlayer.Arrest) != 0)
                 TryArrest(officer, players, now);
+            UpdateEscort(now);
             UpdateRescue(players, now);
             if (players.All(p => p.Police.Value || p.Captured.Value)) Finish(Outcome.AllThievesCaughtOrLeft);
         }
@@ -210,62 +205,9 @@ namespace CatchMe
                 Debug.Log($"[Classic] round={RoundId.Value} recapture={target.OwnerClientId} after={now-target.BoostUntil.Value+config.boostSeconds:F2}");
             target.BoostUntil.Value = 0;
             target.HelpNoticeUntil.Value = 0;
-            carrier = officer;
-            dragged = target;
-            officer.SetCarriedPlayer(target);
-            target.Dragged.Value = true;
-            target.Relocate(DragPosition(officer));
-            FollowOfficer();
+            AttachPrisoner(officer, target, now);
             officer.Arrests.Value++;
             TotalArrests.Value++;
-        }
-
-        Vector3 DragPosition(ChasePlayer officer)
-        {
-            var root = officer.transform;
-            var offset = root.TransformDirection(new Vector3(.56f, 0, -1.04f));
-            var direction = offset.normalized;
-            var origin = root.position + Vector3.up * .48f;
-            float distance = offset.magnitude;
-            if (Physics.SphereCast(origin, .32f, direction, out var wall, distance, 1, QueryTriggerInteraction.Ignore))
-                distance = Mathf.Max(0, wall.distance - .05f);
-            var position = root.position + direction * distance;
-            if (Physics.Raycast(position + Vector3.up * .4f, Vector3.down, out var ground, 2.4f, 1, QueryTriggerInteraction.Ignore))
-                position.y = ground.point.y + .06f;
-            return position;
-        }
-
-        void FollowOfficer()
-        {
-            var position = DragPosition(carrier);
-            var facing = carrier.transform.position - position;
-            facing.y = 0;
-            var rotation = facing.sqrMagnitude > .01f ? Quaternion.LookRotation(facing) : carrier.transform.rotation;
-            dragged.transform.SetPositionAndRotation(position, rotation);
-        }
-
-        void DepositPrisoner()
-        {
-            var prisoner = dragged;
-            prisoner.Captured.Value = true;
-            prisoner.Dragged.Value = false;
-            carrier.SetCarriedPlayer(null);
-            carrier = dragged = null;
-            prisoner.Relocate(arena.PrisonerPosition(Roster(), prisoner));
-            prisoner.JailedAt = LastDepositAt.Value = NetworkManager.ServerTime.FixedTime;
-            Debug.Log($"[Classic] round={RoundId.Value} deposit={prisoner.OwnerClientId} at={prisoner.JailedAt:F2}");
-            jail.Enqueue(prisoner);
-        }
-
-        void ClearEscort()
-        {
-            if (carrier && carrier.IsSpawned) carrier.SetCarriedPlayer(null);
-            if (dragged && dragged.IsSpawned)
-            {
-                dragged.Dragged.Value = false;
-                dragged.Relocate(dragged.transform.position);
-            }
-            carrier = dragged = null;
         }
 
         void Finish(Outcome outcome)

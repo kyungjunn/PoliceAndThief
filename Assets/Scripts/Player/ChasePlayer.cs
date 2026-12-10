@@ -7,9 +7,10 @@ namespace CatchMe
     public class ChasePlayer : NetworkBehaviour
     {
         public NetworkVariable<bool> Ready = new(), Police = new(), Captured = new(), Dragged = new();
-        static readonly NetworkObjectReference EmptyHand = new((NetworkObject)null);
-        public NetworkVariable<NetworkObjectReference> CarriedPlayer = new(EmptyHand);
-        public bool IsCarrying => CarriedPlayer.Value.NetworkObjectId != EmptyHand.NetworkObjectId;
+        internal static readonly NetworkObjectReference NoOfficer = new((NetworkObject)null);
+        public NetworkVariable<NetworkObjectReference> EscortingOfficer = new(NoOfficer);
+        public NetworkVariable<int> EscortedCount = new();
+        public bool IsCarrying => EscortedCount.Value > 0;
         public NetworkVariable<double> BoostUntil = new(), SkillReady = new();
         public NetworkVariable<float> Stamina = new();
         public NetworkVariable<int> Arrests = new(), Rescues = new();
@@ -136,7 +137,8 @@ namespace CatchMe
         {
             Police.Value = police;
             Captured.Value = Dragged.Value = false;
-            CarriedPlayer.Value = EmptyHand;
+            EscortingOfficer.Value = NoOfficer;
+            EscortedCount.Value = 0;
             BoostUntil.Value = HelpReadyAt.Value = HelpNoticeUntil.Value = ActionEndsAt.Value = SkillReady.Value = regenAt = 0;
             Stamina.Value = config.staminaMax;
             Arrests.Value = Rescues.Value = 0;
@@ -162,9 +164,14 @@ namespace CatchMe
             motor.enabled = !Dragged.Value;
         }
 
-        public void SetCarriedPlayer(ChasePlayer prisoner)
+        public AudioSource cuffRelease;
+        public float EscapeNoticeUntil { get; private set; }
+
+        [Rpc(SendTo.Owner, InvokePermission = RpcInvokePermission.Server)]
+        public void EscapeNoticeRpc()
         {
-            CarriedPlayer.Value = prisoner ? new NetworkObjectReference(prisoner.NetworkObject) : EmptyHand;
+            EscapeNoticeUntil = Time.time + 3;
+            if (cuffRelease) cuffRelease.Play();
         }
 
         void UpdateGait(Vector3 before, bool running, bool dash, float dt)
@@ -223,6 +230,7 @@ namespace CatchMe
             vertical -= 17 * dt;
             float speed = Police.Value ? (running ? c.policeSprintSpeed : c.policeSpeed) : (running ? c.sprintSpeed : c.thiefSpeed);
             var delta = direction * (speed * (stealth ? c.stealthWalkMultiplier : 1f) * dt);
+            if (IsCarrying) delta *= c.EscortSpeed(EscortedCount.Value);
             if (now < BoostUntil.Value) delta *= c.escapeMultiplier;
             if (Dashing(now)) delta = dashDirection * (c.dashDistance / c.dashSeconds) * Mathf.Min(dt, (float)(dashUntil - now));
             if (!playing && Police.Value)
@@ -240,8 +248,9 @@ namespace CatchMe
                 !motor.isGrounded ? (vertical > 0 ? Motion.Jump : Motion.Fall) :
                 Gait.Value == GroundMotion.Idle ? Motion.Idle : running || (Police.Value && !stealth) ? Motion.Run : Motion.Walk;
             if (!playing || !Police.Value) return 0;
-            if (IsCarrying) return (byte)(actions & Deposit);
-            return now >= SkillReady.Value ? (byte)(actions & Arrest) : (byte)0;
+            byte allowed = IsCarrying ? Deposit : (byte)0;
+            if (now >= SkillReady.Value) allowed |= Arrest;
+            return (byte)(actions & allowed);
         }
     }
 }

@@ -34,8 +34,8 @@ namespace CatchMe
                 model.localPosition = prone ? restPosition + Vector3.back * .55f + Vector3.up * .13f : restPosition;
             }
 
-            if (!rightHand || !player.CarriedPlayer.Value.TryGet(out var target, player.NetworkManager) ||
-                !target.TryGetComponent<DragPresentation>(out var passenger) || !passenger.rightHand)
+            if (!rightHand || !isDragged || !player.EscortingOfficer.Value.TryGet(out var target, player.NetworkManager) ||
+                !target.TryGetComponent<DragPresentation>(out var officer) || !officer.rightHand)
             {
                 if (tether) tether.enabled = false;
                 return;
@@ -53,7 +53,7 @@ namespace CatchMe
             }
             tether.enabled = true;
             tether.SetPosition(0, rightHand.position);
-            tether.SetPosition(1, passenger.rightHand.position);
+            tether.SetPosition(1, officer.rightHand.position);
         }
     }
 }

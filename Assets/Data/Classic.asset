@@ -40,6 +40,12 @@ MonoBehaviour:
   helpCooldown: 10
   boostSeconds: 3
   escapeMultiplier: 1.15
+  escortPenaltyStartCount: 2
+  escapeRequiredCapturedCount: 2
+  escortPenaltyPerPlayer: 0.15
+  minimumEscortSpeedMultiplier: 0.4
+  escapeCheckInterval: 15
+  escapeProbability: 0.005
   jailIntakeRange: 2.25
   rescueRange: 1.5
   hackTime: 3

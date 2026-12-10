@@ -33,7 +33,7 @@ namespace CatchMe
 
         void LateUpdate()
         {
-            outline.enabled = round && officer.IsSpawned && officer.IsOwner && officer.Police.Value && !officer.IsCarrying &&
+            outline.enabled = round && officer.IsSpawned && officer.IsOwner && officer.Police.Value &&
                 round.State.Value == Phase.Playing && officer.SkillReady.Value <= NetworkManager.Singleton.ServerTime.Time;
         }
     }
