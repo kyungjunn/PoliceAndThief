@@ -50,9 +50,10 @@ namespace CatchMe
         CharacterController motor;
         Vector2 move;
         float yaw, vertical;
-        bool sprint, interact;
-        int lastInputTick, lastRescueInputTick;
-        uint lastState, lastAction, lastRescueInput;
+        bool sprint;
+        RescueHoldInput rescueInput;
+        int lastInputTick;
+        uint lastState, lastAction;
         double regenAt, dashUntil;
         Vector3 dashDirection;
         byte pending;
@@ -60,9 +61,9 @@ namespace CatchMe
         public bool Grounded => motor && (motor.enabled ? motor.isGrounded :
             Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, .24f, 1, QueryTriggerInteraction.Ignore));
 
-        public bool WantsRescue => interact && !Captured.Value && !Dragged.Value && !Police.Value;
+        public bool WantsRescue => rescueInput.Holding && !Captured.Value && !Dragged.Value && !Police.Value;
 
-        public void ClearRescueInput() => interact = false;
+        public void ClearRescueInput() => rescueInput.Stop();
 
         public bool Dashing(double now) => now < dashUntil;
 
@@ -95,7 +96,7 @@ namespace CatchMe
             (round.State.Value == Phase.Preparing || (round.State.Value == Phase.Playing && NetworkManager.ServerTime.FixedTime < round.Deadline.Value));
 
         [Rpc(SendTo.Server, Delivery = RpcDelivery.Unreliable, InvokePermission = RpcInvokePermission.Owner)]
-        public void InputRpc(int id, uint sequence, Vector2 direction, float angle, bool running, bool usingDevice)
+        public void InputRpc(int id, uint sequence, Vector2 direction, float angle, bool running, bool usingDevice, uint releaseSequence)
         {
             if (!Accept(id) || sequence <= lastState || !float.IsFinite(direction.x) ||
                 !float.IsFinite(direction.y) || !float.IsFinite(angle)) return;
@@ -104,23 +105,19 @@ namespace CatchMe
             move = Vector2.ClampMagnitude(direction, 1);
             yaw = angle;
             sprint = running && !Captured.Value;
-            UpdateRescueInput(sequence, usingDevice);
+            UpdateRescueInput(sequence, usingDevice, releaseSequence);
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-        public void RescueInputRpc(int id, uint sequence, bool holding)
+        public void RescueInputRpc(int id, uint sequence, bool holding, uint releaseSequence)
         {
-            if (Accept(id) && !Captured.Value) UpdateRescueInput(sequence, holding);
+            if (Accept(id) && !Captured.Value) UpdateRescueInput(sequence, holding, holding ? releaseSequence : sequence);
         }
 
-        void UpdateRescueInput(uint sequence, bool holding)
+        void UpdateRescueInput(uint sequence, bool holding, uint releaseSequence)
         {
-            if (sequence <= lastRescueInput) return;
-            lastRescueInput = sequence;
-            lastRescueInputTick = NetworkManager.ServerTime.Tick;
             bool eligible = holding && !Captured.Value && !Police.Value && round.CanRequestRescue(transform.position);
-            HoldInterrupted |= interact && !eligible;
-            interact = eligible;
+            HoldInterrupted |= rescueInput.Apply(sequence, releaseSequence, eligible, NetworkManager.ServerTime.Tick);
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
@@ -139,7 +136,8 @@ namespace CatchMe
             BoostUntil.Value = HelpReadyAt.Value = HelpNoticeUntil.Value = ActionEndsAt.Value = SkillReady.Value = regenAt = 0;
             Stamina.Value = config.staminaMax;
             Arrests.Value = Rescues.Value = 0;
-            lastState = lastAction = lastRescueInput = 0;
+            lastState = lastAction = 0;
+            rescueInput = default;
             HoldInterrupted = false;
             yaw = 0;
             Relocate(start);
@@ -178,7 +176,7 @@ namespace CatchMe
             }
             // Reliable edges cancel promptly. Allow brief gaps between unreliable heartbeats.
             int rescueTimeout = Mathf.CeilToInt(NetworkManager.NetworkConfig.TickRate * .4f);
-            if (tick - lastRescueInputTick >= rescueTimeout)
+            if (tick - rescueInput.LastTick >= rescueTimeout)
                 ClearRescueInput();
             transform.rotation = Quaternion.Euler(0, yaw, 0);
             var direction = transform.rotation * new Vector3(move.x, 0, move.y);

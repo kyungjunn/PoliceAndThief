@@ -14,7 +14,7 @@ namespace CatchMe
         ChasePlayer player;
         Camera view;
         float yaw, pitch = 18;
-        uint sequence, actionSequence;
+        uint sequence, actionSequence, lastReleaseSequence;
         bool engaged, cursorReleased, wasInteractSent;
 
         public bool NeedsCursor => engaged && Application.isFocused && Cursor.lockState != CursorLockMode.Locked;
@@ -33,6 +33,7 @@ namespace CatchMe
             interact = controls["Interact"];
             attack = controls["Attack"];
             dash = controls.AddAction("Dash", InputActionType.Button, "<Keyboard>/q");
+            interact.canceled += InteractCanceled;
             controls.Enable();
             NetworkManager.NetworkTickSystem.Tick += SendInput;
         }
@@ -53,11 +54,22 @@ namespace CatchMe
             bool active = CanInput;
             bool sendingRescue = WantsRescue();
             int roundId = round.RoundId.Value;
-            player.InputRpc(roundId, ++sequence, active ? move.ReadValue<Vector2>() : Vector2.zero,
-                yaw, active && sprint.IsPressed(), sendingRescue);
+            ++sequence;
+            if (wasInteractSent && !sendingRescue) lastReleaseSequence = sequence;
+            player.InputRpc(roundId, sequence, active ? move.ReadValue<Vector2>() : Vector2.zero,
+                yaw, active && sprint.IsPressed(), sendingRescue, lastReleaseSequence);
             if (sendingRescue != wasInteractSent)
-                player.RescueInputRpc(roundId, sequence, sendingRescue);
+                player.RescueInputRpc(roundId, sequence, sendingRescue, lastReleaseSequence);
             wasInteractSent = sendingRescue;
+        }
+
+        void InteractCanceled(InputAction.CallbackContext context)
+        {
+            // An up/down pair can happen entirely between two network ticks.
+            if (!wasInteractSent || !IsSpawned || !InRound) return;
+            wasInteractSent = false;
+            lastReleaseSequence = ++sequence;
+            player.RescueInputRpc(round.RoundId.Value, sequence, false, lastReleaseSequence);
         }
 
         bool WantsRescue()
@@ -146,6 +158,7 @@ namespace CatchMe
         {
             if (controls == null) return;
             if (NetworkManager.NetworkTickSystem != null) NetworkManager.NetworkTickSystem.Tick -= SendInput;
+            interact.canceled -= InteractCanceled;
             controls.Dispose();
             controls = null;
             Cursor.lockState = CursorLockMode.None;
