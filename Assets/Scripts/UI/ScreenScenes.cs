@@ -27,10 +27,10 @@ namespace CatchMe
             while (true)
             {
                 bool connected = session.manager.IsConnectedClient && session.round.IsSpawned;
-                var arena = SceneManager.GetSceneByName(RoundController.ArenaName);
+                var arena = SceneManager.GetSceneByName(session.round.ArenaName);
                 string wanted = !connected ? intro : arena.isLoaded ? arena.name : lobby;
                 var next = SceneManager.GetSceneByName(wanted);
-                if (!next.isLoaded && wanted != RoundController.ArenaName)
+                if (!next.isLoaded && (wanted == intro || wanted == lobby))
                 {
                     yield return SceneManager.LoadSceneAsync(wanted, LoadSceneMode.Additive);
                     continue;

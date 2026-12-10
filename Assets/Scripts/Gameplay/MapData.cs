@@ -1,0 +1,18 @@
+using UnityEngine;
+
+namespace CatchMe
+{
+    [CreateAssetMenu(menuName = "ThiefTag/Classic map")]
+    public class MapData : ScriptableObject
+    {
+        public string mapId, displayName, sceneName;
+        public Sprite thumbnail;
+        public int minPlayers = 4, maxPlayers = 4;
+        public bool isEnabled = true;
+
+        public bool Supports(int players) => isEnabled && !string.IsNullOrWhiteSpace(mapId) &&
+            mapId != RoundController.RandomMap && System.Text.Encoding.UTF8.GetByteCount(mapId) <= 61 &&
+            players >= minPlayers && players <= maxPlayers && !string.IsNullOrEmpty(sceneName) &&
+            Application.CanStreamedLevelBeLoaded(sceneName);
+    }
+}

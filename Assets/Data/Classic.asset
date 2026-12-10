@@ -12,6 +12,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 584efc72908af49989969704fc0de1f0, type: 3}
   m_Name: Classic
   m_EditorClassIdentifier: Assembly-CSharp::CatchMe.RoundConfig
+  maps:
+  - {fileID: 11400000, guid: d3ad50e202c854fbc8a8aab72adaf7c3, type: 2}
   capacity: 4
   preparationSeconds: 10
   matchSeconds: 180

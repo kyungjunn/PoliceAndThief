@@ -8,6 +8,7 @@ namespace CatchMe
     [CreateAssetMenu(menuName = "ThiefTag/Classic rules")]
     public class RoundConfig : ScriptableObject
     {
+        public MapData[] maps = System.Array.Empty<MapData>();
         public int capacity = 4, preparationSeconds = 10, matchSeconds = 180;
         public float policeSpeed = 6.2f, thiefSpeed = 5.5f, sprintSpeed = 7.5f;
         public float staminaMax = 100, staminaDrain = 25, staminaRegen = 20, regenDelay = 1;

@@ -8,7 +8,6 @@ namespace CatchMe
 {
     public partial class RoundController : NetworkBehaviour
     {
-        public const string ArenaName = "Classic_Blockout";
         public RoundConfig config;
         public ChasePlayer policePrefab, thiefPrefab;
         public NetworkVariable<Phase> State = new();
@@ -19,10 +18,9 @@ namespace CatchMe
         readonly Dictionary<ulong, int> policeTurns = new();
         readonly Queue<ChasePlayer> jail = new();
         ulong lastPolice;
-        bool loadComplete, loadFailed, unloading;
+        bool loadComplete, loadFailed, unloading, unloadStarted;
         ClassicArena arena;
         ChasePlayer carrier, dragged;
-
 
         public ChasePlayer[] Roster() => FindObjectsByType<ChasePlayer>(FindObjectsSortMode.None)
             .Where(p => p.IsSpawned).OrderBy(p => p.OwnerClientId).ToArray();
@@ -38,18 +36,28 @@ namespace CatchMe
             RoundId.Value = 0;
             carrier = dragged = null;
             HasPrisoner.Value = false;
+            InitLobby();
             policeTurns.Clear();
-            loadComplete = loadFailed = unloading = false;
+            loadComplete = loadFailed = unloading = unloadStarted = false;
             NetworkManager.NetworkTickSystem.Tick += Tick;
             NetworkManager.SceneManager.OnLoadEventCompleted += Loaded;
+            NetworkManager.SceneManager.OnUnloadEventCompleted += Unloaded;
             NetworkManager.OnClientDisconnectCallback += Disconnected;
         }
 
         public override void OnNetworkDespawn()
         {
             if (NetworkManager?.NetworkTickSystem != null) NetworkManager.NetworkTickSystem.Tick -= Tick;
-            if (NetworkManager?.SceneManager != null) NetworkManager.SceneManager.OnLoadEventCompleted -= Loaded;
-            if (NetworkManager) NetworkManager.OnClientDisconnectCallback -= Disconnected;
+            if (NetworkManager?.SceneManager != null)
+            {
+                NetworkManager.SceneManager.OnLoadEventCompleted -= Loaded;
+                NetworkManager.SceneManager.OnUnloadEventCompleted -= Unloaded;
+            }
+            if (NetworkManager)
+            {
+                NetworkManager.OnClientConnectedCallback -= Joined;
+                NetworkManager.OnClientDisconnectCallback -= Disconnected;
+            }
         }
 
         void Loaded(string name, LoadSceneMode mode, List<ulong> complete, List<ulong> timedOut)
@@ -61,6 +69,7 @@ namespace CatchMe
 
         void Disconnected(ulong id)
         {
+            RemoveLobbyMember(id);
             policeTurns.Remove(id);
             if ((carrier && carrier.OwnerClientId == id) || (dragged && dragged.OwnerClientId == id))
                 ClearEscort();
@@ -81,23 +90,11 @@ namespace CatchMe
                         if ((players[i].transform.position - slot).sqrMagnitude > .001f)
                             players[i].Relocate(slot);
                     }
-                    if (players.Length == config.capacity && players.All(p => p.Ready.Value))
-                    {
-                        State.Value = Phase.Loading;
-                        RoundId.Value++;
-                        loadComplete = loadFailed = false;
-                        if (NetworkManager.SceneManager.LoadScene(ArenaName, LoadSceneMode.Additive) != SceneEventProgressStatus.Started)
-                            ReturnToLobby();
-                    }
                     break;
                 case Phase.Loading:
                     if (unloading)
                     {
-                        if (!SceneManager.GetSceneByName(ArenaName).isLoaded)
-                        {
-                            unloading = false;
-                            State.Value = Phase.Waiting;
-                        }
+                        if (!unloadStarted) TryUnload();
                         break;
                     }
                     if (!loadComplete) break;
@@ -126,6 +123,7 @@ namespace CatchMe
         void Prepare(ChasePlayer[] players, double now)
         {
             arena = FindFirstObjectByType<ClassicArena>();
+            if (!arena || !arena.policeSpawn || arena.thiefSpawns.Length < players.Length - 1) { ReturnToLobby(); return; }
             arena.PrepareRoutes();
             hacking = arena.terminals.Select(_ => new RescueTerminal.Hold()).ToArray();
             ResetSecurity();
@@ -289,20 +287,36 @@ namespace CatchMe
         public void ReturnToLobby()
         {
             if (!IsServer || unloading) return;
+            var previous = State.Value;
+            unloading = true;
+            unloadStarted = false;
+            State.Value = Phase.Loading;
+            LobbyRevision.Value++;
             foreach (var p in Roster())
             {
-                if (State.Value == Phase.Finished || State.Value == Phase.Preparing)
+                if (previous == Phase.Finished || previous == Phase.Preparing)
                     ReplacePlayer(p, NetworkManager.NetworkConfig.PlayerPrefab.GetComponent<ChasePlayer>(), LobbyPosition(p.OwnerClientId));
                 else p.Ready.Value = false;
             }
+        }
+
+        void TryUnload()
+        {
             var scene = SceneManager.GetSceneByName(ArenaName);
-            if (scene.isLoaded)
-            {
-                if (NetworkManager.SceneManager.UnloadScene(scene) != SceneEventProgressStatus.Started) return;
-                unloading = true;
-                State.Value = Phase.Loading;
-            }
-            else State.Value = Phase.Waiting;
+            if (!scene.isLoaded) { FinishReturn(); return; }
+            unloadStarted = NetworkManager.SceneManager.UnloadScene(scene) == SceneEventProgressStatus.Started;
+        }
+
+        void Unloaded(string name, LoadSceneMode mode, List<ulong> complete, List<ulong> timedOut)
+        {
+            if (unloading && name == ArenaName) FinishReturn();
+        }
+
+        void FinishReturn()
+        {
+            unloading = unloadStarted = false;
+            ResolvedMapId.Value = default;
+            State.Value = Phase.Waiting;
         }
     }
 }

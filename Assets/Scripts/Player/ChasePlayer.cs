@@ -87,9 +87,10 @@ namespace CatchMe
         public override void OnNetworkDespawn() => Pose.OnValueChanged -= Animate;
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
-        public void ReadyRpc(bool value)
+        public void ReadyRpc(bool value, uint revision)
         {
-            if (round.State.Value == Phase.Waiting) Ready.Value = value;
+            if (round.State.Value == Phase.Waiting && round.LobbyRevision.Value == revision &&
+                OwnerClientId != round.RoomLeader.Value) Ready.Value = value;
         }
 
         bool Accept(int id) => id == round.RoundId.Value && !Dragged.Value &&

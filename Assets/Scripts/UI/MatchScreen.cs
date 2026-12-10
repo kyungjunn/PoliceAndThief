@@ -12,6 +12,8 @@ namespace CatchMe
         public Text notice, heading, readyLabel, role, timer, hint, skill, outcome, totals, personalTotals;
         public Text[] seats, seatStates, thiefNames, thiefStates;
         public Button[] costumes;
+        public Button readyButton, startButton, mapButton;
+        public Text mapLabel;
         public GameObject hud, results, resume, leave, rematch;
         SessionConnector session;
         ClassicArena arena;
@@ -29,7 +31,21 @@ namespace CatchMe
         public void Host() { if (session) session.Connect(true, "127.0.0.1"); }
         public void Join() { if (session) session.Connect(false, address.text.Trim()); }
         public void Leave() => session.Leave();
-        public void Ready() { var p = Local; if (p) p.ReadyRpc(!p.Ready.Value); }
+        public void Ready() { var p = Local; if (p) p.ReadyRpc(!p.Ready.Value, session.round.LobbyRevision.Value); }
+        public void StartGame() => session.round.StartGameRpc(session.round.LobbyRevision.Value);
+        public void NextMap()
+        {
+            var round = session.round;
+            var maps = round.config.maps;
+            int index = Array.FindIndex(maps, m => m && m.mapId == round.SelectedMapId.Value.ToString());
+            for (int i = index + 1; i < maps.Length; i++)
+                if (maps[i] && maps[i].Supports(round.config.capacity))
+                {
+                    round.SelectMapRpc(maps[i].mapId);
+                    return;
+                }
+            round.SelectMapRpc(RoundController.RandomMap);
+        }
         public void Costume(int index)
         {
             var player = Local;
@@ -38,7 +54,7 @@ namespace CatchMe
             if (index == 0 || index <= w.choices.Length) w.SelectRpc(index == 0 ? 0 : w.choices[index - 1].id);
         }
         public void Resume() => Local.GetComponent<ThirdPersonControls>().ResumeInput();
-        public void Rematch() => session.round.ReturnToLobby();
+        public void Rematch() => session.round.RematchRpc();
 
         void Update()
         {
@@ -51,13 +67,25 @@ namespace CatchMe
             var roster = round.Roster();
             if (heading)
             {
-                heading.text = $"팀 대기실   {roster.Length} / {round.config.capacity}";
+                bool leader = p.OwnerClientId == round.RoomLeader.Value;
+                bool waiting = round.State.Value == Phase.Waiting;
+                readyButton.gameObject.SetActive(!leader);
+                readyButton.interactable = waiting;
+                startButton.gameObject.SetActive(leader);
+                startButton.interactable = round.CanStart(p.OwnerClientId, roster);
+                mapButton.interactable = leader && waiting;
+                var mapId = waiting ? round.SelectedMapId.Value : round.ResolvedMapId.Value;
+                mapLabel.text = "맵 · " + (round.Map(mapId.ToString())?.displayName ?? "랜덤");
+                int readyMembers = 0;
                 for (int i = 0; i < seats.Length; i++)
                 {
                     var occupant = i < roster.Length ? roster[i] : null;
+                    bool seatLeader = occupant && occupant.OwnerClientId == round.RoomLeader.Value;
+                    if (occupant && !seatLeader && occupant.Ready.Value) readyMembers++;
                     seats[i].text = occupant ? $"플레이어 {occupant.OwnerClientId + 1}{(occupant == p ? " · 나" : "")}" : "빈 자리";
-                    seatStates[i].text = occupant ? (occupant.Ready.Value ? "준비 완료" : "대기") : "";
+                    seatStates[i].text = !occupant ? "" : seatLeader ? "방장" : occupant.Ready.Value ? "준비 완료" : "대기";
                 }
+                heading.text = $"팀 대기실  {roster.Length}/{round.config.capacity}    준비  {readyMembers}/{Mathf.Max(0, roster.Length - 1)}";
                 readyLabel.text = p.Ready.Value ? "준비 취소" : "준비하기";
                 var w = p.GetComponent<PlayerWardrobe>();
                 for (int i = 0; i < costumes.Length; i++)
@@ -72,7 +100,7 @@ namespace CatchMe
                 outcome.text = round.Result.Value switch { Outcome.TimeExpired => "도둑 승리 · 시간 만료", Outcome.AllThievesCaughtOrLeft => "경찰 승리 · 전원 수감 또는 이탈", _ => "무효 경기 · 경찰 이탈" };
                 totals.text = $"팀 체포 {round.TotalArrests.Value} · 구출 {round.TotalRescues.Value}";
                 personalTotals.text = $"내 체포 {p.Arrests.Value} · 구출 {p.Rescues.Value}";
-                rematch.SetActive(session.manager.IsHost);
+                rematch.SetActive(p.OwnerClientId == round.RoomLeader.Value);
                 return;
             }
             double now = session.manager.ServerTime.Time;

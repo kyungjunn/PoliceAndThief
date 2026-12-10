@@ -9,7 +9,7 @@ namespace CatchMe
 {
     public class SessionConnector : MonoBehaviour
     {
-        const byte ProtocolVersion = 9;
+        const byte ProtocolVersion = 10;
         public NetworkManager manager;
         public RoundController round;
         public string Notice { get; private set; }
@@ -74,8 +74,12 @@ namespace CatchMe
             else if (!string.IsNullOrEmpty(manager.DisconnectReason)) Notice = manager.DisconnectReason;
             else Notice = "Host disconnected or unreachable.";
             Debug.Log($"[Classic] {(wasHost ? "Host" : "Client")} session stopped: {Notice}");
-            var arena = SceneManager.GetSceneByName(RoundController.ArenaName);
-            if (arena.isLoaded) SceneManager.UnloadSceneAsync(arena);
+            foreach (var map in round.config.maps)
+            {
+                if (!map) continue;
+                var scene = SceneManager.GetSceneByName(map.sceneName);
+                if (scene.isLoaded) SceneManager.UnloadSceneAsync(scene);
+            }
             Cursor.lockState = CursorLockMode.None;
         }
 
