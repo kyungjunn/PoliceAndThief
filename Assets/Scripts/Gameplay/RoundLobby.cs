@@ -52,6 +52,16 @@ namespace CatchMe
             if (RoomLeader.Value == id) AssignLeader(joinOrder.Count > 0 ? joinOrder[0] : ulong.MaxValue);
         }
 
+        [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]
+        public void TransferLeaderRpc(ulong targetId, uint revision, RpcParams rpc = default)
+        {
+            if (State.Value != Phase.Waiting || revision != LobbyRevision.Value ||
+                rpc.Receive.SenderClientId != RoomLeader.Value || targetId == RoomLeader.Value) return;
+            if (!NetworkManager.ConnectedClients.TryGetValue(targetId, out var member) ||
+                !member.PlayerObject || !member.PlayerObject.IsSpawned) return;
+            AssignLeader(targetId);
+        }
+
         public bool CanStart(ulong requester, ChasePlayer[] players) =>
             State.Value == Phase.Waiting && RoomLeader.Value == requester && players.Length == config.capacity &&
             players.Length >= 2 && players.Any(p => p.OwnerClientId == requester) &&

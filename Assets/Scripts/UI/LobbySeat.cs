@@ -1,9 +1,10 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 
 namespace CatchMe
 {
     // Only the visual moves. The server-owned capsule stays at its lobby slot.
-    public class LobbySeat : MonoBehaviour
+    public class LobbySeat : MonoBehaviour, IPointerClickHandler
     {
         public RectTransform characterAnchor, crown;
         [Min(0)] public float crownHeight = 1.9f;
@@ -18,6 +19,12 @@ namespace CatchMe
         {
             Canvas.willRenderCanvases -= Align;
             Bind(null, false, null);
+        }
+
+        public void OnPointerClick(PointerEventData pointer)
+        {
+            if (pointer.button == PointerEventData.InputButton.Right && occupant)
+                GetComponentInParent<LobbyMemberMenu>().Open(occupant, pointer.position);
         }
 
         public void VacateIfChanged(ChasePlayer next)
