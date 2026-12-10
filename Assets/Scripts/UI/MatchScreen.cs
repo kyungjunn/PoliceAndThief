@@ -18,9 +18,16 @@ namespace CatchMe
         SessionConnector session;
         ClassicArena arena;
         Text jailMarker;
+        LobbySeat[] lobbySeats;
+        Camera lobbyCamera;
         ChasePlayer Local => session?.manager.LocalClient?.PlayerObject?.GetComponent<ChasePlayer>();
         IEnumerator Start()
         {
+            if (heading)
+            {
+                lobbyCamera = Array.Find(FindObjectsByType<Camera>(FindObjectsSortMode.None), c => c.gameObject.scene == gameObject.scene);
+                lobbySeats = Array.ConvertAll(seats, label => label.GetComponentInParent<LobbySeat>());
+            }
             session = FindFirstObjectByType<SessionConnector>();
             if (!session && address)
             {
@@ -78,10 +85,13 @@ namespace CatchMe
                 mapLabel.text = "맵 · " + (round.Map(mapId.ToString())?.displayName ?? "랜덤");
                 int readyMembers = 0;
                 for (int i = 0; i < seats.Length; i++)
+                    lobbySeats[i].VacateIfChanged(i < roster.Length ? roster[i] : null);
+                for (int i = 0; i < seats.Length; i++)
                 {
                     var occupant = i < roster.Length ? roster[i] : null;
                     bool seatLeader = occupant && occupant.OwnerClientId == round.RoomLeader.Value;
                     if (occupant && !seatLeader && occupant.Ready.Value) readyMembers++;
+                    lobbySeats[i].Bind(occupant, seatLeader, lobbyCamera);
                     seats[i].text = occupant ? $"플레이어 {occupant.OwnerClientId + 1}{(occupant == p ? " · 나" : "")}" : "빈 자리";
                     seatStates[i].text = !occupant ? "" : seatLeader ? "방장" : occupant.Ready.Value ? "준비 완료" : "대기";
                 }
