@@ -31651,6 +31651,14 @@ PrefabInstance:
       propertyPath: InScenePlacedSourceGlobalObjectIdHash
       value: 2514933222
       objectReference: {fileID: 0}
+    - target: {fileID: 4253070841215486993, guid: ab085b44feb4041739b4fe0789060250, type: 3}
+      propertyPath: m_LocalPosition.x
+      value: -0.7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4253070841215486993, guid: ab085b44feb4041739b4fe0789060250, type: 3}
+      propertyPath: m_LocalPosition.z
+      value: -2.55
+      objectReference: {fileID: 0}
     - target: {fileID: 7206611421536471153, guid: ab085b44feb4041739b4fe0789060250, type: 3}
       propertyPath: m_LocalPosition.x
       value: 3.15

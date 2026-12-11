@@ -14,6 +14,10 @@ namespace CatchMe
         ChasePlayer player;
         Camera view;
         float yaw, pitch = 18;
+        HideSpot cameraSpot;
+        float hiddenYaw, hiddenPitch, normalNearClip, cameraFade;
+        Renderer[] hiddenBody;
+        const float FadeSeconds = .12f;
         uint sequence, actionSequence, lastReleaseSequence;
         Transform heldDevice;
         bool engaged, cursorReleased, wasInteractSent;
@@ -160,8 +164,15 @@ namespace CatchMe
                 return;
             }
             Vector2 delta = look.ReadValue<Vector2>() * .12f;
-            yaw = Mathf.Repeat(yaw + delta.x, 360);
-            pitch = Mathf.Clamp(pitch - delta.y, -18, 68);
+            if (player.Spot)
+            {
+                if (cameraSpot) LookFromCover(delta);
+            }
+            else
+            {
+                yaw = Mathf.Repeat(yaw + delta.x, 360);
+                pitch = Mathf.Clamp(pitch - delta.y, -18, 68);
+            }
             if (!CanInput) return;
             if (player.Captured.Value)
             {
@@ -185,34 +196,96 @@ namespace CatchMe
 
         void LateUpdate()
         {
-            if (!IsSpawned || !IsOwner || !InRound) return;
+            if (!IsSpawned || !IsOwner) return;
+            if (!InRound)
+            {
+                ResetCamera();
+                return;
+            }
             if (!view)
             {
                 var game = FindFirstObjectByType<InGame>();
                 if (!game) return;
                 view = game.chaseCamera;
+                normalNearClip = view.nearClipPlane;
             }
-            var pivot = transform.position + Vector3.up * 1.45f;
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
-            var spot = player.Spot;
-            float range = arena && arena.Inside(transform.position) ? 2.2f : 4.5f;
-            float angle = yaw;
+            UpdateView(player.Spot, Time.unscaledDeltaTime);
+        }
+
+        void LookFromCover(Vector2 delta)
+        {
+            hiddenYaw = Mathf.Clamp(hiddenYaw + delta.x, -65, 65);
+            hiddenPitch = Mathf.Clamp(hiddenPitch - delta.y, -15, 30);
+        }
+
+        void UpdateView(HideSpot spot, float dt)
+        {
+            // During relocation keep the last pose until the cut is fully covered.
+            bool changing = cameraSpot != spot;
+            cameraFade = Mathf.MoveTowards(cameraFade, changing ? 1 : 0, dt / FadeSeconds);
+            if (changing)
+            {
+                if (cameraFade < 1) return;
+                RestoreBody();
+                cameraSpot = spot;
+                view.nearClipPlane = spot ? Mathf.Min(.05f, normalNearClip) : normalNearClip;
+                if (spot)
+                {
+                    hiddenYaw = 0;
+                    hiddenPitch = 0;
+                    hiddenBody = System.Array.FindAll(GetComponentsInChildren<Renderer>(true),
+                        r => (r is MeshRenderer || r is SkinnedMeshRenderer) && !r.forceRenderingOff);
+                    foreach (var renderer in hiddenBody) renderer.forceRenderingOff = true;
+                }
+            }
             if (spot)
             {
-                pivot = spot.cameraAnchor.position;
-                range = spot.underDesk ? .23f : .08f;
-                float centre = spot.transform.eulerAngles.y + 180;
-                angle = centre + Mathf.Clamp(Mathf.DeltaAngle(centre, yaw), -65, 65);
+                var facing = Quaternion.Euler(hiddenPitch, spot.transform.eulerAngles.y + 180 + hiddenYaw, 0);
+                view.transform.SetPositionAndRotation(spot.cameraAnchor.position, facing);
+                return;
             }
-            var rotation = Quaternion.Euler(spot ? Mathf.Clamp(pitch, -15, 30) : pitch, angle, 0);
+
+            var pivot = transform.position + Vector3.up * 1.45f;
+            float range = arena && arena.Inside(transform.position) ? 2.2f : 4.5f;
+            var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = rotation * Vector3.back;
             float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, range, 1, QueryTriggerInteraction.Ignore) ? Mathf.Max(0, hit.distance - .08f) : range;
             view.transform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
 
+        void OnGUI()
+        {
+            if (!IsOwner || cameraFade <= 0 || Event.current.type != EventType.Repaint) return;
+            var previous = GUI.color;
+            int depth = GUI.depth;
+            GUI.depth = -1000;
+            GUI.color = new Color(0, 0, 0, Mathf.SmoothStep(0, 1, cameraFade));
+            GUI.DrawTexture(new Rect(0, 0, Screen.width, Screen.height), Texture2D.whiteTexture);
+            GUI.color = previous;
+            GUI.depth = depth;
+        }
+
+        void RestoreBody()
+        {
+            if (hiddenBody == null) return;
+            foreach (var renderer in hiddenBody)
+                if (renderer) renderer.forceRenderingOff = false;
+            hiddenBody = null;
+        }
+
+        void ResetCamera()
+        {
+            if (view && (cameraSpot || hiddenBody != null)) view.nearClipPlane = normalNearClip;
+            RestoreBody();
+            cameraSpot = null;
+            cameraFade = 0;
+        }
+
         public override void OnNetworkDespawn()
         {
             if (controls == null) return;
+            ResetCamera();
             if (NetworkManager.NetworkTickSystem != null) NetworkManager.NetworkTickSystem.Tick -= SendInput;
             interact.performed -= InteractPressed;
             interact.canceled -= InteractCanceled;
