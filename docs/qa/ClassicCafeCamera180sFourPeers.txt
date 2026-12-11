@@ -1,0 +1,161 @@
+Unity 6000.3.10f1 / macOS Metal / host + 3 independent Unity clients
+Run round-nhcf0apb / run_camera.py completed with PASS
+Client network conditions: 35–55 ms one-way, 2% configured loss
+
+[host]
+QA PASS four ready
+QA PASS round playing
+PEER PASS layout
+QA PASS four peers layout
+FULL t=0.10 start deadline=194.567 cop=1 target=0 hacker=2 rescuer=3
+QA PASS camera scenario wardrobe open
+QA PASS camera armed id0wardrobe
+QA PASS enter id0wardrobe
+QA PASS close wardrobe id0wardrobe
+QA PASS camera sweep id0wardrobe
+QA PASS exit id0wardrobe
+host client=0 HideSpot_Wardrobe camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+QA PASS camera restored id0wardrobe
+QA PASS camera armed id0desk
+QA PASS enter id0desk
+QA PASS camera sweep id0desk
+QA PASS exit id0desk
+host client=0 HideSpot_Desk camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+QA PASS camera restored id0desk
+QA PASS camera armed id2wardrobe
+QA PASS enter id2wardrobe
+QA PASS close wardrobe id2wardrobe
+QA PASS camera sweep id2wardrobe
+QA PASS exit id2wardrobe
+QA PASS camera restored id2wardrobe
+QA PASS camera armed id2desk
+QA PASS enter id2desk
+QA PASS camera sweep id2desk
+QA PASS exit id2desk
+QA PASS camera restored id2desk
+QA PASS camera armed id3wardrobe
+QA PASS enter id3wardrobe
+QA PASS close wardrobe id3wardrobe
+QA PASS camera sweep id3wardrobe
+QA PASS exit id3wardrobe
+QA PASS camera restored id3wardrobe
+QA PASS camera armed id3desk
+QA PASS enter id3desk
+QA PASS camera sweep id3desk
+QA PASS exit id3desk
+QA PASS camera restored id3desk
+QA PASS front open
+QA PASS control visible arrest
+FULL t=34.50 control visible target arrested on first click from 1.34m
+QA PASS deposit
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=50.07
+[Classic] round=1 gate=Opening until=53.87
+[Classic] round=1 gate=Open until=78.90
+QA PASS east terminal opens gate
+FULL t=39.33 rescue False begins 25s gate window
+FULL t=39.33 rescue False outdoor path_m=43.03
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=62.23
+[Classic] round=1 release=0 at=64.73 wait=15.17
+QA PASS direct rescue from cafe
+FULL t=50.17 rescue False arrival_since_gate_open_s=7.83 release_since_gate_open_s=10.83 nominal_window_remaining_s=14.17 delay_vs_control_s=0.00
+PEER PASS rescued
+QA PASS four peers rescued
+[Classic] round=1 gate=Closing until=66.77
+[Classic] round=1 gate=Resetting until=71.80
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+QA PASS police E opens wardrobe
+[Classic] round=1 recapture=0 after=9.30
+QA PASS police separate click arrests and escorts
+FULL t=59.47 chase blind=False open_confirm_s=0.10 walk_into_range_s=0.33 walk_m=1.61 range_at_click_m=1.19 cooldown_left_on_open_s=0.00 cooldown_wait_after_walk_s=0.00 opening_press_to_arrest_s=0.53 missed_click_to_arrest_s=0.00
+PEER PASS escort
+QA PASS four peers escort
+FULL t=60.00 escort movement cop_m=2.23 thief_m=1.23
+QA PASS deposit
+PEER PASS jail
+QA PASS four peers jail
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=77.13
+[Classic] round=1 gate=Opening until=80.93
+[Classic] round=1 gate=Open until=105.97
+QA PASS east terminal opens gate
+FULL t=66.40 rescue True begins 25s gate window
+QA PASS rescuer leaves wardrobe
+FULL t=76.27 rescue True outdoor path_m=42.65
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=99.23
+[Classic] round=1 release=0 at=101.73 wait=26.67
+QA PASS direct rescue from cafe
+FULL t=87.17 rescue True arrival_since_gate_open_s=17.77 release_since_gate_open_s=20.77 nominal_window_remaining_s=4.23 delay_vs_control_s=9.93
+PEER PASS rescued-again
+QA PASS four peers rescued-again
+[Classic] round=1 gate=Closing until=103.77
+[Classic] round=1 gate=Resetting until=108.80
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset after cafe rescue
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+FULL t=95.57 checkpoint 90s arrests=2 rescues=2
+FULL t=150.00 checkpoint 150s arrests=2 rescues=2
+FULL t=180.00 finished server_s=180.00 wall_s=180.00 camp_s=84.43 arrests=2 rescues=2 outcome=TimeExpired
+PEER PASS finished
+QA PASS four peers finished
+PEER PASS lobby
+QA PASS four peers lobby
+QA PASS four ready for rematch
+QA PASS rematch starts after the full preparation countdown
+PEER PASS round2
+QA PASS four peers round2
+
+[client1]
+PEER PASS layout
+client1 client=3 HideSpot_Wardrobe camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+client1 client=3 HideSpot_Desk camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+PEER PASS rescued
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued-again
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client2]
+PEER PASS layout
+client2 client=2 HideSpot_Wardrobe camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+client2 client=2 HideSpot_Desk camera PASS lookSamples=140 maxStepDeg=1.414 fadeOutIntermediateFrames enter=6 exit=6 normalNearClip=0.30
+PEER PASS rescued
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued-again
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client3]
+PEER PASS layout
+PEER PASS rescued
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued-again
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[Rendered transition frames]
+client1-id3desk-enter-black.png 640x360 all RGB pixels black
+client1-id3desk-exit-black.png 640x360 all RGB pixels black
+client1-id3wardrobe-enter-black.png 640x360 all RGB pixels black
+client1-id3wardrobe-exit-black.png 640x360 all RGB pixels black
+client2-id2desk-enter-black.png 640x360 all RGB pixels black
+client2-id2desk-exit-black.png 640x360 all RGB pixels black
+client2-id2wardrobe-enter-black.png 640x360 all RGB pixels black
+client2-id2wardrobe-exit-black.png 640x360 all RGB pixels black
+host-id0desk-enter-black.png 640x360 all RGB pixels black
+host-id0desk-exit-black.png 640x360 all RGB pixels black
+host-id0wardrobe-enter-black.png 640x360 all RGB pixels black
+host-id0wardrobe-exit-black.png 640x360 all RGB pixels black
+
+[UDP proxy]
+UDP loopback proxy 3 clients {'received': 30940, 'dropped': 629, 'sent': 30300}

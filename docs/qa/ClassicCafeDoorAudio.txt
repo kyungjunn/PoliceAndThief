@@ -1,0 +1,44 @@
+deviceRate=48000 mode=Stereo volume=1
+Door_Front LockPins gain=0.45 max=8.00 rolloff=Linear blend=1.00
+Door_Front inside d=1.50 inRoom=True wallRay=True peakRms=0.045399502 dBFS=-26.86
+Door_Front inside d=2.00 inRoom=True wallRay=True peakRms=0.04190724 dBFS=-27.55
+Door_Front inside d=4.00 inRoom=True wallRay=True peakRms=0.027938154 dBFS=-31.08
+Door_Front inside d=6.00 inRoom=True wallRay=True peakRms=0.013969075 dBFS=-37.10
+Door_Front inside d=7.00 inRoom=True wallRay=True peakRms=0.0069845361 dBFS=-43.12
+Door_Front inside d=7.50 inRoom=True wallRay=True peakRms=0.0034922734 dBFS=-49.14
+Door_Front inside d=7.90 inRoom=True wallRay=True peakRms=0.00069846324 dBFS=-63.12
+Door_Front inside d=8.00 inRoom=True wallRay=True peakRms=0 dBFS=-180.00
+Door_Front inside d=9.00 inRoom=True wallRay=True peakRms=0 dBFS=-180.00
+Door_Front inside d=10.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Front outside d=1.50 inRoom=False wallRay=True peakRms=0.045399502 dBFS=-26.86
+Door_Front outside d=2.00 inRoom=False wallRay=True peakRms=0.04190724 dBFS=-27.55
+Door_Front outside d=4.00 inRoom=False wallRay=True peakRms=0.027938161 dBFS=-31.08
+Door_Front outside d=6.00 inRoom=False wallRay=True peakRms=0.013969081 dBFS=-37.10
+Door_Front outside d=7.00 inRoom=False wallRay=True peakRms=0.0069845403 dBFS=-43.12
+Door_Front outside d=7.50 inRoom=False wallRay=True peakRms=0.0034922701 dBFS=-49.14
+Door_Front outside d=7.90 inRoom=False wallRay=True peakRms=0.00069845322 dBFS=-63.12
+Door_Front outside d=8.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Front outside d=9.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Front outside d=10.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Back LockPins gain=0.45 max=8.00 rolloff=Linear blend=1.00
+Door_Back inside d=1.50 inRoom=True wallRay=True peakRms=0.045399502 dBFS=-26.86
+Door_Back inside d=2.00 inRoom=True wallRay=True peakRms=0.04190724 dBFS=-27.55
+Door_Back inside d=4.00 inRoom=True wallRay=True peakRms=0.027938154 dBFS=-31.08
+Door_Back inside d=6.00 inRoom=True wallRay=True peakRms=0.013969075 dBFS=-37.10
+Door_Back inside d=7.00 inRoom=True wallRay=True peakRms=0.0069845426 dBFS=-43.12
+Door_Back inside d=7.50 inRoom=True wallRay=True peakRms=0.0034922701 dBFS=-49.14
+Door_Back inside d=7.90 inRoom=True wallRay=True peakRms=0.00069845322 dBFS=-63.12
+Door_Back inside d=8.00 inRoom=True wallRay=True peakRms=0 dBFS=-180.00
+Door_Back inside d=9.00 inRoom=True wallRay=True peakRms=0 dBFS=-180.00
+Door_Back inside d=10.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Back outside d=1.50 inRoom=False wallRay=True peakRms=0.045399502 dBFS=-26.86
+Door_Back outside d=2.00 inRoom=False wallRay=True peakRms=0.04190724 dBFS=-27.55
+Door_Back outside d=4.00 inRoom=False wallRay=True peakRms=0.027938154 dBFS=-31.08
+Door_Back outside d=6.00 inRoom=False wallRay=True peakRms=0.013969075 dBFS=-37.10
+Door_Back outside d=7.00 inRoom=False wallRay=True peakRms=0.0069845426 dBFS=-43.12
+Door_Back outside d=7.50 inRoom=False wallRay=True peakRms=0.0034922634 dBFS=-49.14
+Door_Back outside d=7.90 inRoom=False wallRay=True peakRms=0.00069845998 dBFS=-63.12
+Door_Back outside d=8.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Back outside d=9.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+Door_Back outside d=10.00 inRoom=False wallRay=True peakRms=0 dBFS=-180.00
+COMPLETE

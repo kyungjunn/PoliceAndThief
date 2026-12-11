@@ -1,0 +1,99 @@
+Unity 6000.3.10f1 / NGO 2.13.3 / StandaloneOSX
+Run round-nls8cwme. Host and three independent clients.
+Loopback proxy: 35-55 ms each direction, 2% configured packet loss.
+
+[host]
+QA PASS four ready
+QA PASS round one
+PEER PASS layout
+QA PASS four peers layout
+QA PASS remote opens front
+PEER PASS open
+QA PASS four peers open
+QA PASS back opens
+PEER PASS open
+QA PASS four peers open
+QA PASS occupied swing rejects close
+QA PASS back closes
+PEER PASS closed
+QA PASS four peers closed
+QA PASS wardrobe contention
+QA PASS exactly one occupant
+QA PASS closed wardrobe occludes arrest
+QA PASS search reveals only
+QA PASS enter desk
+PEER PASS crouch
+QA PASS four peers crouch
+QA PASS voluntary exit restores capsule
+QA PASS desk re-entry
+QA PASS desk search exposes
+QA PASS desk before direct arrest
+QA PASS desk LOS arrest
+PEER PASS escort
+QA PASS four peers escort
+QA PASS escort walks through open front
+QA PASS deposit
+PEER PASS jail
+QA PASS four peers jail
+[Classic] round=1 hold_start gate=Locked slot=0 player=1 at=29.77
+[Classic] round=1 gate=Opening until=33.57
+[Classic] round=1 gate=Open until=58.60
+QA PASS external hack
+[Classic] round=1 hold_start gate=Open slot=0 player=1 at=34.47
+[Classic] round=1 release=0 at=36.97 wait=7.80
+QA PASS inner rescue
+PEER PASS rescued
+QA PASS four peers rescued
+[Classic] Round 1 ended: TimeExpired.
+QA PASS timeout
+PEER PASS finished
+QA PASS four peers finished
+PEER PASS lobby
+QA PASS four peers lobby
+QA PASS ready again
+QA PASS rematch
+PEER PASS round2
+QA PASS four peers round2
+QA PASS clean rematch
+
+[client1]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS closed
+PEER PASS crouch
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client2]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS closed
+PEER PASS crouch
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client3]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS closed
+PEER PASS crouch
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[proxy]
+UDP loopback proxy 3 clients {'received': 6157, 'dropped': 136, 'sent': 6015}

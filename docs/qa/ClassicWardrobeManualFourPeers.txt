@@ -1,0 +1,137 @@
+Unity 6000.3.10f1 / NGO 2.13.3 / StandaloneOSX
+Run round-53cdixk_. Host and three independent clients.
+UDP loopback: 35-55 ms one way, configured 2% loss.
+
+[host]
+QA PASS four ready
+QA PASS round one
+PEER PASS layout
+QA PASS four peers layout
+QA PASS remote opens front
+PEER PASS open
+QA PASS four peers open
+QA PASS back opens
+PEER PASS open
+QA PASS four peers open
+QA PASS blocked swing keeps wardrobe closed
+QA PASS thief opens then stays outside
+PEER PASS wardrobe-open
+QA PASS four peers wardrobe-open
+QA PASS entry keeps wardrobe open
+QA PASS occupant can close the panel
+PEER PASS wardrobe-closed
+QA PASS four peers wardrobe-closed
+QA PASS manual exit opens the panel
+QA PASS thief can reenter open wardrobe
+QA PASS close for LOS test
+QA PASS closed arrest attempt registered
+QA PASS closed panel blocks arrest
+QA PASS police opens wardrobe
+QA PASS police open leaves occupant at anchor
+PEER PASS wardrobe-open
+QA PASS four peers wardrobe-open
+QA PASS police close leaves occupant at anchor
+PEER PASS wardrobe-closed
+QA PASS four peers wardrobe-closed
+QA PASS police reopens for separate arrest
+QA PASS open wardrobe arrest requires click
+PEER PASS escort
+QA PASS four peers escort
+QA PASS deposit
+PEER PASS jail
+QA PASS four peers jail
+[Classic] round=1 hold_start gate=Locked slot=0 player=0 at=23.87
+[Classic] round=1 gate=Opening until=27.67
+[Classic] round=1 gate=Open until=52.70
+QA PASS external hack
+[Classic] round=1 hold_start gate=Open slot=0 player=0 at=28.53
+[Classic] round=1 release=1 at=31.03 wait=7.73
+QA PASS inner rescue
+PEER PASS rescued
+QA PASS four peers rescued
+QA PASS thief hides under desk
+PEER PASS crouch
+QA PASS four peers crouch
+[Classic] round=1 gate=Closing until=33.07
+[Classic] round=1 gate=Resetting until=38.10
+QA PASS police E on desk has no effect
+[Classic] round=1 recapture=1 after=2.67
+QA PASS desk direct LOS arrest
+[Classic] Round 1 ended: TimeExpired.
+QA PASS timeout
+PEER PASS finished
+QA PASS four peers finished
+PEER PASS lobby
+QA PASS four peers lobby
+QA PASS ready again
+QA PASS rematch
+PEER PASS round2
+QA PASS four peers round2
+QA PASS clean rematch
+
+[client1]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS crouch
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client2]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS crouch
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[client3]
+PEER PASS layout
+PEER PASS open
+PEER PASS open
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS wardrobe-open
+PEER PASS wardrobe-closed
+PEER PASS escort
+PEER PASS jail
+PEER PASS rescued
+PEER PASS crouch
+PEER PASS finished
+PEER PASS lobby
+PEER PASS round2
+
+[proxy]
+UDP loopback proxy 3 clients {'received': 5674, 'dropped': 128, 'sent': 5540}
+
+[Single-E follow-up, run round-efjr0_4e]
+QA PASS entry keeps wardrobe open
+QA PASS stale exit request does not exit an open wardrobe
+QA PASS occupant can close the panel
+QA PASS stale close request does not exit a closed wardrobe
+QA PASS manual exit opens the panel
+QA PASS police opens wardrobe
+QA PASS police open leaves occupant at anchor
+QA PASS police close leaves occupant at anchor
+QA PASS four peers rescued
+QA PASS police E on desk has no effect
+QA PASS four peers round2
+QA PASS clean rematch
+UDP loopback proxy 3 clients {'received': 5835, 'dropped': 129, 'sent': 5700}
+Wardrobe single-E PASS open, hide, close, release, exit with four peers

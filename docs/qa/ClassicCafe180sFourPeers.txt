@@ -1,0 +1,80 @@
+Unity 6000.3.10f1 / NGO 2.13.3 / StandaloneOSX
+Run round-xa_zn_mg. Host and three independent clients.
+180-second game deadline untouched. UDP loopback: 35–55 ms one way, configured 2% loss.
+
+[host]
+QA PASS four ready
+QA PASS round playing
+PEER PASS layout
+QA PASS four peers layout
+FULL t=0.10 start deadline=191.800 cop=1 target=0 hacker=2 rescuer=3
+QA PASS front open
+QA PASS control visible arrest
+FULL t=1.43 control visible target arrested on first click from 1.34m
+QA PASS deposit
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=14.17
+[Classic] round=1 gate=Opening until=17.97
+[Classic] round=1 gate=Open until=43.00
+QA PASS east terminal opens gate
+FULL t=6.20 rescue False begins 25s gate window
+FULL t=6.20 rescue False outdoor path_m=43.03
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=26.43
+[Classic] round=1 release=0 at=28.93 wait=15.23
+QA PASS direct rescue from cafe
+FULL t=17.13 rescue False arrival_since_gate_open_s=7.93 release_since_gate_open_s=10.93 nominal_window_remaining_s=14.07
+[Classic] round=1 gate=Closing until=30.97
+[Classic] round=1 gate=Resetting until=36.00
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset
+QA PASS chase wardrobe entry
+QA PASS closed wardrobe attempt registered
+QA PASS wardrobe search exposure
+FULL t=26.30 wardrobe concealed_s=1.63 search_edge_to_exposure_s=0.73 missed_arrest_cooldown_left_s=1.37
+[Classic] round=1 recapture=0 after=11.13
+QA PASS arrest after search
+FULL t=28.27 wardrobe missed_click_to_successful_arrest_s=3.10
+QA PASS deposit
+QA PASS rescuer takes cover
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=41.53
+[Classic] round=1 gate=Opening until=45.33
+[Classic] round=1 gate=Open until=70.37
+QA PASS east terminal opens gate
+FULL t=33.57 rescue True begins 25s gate window
+QA PASS rescuer leaves wardrobe
+FULL t=43.67 rescue True outdoor path_m=43.08
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=63.87
+[Classic] round=1 release=0 at=66.40 wait=25.87
+QA PASS direct rescue from cafe
+FULL t=54.60 rescue True arrival_since_gate_open_s=18.00 release_since_gate_open_s=21.03 nominal_window_remaining_s=3.97
+[Classic] round=1 gate=Closing until=68.43
+[Classic] round=1 gate=Resetting until=73.47
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset after cafe rescue
+QA PASS desk entry
+[Classic] round=1 recapture=0 after=8.03
+QA PASS desk LOS arrest
+FULL t=62.63 desk target visible from open approach arrested on first click
+QA PASS deposit
+QA PASS endgame wardrobe entry
+FULL t=90.03 checkpoint 90s arrests=3 rescues=2
+FULL t=150.00 checkpoint 150s arrests=3 rescues=2
+[Classic] round=1 unrescued=0 wait=116.87
+[Classic] Round 1 ended: TimeExpired.
+FULL t=180.00 finished server_s=180.00 wall_s=180.01 camp_s=116.37 arrests=3 rescues=2 outcome=TimeExpired
+PEER PASS finished
+QA PASS four peers finished
+
+[client1]
+PEER PASS layout
+PEER PASS finished
+
+[client2]
+PEER PASS layout
+PEER PASS finished
+
+[client3]
+PEER PASS layout
+PEER PASS finished
+
+[proxy]
+UDP loopback proxy 3 clients {'received': 29256, 'dropped': 587, 'sent': 28668}

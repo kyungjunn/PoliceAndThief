@@ -1,0 +1,86 @@
+Unity 6000.3.10f1 / NGO 2.13.3 / StandaloneOSX
+Run round-g0yuqdol. Host and three independent clients.
+180-second game deadline untouched. UDP loopback: 35–55 ms one way, configured 2% loss.
+Manual wardrobe, contextual E, wardrobe floor installed.
+
+[host]
+QA PASS four ready
+QA PASS round playing
+PEER PASS layout
+QA PASS four peers layout
+FULL t=0.13 start deadline=192.267 cop=1 target=0 hacker=2 rescuer=3
+QA PASS front open
+QA PASS control visible arrest
+FULL t=1.43 control visible target arrested on first click from 1.34m
+QA PASS deposit
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=14.87
+[Classic] round=1 gate=Opening until=18.67
+[Classic] round=1 gate=Open until=43.70
+QA PASS east terminal opens gate
+FULL t=6.43 rescue False begins 25s gate window
+FULL t=6.43 rescue False outdoor path_m=43.03
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=27.03
+[Classic] round=1 release=0 at=29.53 wait=15.17
+QA PASS direct rescue from cafe
+FULL t=17.27 rescue False arrival_since_gate_open_s=7.87 release_since_gate_open_s=10.83 nominal_window_remaining_s=14.17 delay_vs_control_s=0.00
+[Classic] round=1 gate=Closing until=31.57
+[Classic] round=1 gate=Resetting until=36.60
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset
+QA PASS thief E opens wardrobe
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+QA PASS police E opens wardrobe
+[Classic] round=1 recapture=0 after=9.67
+QA PASS police separate click arrests and escorts
+FULL t=26.93 chase blind=False open_confirm_s=0.10 walk_into_range_s=0.27 walk_m=1.41 range_at_click_m=1.40 cooldown_left_on_open_s=0.00 cooldown_wait_after_walk_s=0.00 opening_press_to_arrest_s=0.47 missed_click_to_arrest_s=0.00
+QA PASS deposit
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=41.47
+[Classic] round=1 gate=Opening until=45.27
+[Classic] round=1 gate=Open until=70.30
+QA PASS east terminal opens gate
+FULL t=33.03 rescue True begins 25s gate window
+QA PASS rescuer leaves wardrobe
+FULL t=42.93 rescue True outdoor path_m=43.03
+[Classic] round=1 hold_start gate=Open slot=0 player=3 at=63.63
+[Classic] round=1 release=0 at=66.13 wait=26.47
+QA PASS direct rescue from cafe
+FULL t=53.87 rescue True arrival_since_gate_open_s=17.83 release_since_gate_open_s=20.83 nominal_window_remaining_s=4.17 delay_vs_control_s=10.00
+[Classic] round=1 gate=Closing until=68.17
+[Classic] round=1 gate=Resetting until=73.20
+[Classic] round=1 gate=Locked until=0.00
+QA PASS gate reset after cafe rescue
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+QA PASS blind click registered
+QA PASS police E opens wardrobe
+[Classic] round=1 recapture=0 after=11.50
+QA PASS police separate click arrests and escorts
+FULL t=65.37 chase blind=True open_confirm_s=0.10 walk_into_range_s=0.50 walk_m=1.60 range_at_click_m=1.28 cooldown_left_on_open_s=1.73 cooldown_wait_after_walk_s=1.33 opening_press_to_arrest_s=2.00 missed_click_to_arrest_s=2.67
+QA PASS deposit
+QA PASS thief E hides in open wardrobe
+QA PASS thief E closes while hidden
+FULL t=90.00 checkpoint 90s arrests=3 rescues=2
+FULL t=150.00 checkpoint 150s arrests=3 rescues=2
+[Classic] round=1 unrescued=0 wait=114.17
+[Classic] Round 1 ended: TimeExpired.
+FULL t=180.00 finished server_s=180.00 wall_s=179.99 camp_s=112.83 arrests=3 rescues=2 outcome=TimeExpired
+PEER PASS finished
+QA PASS four peers finished
+
+[client1]
+PEER PASS layout
+PEER PASS finished
+
+[client2]
+PEER PASS layout
+PEER PASS finished
+
+[client3]
+PEER PASS layout
+PEER PASS finished
+
+[proxy]
+UDP loopback proxy 3 clients {'received': 29446, 'dropped': 592, 'sent': 28853}

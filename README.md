@@ -10,7 +10,9 @@ Unity 6000.3.10f1에서 프로젝트를 엽니다. 새로 복제했다면 MINIMO
 
 ## 화면과 카메라
 
-`Bootstrap`은 네트워크 세션과 입력 이벤트를 유지합니다. 실제 시작 화면은 `Intro`이며, 에디터에서 이 씬을 직접 열어도 플레이할 수 있습니다. 방에 접속하면 `TeamLobby`, 경기가 시작되면 `Classic_Blockout`으로 이동합니다.
+`Bootstrap`은 네트워크 세션과 입력 이벤트를 유지합니다. 실제 시작 화면은 `Intro`이며, 에디터에서 이 씬을 직접 열어도 플레이할 수 있습니다. 방에 접속하면 `TeamLobby`가 열립니다. 방장이 경기를 시작하면 서버가 `InGame`을 Additive로 로드하고, 참가자 전원이 로드를 마치면 선택된 `MapData.sceneName`의 맵을 추가로 로드합니다. 네 피어가 맵 로드를 마친 뒤 준비 시간이 시작됩니다.
+
+`InGame`은 경기 중 활성 씬이며 `MainCanvas`와 `Chase Camera`를 소유합니다. `Classic_Blockout`은 지형·구조물, 문·은신처, 경찰서·구출 장치, 스폰·석방 마커와 맵 설정을 소유합니다. 로비에서도 필요한 NGO 세션과 `RoundController`는 `Bootstrap`에 유지됩니다. 재경기 시 서버가 맵과 인게임 씬을 차례로 언로드합니다. 학교 등 같은 규칙의 맵을 추가하려면 맵 씬에 `ClassicArena`의 필수 경찰서·스폰·구출 참조를 설정하고 Build Settings 및 `RoundConfig.maps`에 새 `MapData`를 등록하세요.
 
 `Assets/Prefabs/UI/Canvases`의 `IntroCanvas`, `TeamLobbyCanvas`, `MainCanvas`를 Prefab Mode에서 열어 각 화면의 배치를 편집할 수 있습니다. 세 캔버스 모두 Screen Space – Overlay와 1920×1080 기준 해상도를 사용합니다. 인트로와 로비의 카메라는 고정되어 있고 경기의 독립된 `Chase Camera`가 로컬 플레이어를 따라갑니다.
 
@@ -29,5 +31,9 @@ Unity 6000.3.10f1에서 프로젝트를 엽니다. 새로 복제했다면 MINIMO
 수감자는 유치장 안에서 WASD로 이동하고 G로 자유 상태 동료에게 구조 요청을 보낼 수 있습니다. 석방된 도둑은 3초간 이동속도가 15% 증가하며 즉시 재체포될 수 있습니다.
 
 [V2.0 구현 순서와 검증 기록](docs/ClassicJailV2.md)에서 서버 판정과 4인 시나리오 결과를 확인할 수 있습니다. 맵 충돌 구조를 수정한 뒤에는 **Tools → ThiefTag → Bake classic release routes**로 석방 경로 데이터를 갱신하세요. **Tools → ThiefTag → Check classic map scale**에서 수감 원과 각 장치 사이, 좌우 구출 지점 사이의 보행거리를 확인할 수 있습니다.
+
+동쪽 카페의 남쪽 정문과 동쪽 후문은 경찰·도둑 모두 E로 조작합니다. 도둑은 작업실 책상에서 E로 숨고 같은 키로 나옵니다. 홀의 옷장에서는 E로 문을 열고, 열린 문 앞에서 E로 숨습니다. 옷장 안에서 문이 열려 있으면 E로 닫고, 닫혀 있으면 E로 나옵니다. 경찰은 E로 옷장을 열고 닫을 수 있고, 시야에 들어온 도둑은 기존 좌클릭으로 체포합니다. 호송 중에도 건물 출입문을 사용할 수 있습니다.
+
+카페 가구는 `Assets/LowPolyInteriorsFree`에 원본 GUID를 유지해 임포트하세요. 프로젝트 소유 프리팹과 원본 의존성, 검사 항목은 [카페 구현 및 검증 기록](docs/ClassicCityInteriorAndHiding.md#실제-구현-기록)에 정리했습니다.
 
 [게임 기획서](docs/GameDesign.md)
