@@ -144,9 +144,9 @@ namespace CatchMe
             if (!IsSpawned || !IsOwner || !InRound) return;
             if (!view)
             {
-                var arena = FindFirstObjectByType<ClassicArena>();
-                if (!arena || !arena.chaseCamera) return;
-                view = arena.chaseCamera;
+                var game = FindFirstObjectByType<InGame>();
+                if (!game || !game.chaseCamera) return;
+                view = game.chaseCamera;
             }
             var pivot = transform.position + Vector3.up * 1.45f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);

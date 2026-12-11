@@ -28,7 +28,7 @@ namespace CatchMe
             {
                 bool connected = session.manager.IsConnectedClient && session.round.IsSpawned;
                 var arena = SceneManager.GetSceneByName(session.round.ArenaName);
-                string wanted = !connected ? intro : arena.isLoaded ? arena.name : lobby;
+                string wanted = !connected ? intro : arena.isLoaded ? InGame.SceneName : lobby;
                 var next = SceneManager.GetSceneByName(wanted);
                 if (!next.isLoaded && (wanted == intro || wanted == lobby))
                 {

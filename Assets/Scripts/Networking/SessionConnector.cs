@@ -9,7 +9,7 @@ namespace CatchMe
 {
     public class SessionConnector : MonoBehaviour
     {
-        const byte ProtocolVersion = 11;
+        const byte ProtocolVersion = 12;
         public NetworkManager manager;
         public RoundController round;
         public string Notice { get; private set; }
@@ -51,7 +51,8 @@ namespace CatchMe
             leaving = false;
             seats.Clear();
             manager.NetworkConfig.ConnectionData = new byte[] { ProtocolVersion };
-            manager.GetComponent<UnityTransport>().SetConnectionData(ip.ToString(), 7777, "0.0.0.0");
+            var transport = manager.GetComponent<UnityTransport>();
+            transport.SetConnectionData(ip.ToString(), transport.ConnectionData.Port, "0.0.0.0");
             Notice = host ? "Opening room..." : "Connecting...";
             if (!(host ? manager.StartHost() : manager.StartClient())) Notice = "Could not start transport.";
         }
@@ -74,6 +75,8 @@ namespace CatchMe
             else if (!string.IsNullOrEmpty(manager.DisconnectReason)) Notice = manager.DisconnectReason;
             else Notice = "Host disconnected or unreachable.";
             Debug.Log($"[Classic] {(wasHost ? "Host" : "Client")} session stopped: {Notice}");
+            var game = SceneManager.GetSceneByName(InGame.SceneName);
+            if (game.isLoaded) SceneManager.UnloadSceneAsync(game);
             foreach (var map in round.config.maps)
             {
                 if (!map) continue;

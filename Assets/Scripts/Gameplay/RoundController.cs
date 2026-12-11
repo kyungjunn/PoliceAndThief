@@ -18,7 +18,7 @@ namespace CatchMe
         readonly Dictionary<ulong, int> policeTurns = new();
         readonly Queue<ChasePlayer> jail = new();
         ulong lastPolice;
-        bool loadComplete, loadFailed, unloading, unloadStarted;
+        bool mapRequested, loadComplete, loadFailed, unloading, unloadStarted;
         ClassicArena arena;
 
         public ChasePlayer[] Roster() => FindObjectsByType<ChasePlayer>(FindObjectsSortMode.None)
@@ -63,7 +63,7 @@ namespace CatchMe
 
         void Loaded(string name, LoadSceneMode mode, List<ulong> complete, List<ulong> timedOut)
         {
-            if (name != ArenaName) return;
+            if (name != ArenaName && name != InGame.SceneName) return;
             loadComplete = true;
             loadFailed |= timedOut.Count != 0 || complete.Count != config.capacity;
         }
@@ -99,6 +99,15 @@ namespace CatchMe
                     }
                     if (!loadComplete) break;
                     if (loadFailed || players.Length != config.capacity) { ReturnToLobby(); break; }
+                    if (!mapRequested)
+                    {
+                        loadComplete = false;
+                        mapRequested = true;
+                        var game = FindFirstObjectByType<InGame>();
+                        if (!game || game.LoadMap(NetworkManager, Map(ResolvedMapId.Value.ToString())) != SceneEventProgressStatus.Started)
+                            ReturnToLobby();
+                        break;
+                    }
                     Prepare(players, now);
                     break;
                 case Phase.Preparing:
@@ -245,13 +254,14 @@ namespace CatchMe
         void TryUnload()
         {
             var scene = SceneManager.GetSceneByName(ArenaName);
+            if (!scene.isLoaded) scene = SceneManager.GetSceneByName(InGame.SceneName);
             if (!scene.isLoaded) { FinishReturn(); return; }
             unloadStarted = NetworkManager.SceneManager.UnloadScene(scene) == SceneEventProgressStatus.Started;
         }
 
         void Unloaded(string name, LoadSceneMode mode, List<ulong> complete, List<ulong> timedOut)
         {
-            if (unloading && name == ArenaName) FinishReturn();
+            if (unloading && (name == ArenaName || name == InGame.SceneName)) unloadStarted = false;
         }
 
         void FinishReturn()

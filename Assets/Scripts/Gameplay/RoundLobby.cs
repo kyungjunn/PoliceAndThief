@@ -91,8 +91,8 @@ namespace CatchMe
             ResolvedMapId.Value = new FixedString64Bytes(chosen.mapId);
             State.Value = Phase.Loading;
             RoundId.Value++;
-            loadComplete = loadFailed = false;
-            if (NetworkManager.SceneManager.LoadScene(chosen.sceneName, LoadSceneMode.Additive) != SceneEventProgressStatus.Started)
+            mapRequested = loadComplete = loadFailed = false;
+            if (NetworkManager.SceneManager.LoadScene(InGame.SceneName, LoadSceneMode.Additive) != SceneEventProgressStatus.Started)
                 ReturnToLobby();
         }
 

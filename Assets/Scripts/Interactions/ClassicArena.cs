@@ -5,7 +5,6 @@ namespace CatchMe
 {
     public class ClassicArena : MonoBehaviour
     {
-        public Camera chaseCamera;
         public Transform policeSpawn, jail, jailIntake, fallbackExit;
         public Transform[] thiefSpawns, exits, terminals;
         [Tooltip("Left and right approach markers outside the common station.")]

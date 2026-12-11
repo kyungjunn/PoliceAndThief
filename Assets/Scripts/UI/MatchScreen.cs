@@ -17,6 +17,7 @@ namespace CatchMe
         public GameObject hud, results, resume, leave, rematch;
         SessionConnector session;
         ClassicArena arena;
+        InGame game;
         Text jailMarker;
         LobbySeat[] lobbySeats;
         Camera lobbyCamera;
@@ -203,7 +204,9 @@ namespace CatchMe
                 jailMarker.rectTransform.sizeDelta = new Vector2(230, 52);
             }
             var pos = arena.jailIntake.position;
-            Vector3 vp = arena.chaseCamera.WorldToViewportPoint(pos + Vector3.up * 2);
+            if (!game) game = FindFirstObjectByType<InGame>();
+            if (!game) return;
+            Vector3 vp = game.chaseCamera.WorldToViewportPoint(pos + Vector3.up * 2);
             var d = new Vector2(vp.x-.5f, vp.y-.5f);
             if (vp.z < 0) { d = -d; if (d.sqrMagnitude < .0001f) d = Vector2.down; }
             if (vp.z < 0 || Mathf.Abs(d.x) > .41f || Mathf.Abs(d.y) > .31f)
