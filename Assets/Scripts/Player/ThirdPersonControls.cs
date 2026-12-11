@@ -15,6 +15,7 @@ namespace CatchMe
         Camera view;
         float yaw, pitch = 18;
         uint sequence, actionSequence, lastReleaseSequence;
+        Transform heldDevice;
         bool engaged, cursorReleased, wasInteractSent;
 
         public bool NeedsCursor => engaged && Application.isFocused && Cursor.lockState != CursorLockMode.Locked;
@@ -34,6 +35,7 @@ namespace CatchMe
             attack = controls["Attack"];
             stealth = controls["Crouch"];
             dash = controls.AddAction("Dash", InputActionType.Button, "<Keyboard>/q");
+            interact.performed += InteractPressed;
             interact.canceled += InteractCanceled;
             controls.Enable();
             NetworkManager.NetworkTickSystem.Tick += SendInput;
@@ -66,6 +68,7 @@ namespace CatchMe
 
         void InteractCanceled(InputAction.CallbackContext context)
         {
+            heldDevice = null;
             // An up/down pair can happen entirely between two network ticks.
             if (!wasInteractSent || !IsSpawned || !InRound) return;
             wasInteractSent = false;
@@ -73,14 +76,59 @@ namespace CatchMe
             player.RescueInputRpc(round.RoundId.Value, sequence, false, lastReleaseSequence);
         }
 
-        bool WantsRescue()
+        bool NearDevice(out Transform point)
         {
-            if (!CanPlay || round.State.Value != Phase.Playing || !round.HasPrisoner.Value ||
-                player.Police.Value || player.Captured.Value || !interact.IsPressed()) return false;
+            point = null;
+            if (player.Police.Value || !round.HasPrisoner.Value || !arena || player.Spot) return false;
+            arena.NearestPoint(transform.position, round.Security.Value == GatePhase.Open, out point);
+            return Vector3.Distance(transform.position + Vector3.up, point.position) <= round.config.rescueRange + .25f;
+        }
 
+        bool WantsRescue() => heldDevice && CanPlay && interact.IsPressed() &&
+            NearDevice(out var point) && point == heldDevice;
+
+        InteriorTarget Candidate()
+        {
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
-            // Allow for the difference between the interpolated client and server positions.
-            return arena && arena.IsNearPoint(transform.position, round.Security.Value == GatePhase.Open, round.config.rescueRange + .25f);
+            if (!arena || round.State.Value != Phase.Playing || player.Captured.Value || player.Dragged.Value) return null;
+            if (player.Spot) return player.Spot;
+            if (!player.Grounded || NearDevice(out _) || (player.IsCarrying &&
+                arena.CheckIntake(transform.position, true, round.config.jailIntakeRange) != ClassicArena.IntakeStatus.Outside)) return null;
+            float best = float.PositiveInfinity;
+            InteriorTarget found = null;
+            foreach (var target in arena.Targets)
+                if (target.CanUse(player) && (!player.IsCarrying || target is NetworkDoor) && target.Reachable(player, AimForward, out float distance) && distance < best)
+                { best = distance; found = target; }
+            return found;
+        }
+
+        public string InteriorPrompt
+        {
+            get
+            {
+                if (Time.unscaledTime < player.NoticeUntil) return player.InteriorNotice;
+                var target = Candidate();
+                if (!target) return null;
+                return target.Prompt(player);
+            }
+        }
+
+        void InteractPressed(InputAction.CallbackContext context)
+        {
+            if (!CanPlay || player.Captured.Value || round.State.Value != Phase.Playing) return;
+            if (!arena) arena = FindFirstObjectByType<ClassicArena>();
+            if (NearDevice(out var point)) { heldDevice = point; return; }
+            if (!CanInput || !arena) return;
+            if (player.IsCarrying && arena.CheckIntake(transform.position, player.Grounded,
+                round.config.jailIntakeRange) != ClassicArena.IntakeStatus.Outside)
+            {
+                player.ActionRpc(round.RoundId.Value, ++actionSequence, ChasePlayer.Deposit);
+                return;
+            }
+            var target = Candidate();
+            if (!target) return;
+            var action = target is HideSpot hideSpot ? hideSpot.ActionFor(player) : InteriorAction.Use;
+            player.RequestInteractRpc(round.RoundId.Value, ++actionSequence, target.NetworkObject, action);
         }
 
         void Update()
@@ -123,11 +171,7 @@ namespace CatchMe
             byte actions = 0;
             if (jump.WasPressedThisFrame()) actions |= ChasePlayer.Jump;
             if (dash.WasPressedThisFrame()) actions |= ChasePlayer.Skill;
-            if (player.Police.Value)
-            {
-                if (attack.WasPressedThisFrame()) actions |= ChasePlayer.Arrest;
-                if (interact.WasPressedThisFrame()) actions |= ChasePlayer.Deposit;
-            }
+            if (player.Police.Value && attack.WasPressedThisFrame()) actions |= ChasePlayer.Arrest;
             if (actions != 0) player.ActionRpc(round.RoundId.Value, ++actionSequence, actions);
         }
 
@@ -145,13 +189,24 @@ namespace CatchMe
             if (!view)
             {
                 var game = FindFirstObjectByType<InGame>();
-                if (!game || !game.chaseCamera) return;
+                if (!game) return;
                 view = game.chaseCamera;
             }
             var pivot = transform.position + Vector3.up * 1.45f;
-            var rotation = Quaternion.Euler(pitch, yaw, 0);
+            if (!arena) arena = FindFirstObjectByType<ClassicArena>();
+            var spot = player.Spot;
+            float range = arena && arena.Inside(transform.position) ? 2.2f : 4.5f;
+            float angle = yaw;
+            if (spot)
+            {
+                pivot = spot.cameraAnchor.position;
+                range = spot.underDesk ? .23f : .08f;
+                float centre = spot.transform.eulerAngles.y + 180;
+                angle = centre + Mathf.Clamp(Mathf.DeltaAngle(centre, yaw), -65, 65);
+            }
+            var rotation = Quaternion.Euler(spot ? Mathf.Clamp(pitch, -15, 30) : pitch, angle, 0);
             var back = rotation * Vector3.back;
-            float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, 4.5f, 1) ? Mathf.Max(.15f, hit.distance - .08f) : 4.5f;
+            float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, range, 1, QueryTriggerInteraction.Ignore) ? Mathf.Max(0, hit.distance - .08f) : range;
             view.transform.SetPositionAndRotation(pivot + back * distance, rotation);
         }
 
@@ -159,6 +214,7 @@ namespace CatchMe
         {
             if (controls == null) return;
             if (NetworkManager.NetworkTickSystem != null) NetworkManager.NetworkTickSystem.Tick -= SendInput;
+            interact.performed -= InteractPressed;
             interact.canceled -= InteractCanceled;
             controls.Dispose();
             controls = null;

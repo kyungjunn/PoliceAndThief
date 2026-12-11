@@ -10,7 +10,7 @@ namespace CatchMe
         Transform left, right, leftForearm, rightForearm;
         LineRenderer leftCuff, rightCuff, chain;
         TrailRenderer boost;
-        bool cuffed, handsBound;
+        bool cuffed, handsBound, feetPlanted;
 
         void Awake()
         {
@@ -24,6 +24,21 @@ namespace CatchMe
 
         void OnAnimatorIK(int layer)
         {
+            if (player.IsSpawned && player.Crouched.Value)
+            {
+                // Plant the feet while lowering the hips. The humanoid solver bends both knees.
+                var stance = player.transform;
+                body.bodyPosition -= stance.up * .58f;
+                PlantFoot(AvatarIKGoal.LeftFoot, stance.TransformPoint(new Vector3(-.14f, .08f, .14f)));
+                PlantFoot(AvatarIKGoal.RightFoot, stance.TransformPoint(new Vector3(.14f, .08f, .14f)));
+                feetPlanted = true;
+            }
+            else if (feetPlanted)
+            {
+                body.SetIKPositionWeight(AvatarIKGoal.LeftFoot, 0);
+                body.SetIKPositionWeight(AvatarIKGoal.RightFoot, 0);
+                feetPlanted = false;
+            }
             if (!player.IsSpawned || !player.Captured.Value)
             {
                 if (handsBound)
@@ -39,6 +54,12 @@ namespace CatchMe
             var centre = root.position + root.up * 1.02f + root.forward * .32f;
             SetHand(AvatarIKGoal.LeftHand, centre - root.right * .095f);
             SetHand(AvatarIKGoal.RightHand, centre + root.right * .095f);
+        }
+
+        void PlantFoot(AvatarIKGoal foot, Vector3 position)
+        {
+            body.SetIKPositionWeight(foot, 1);
+            body.SetIKPosition(foot, position);
         }
 
         void SetHand(AvatarIKGoal hand, Vector3 target)

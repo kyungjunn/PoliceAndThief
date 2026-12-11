@@ -1,0 +1,37 @@
+using UnityEngine;
+
+namespace CatchMe
+{
+    public partial class RoundController
+    {
+        void ResolveInteractions(ChasePlayer[] players, double now)
+        {
+            foreach (var p in players)
+            {
+                var target = p.PendingTarget;
+                p.PendingTarget = null;
+                if (!target || !target.IsSpawned || target.gameObject.scene != arena.gameObject.scene ||
+                    p.Captured.Value || p.Dragged.Value || p.WantsRescue || p.ActionEndsAt.Value > now) continue;
+                var action = p.PendingInteriorAction;
+                var spot = p.Spot;
+                if (spot)
+                {
+                    if (spot != target || now < p.ExitReady) continue;
+                }
+                else if (!target.CanUse(p) || !p.Grounded || p.Dashing(now) || !target.Reachable(p, p.transform.forward, out _) ||
+                    (p.IsCarrying && (target is HideSpot || arena.CheckIntake(p.transform.position, true,
+                        config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready))) continue;
+                target.Use(p, players, now, action);
+                Physics.SyncTransforms();
+            }
+        }
+
+        void ResetInteractions()
+        {
+            if (!arena) return;
+            foreach (var target in arena.Targets)
+                if (target && target.IsSpawned) target.ResetInteraction();
+            foreach (var p in Roster()) p.PendingTarget = null;
+        }
+    }
+}

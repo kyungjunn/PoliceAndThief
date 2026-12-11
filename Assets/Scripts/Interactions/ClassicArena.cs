@@ -5,6 +5,15 @@ namespace CatchMe
 {
     public class ClassicArena : MonoBehaviour
     {
+        InteriorTarget[] targets;
+        public InteriorTarget[] Targets => targets ??= GetComponentsInChildren<InteriorTarget>();
+        public Transform interiorBounds;
+        public bool Inside(Vector3 position)
+        {
+            if (!interiorBounds) return false;
+            var p = interiorBounds.InverseTransformPoint(position);
+            return Mathf.Abs(p.x) < 5 && Mathf.Abs(p.z) < 4 && p.y >= -.1f && p.y < 3.3f;
+        }
         public Transform policeSpawn, jail, jailIntake, fallbackExit;
         public Transform[] thiefSpawns, exits, terminals;
         [Tooltip("Left and right approach markers outside the common station.")]

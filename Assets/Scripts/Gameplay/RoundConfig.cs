@@ -29,6 +29,9 @@ namespace CatchMe
         public float EscortSpeed(int count) => Mathf.Max(minimumEscortSpeedMultiplier,
             1 - escortPenaltyPerPlayer * Mathf.Max(0, count - escortPenaltyStartCount + 1));
 
+        [Header("Interior interactions")]
+        public float interactionRange = 1.6f, interactionHalfAngle = 60, hideCooldown = 1.5f;
+
         public float jailIntakeRange = 2.25f;
         public float rescueRange = 1.5f, hackTime = 3, gateTravel = .8f, openSeconds = 25, resetSeconds = 5;
         public float rescueTime = 2.5f, rescueCooldown = 2, grilleCycle = 1.2f;

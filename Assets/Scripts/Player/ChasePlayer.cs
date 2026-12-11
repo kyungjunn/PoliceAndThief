@@ -4,7 +4,7 @@ using UnityEngine;
 
 namespace CatchMe
 {
-    public class ChasePlayer : NetworkBehaviour
+    public partial class ChasePlayer : NetworkBehaviour
     {
         public NetworkVariable<bool> Ready = new(), Police = new(), Captured = new(), Dragged = new();
         internal static readonly NetworkObjectReference NoOfficer = new((NetworkObject)null);
@@ -64,7 +64,7 @@ namespace CatchMe
         public bool Grounded => motor && (motor.enabled ? motor.isGrounded :
             Physics.Raycast(transform.position + Vector3.up * .1f, Vector3.down, .24f, 1, QueryTriggerInteraction.Ignore));
 
-        public bool WantsRescue => rescueInput.Holding && !Captured.Value && !Dragged.Value && !Police.Value;
+        public bool WantsRescue => rescueInput.Holding && !Spot && !Captured.Value && !Dragged.Value && !Police.Value;
 
         public void ClearRescueInput() => rescueInput.Stop();
 
@@ -78,6 +78,11 @@ namespace CatchMe
                 UnityEngine.SceneManagement.SceneManager.MoveGameObjectToScene(gameObject, round.gameObject.scene);
             motor = GetComponent<CharacterController>();
             motor.enabled = IsServer;
+            standingHeight = motor.height;
+            standingCenter = motor.center;
+            modelScale = animator.transform.localScale;
+            Crouched.OnValueChanged += ApplyCrouch;
+            ApplyCrouch(false, Crouched.Value);
             Pose.OnValueChanged += Animate;
             Animate(Pose.Value, Pose.Value);
         }
@@ -87,7 +92,12 @@ namespace CatchMe
             animator.CrossFadeInFixedTime(PoseHashes[(int)current], .09f);
         }
 
-        public override void OnNetworkDespawn() => Pose.OnValueChanged -= Animate;
+        public override void OnNetworkDespawn()
+        {
+            if (IsServer && Spot) Spot.Forget(this);
+            Crouched.OnValueChanged -= ApplyCrouch;
+            Pose.OnValueChanged -= Animate;
+        }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Owner)]
         public void ReadyRpc(bool value, uint revision)
@@ -121,7 +131,7 @@ namespace CatchMe
 
         void UpdateRescueInput(uint sequence, bool holding, uint releaseSequence)
         {
-            bool eligible = holding && !Captured.Value && !Police.Value && round.CanRequestRescue(transform.position);
+            bool eligible = holding && !Spot && !Captured.Value && !Police.Value && round.CanRequestRescue(transform.position);
             HoldInterrupted |= rescueInput.Apply(sequence, releaseSequence, eligible, NetworkManager.ServerTime.Tick);
         }
 
@@ -189,6 +199,12 @@ namespace CatchMe
             pending = 0;
             if ((actions & (Jump | Skill)) != 0) HoldInterrupted = true;
             if (Dragged.Value) return 0;
+            if (Spot)
+            {
+                move = default;
+                if (now >= regenAt) Stamina.Value = Mathf.Min(c.staminaMax, Stamina.Value + dt * c.staminaRegen);
+                return 0;
+            }
             int tick = NetworkManager.ServerTime.Tick;
             if (tick - lastInputTick >= 3)
             {

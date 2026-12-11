@@ -134,6 +134,7 @@ namespace CatchMe
             arena = FindFirstObjectByType<ClassicArena>();
             if (!arena || !arena.policeSpawn || arena.thiefSpawns.Length < players.Length - 1) { ReturnToLobby(); return; }
             arena.PrepareRoutes();
+            ResetInteractions();
             hacking = arena.terminals.Select(_ => new RescueTerminal.Hold()).ToArray();
             ResetSecurity();
             foreach (var p in players) policeTurns.TryAdd(p.OwnerClientId, 0);
@@ -171,6 +172,11 @@ namespace CatchMe
         void Simulate(ChasePlayer[] players, double now)
         {
             bool playing = State.Value == Phase.Playing;
+            if (playing)
+            {
+                foreach (var target in arena.Targets) target.Advance(players, now);
+                Physics.SyncTransforms();
+            }
             ChasePlayer officer = null;
             byte action = 0;
             foreach (var player in players)
@@ -189,6 +195,8 @@ namespace CatchMe
                 TryArrest(officer, players, now);
             UpdateEscort(now);
             UpdateRescue(players, now);
+            ResolveInteractions(players, now);
+            Physics.SyncTransforms();
             if (players.All(p => p.Police.Value || p.Captured.Value)) Finish(Outcome.AllThievesCaughtOrLeft);
         }
 
@@ -205,7 +213,7 @@ namespace CatchMe
                 offset.y = 0;
                 if (distance >= closest || distance > config.arrestRange ||
                     Vector3.Angle(officer.transform.forward, offset) > config.arrestHalfAngle ||
-                    !ClassicArena.Visible(officer.transform.position + Vector3.up, p.transform.position + Vector3.up)) continue;
+                    !ClassicArena.Visible(officer.transform.position + Vector3.up, p.transform.position + Vector3.up * (p.Crouched.Value ? .48f : 1))) continue;
                 closest = distance;
                 target = p;
             }
@@ -214,6 +222,7 @@ namespace CatchMe
                 Debug.Log($"[Classic] round={RoundId.Value} recapture={target.OwnerClientId} after={now-target.BoostUntil.Value+config.boostSeconds:F2}");
             target.BoostUntil.Value = 0;
             target.HelpNoticeUntil.Value = 0;
+            if (target.Spot) target.LeaveSpot(now);
             AttachPrisoner(officer, target, now);
             officer.Arrests.Value++;
             TotalArrests.Value++;
@@ -221,6 +230,7 @@ namespace CatchMe
 
         void Finish(Outcome outcome)
         {
+            ResetInteractions();
             ClearEscort();
             foreach (var p in jail)
                 if (p && p.IsSpawned && p.Captured.Value)
@@ -238,6 +248,7 @@ namespace CatchMe
         public void ReturnToLobby()
         {
             if (!IsServer || unloading) return;
+            ResetInteractions();
             var previous = State.Value;
             unloading = true;
             unloadStarted = false;
