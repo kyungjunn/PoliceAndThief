@@ -16,7 +16,7 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d3ad50e202c854fbc8a8aab72adaf7c3, type: 2}
   capacity: 4
   preparationSeconds: 10
-  matchSeconds: 180
+  matchSeconds: 300
   policeSpeed: 6.2
   thiefSpeed: 5.5
   sprintSpeed: 7.5

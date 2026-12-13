@@ -1880,7 +1880,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5680627904186288250, guid: f94fc46d1e97a49ddab35a591acb41b4, type: 3}
       propertyPath: m_Text
-      value: 03:00
+      value: 05:00
       objectReference: {fileID: 0}
     - target: {fileID: 5680627904186288250, guid: f94fc46d1e97a49ddab35a591acb41b4, type: 3}
       propertyPath: m_FontData.m_Font
