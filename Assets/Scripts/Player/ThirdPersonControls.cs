@@ -129,7 +129,12 @@ namespace CatchMe
             }
             var target = Candidate();
             if (!target) return;
-            var action = target is HideSpot hideSpot ? hideSpot.ActionFor(player) : InteriorAction.Use;
+            var action = target switch
+            {
+                HideSpot hideSpot => hideSpot.ActionFor(player),
+                NetworkDoor door => door.Action,
+                _ => InteriorAction.Use
+            };
             player.RequestInteractRpc(round.RoundId.Value, ++actionSequence, target.NetworkObject, action);
         }
 

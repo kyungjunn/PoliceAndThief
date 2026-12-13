@@ -47,6 +47,7 @@ public static class ClassicInteriorCheck
                 if (target is NetworkDoor door)
                 {
                     Require(door.hinge && door.leaf && door.leaf.transform.IsChildOf(door.hinge), door.name + " leaf");
+                    CheckSwingSpace(door);
                     var centre = door.transform.TransformPoint(.9f, 1, 0);
                     var axis = door.transform.forward;
                     Require(Physics.Linecast(centre - axis, centre + axis, out var hit, 1,
@@ -83,6 +84,24 @@ public static class ClassicInteriorCheck
             }
         });
         Debug.Log("Classic interior scene ownership, references, capsules and sightlines passed.");
+    }
+
+    static void CheckSwingSpace(NetworkDoor door)
+    {
+        // Leave the hinge recess out of the test. The free end must clear both sides.
+        var t = door.transform;
+        float width = door.leaf.size.x * door.leaf.transform.lossyScale.x;
+        const float recess = .15f;
+        var half = new Vector3((width - recess) * .5f, door.leaf.bounds.extents.y - .03f,
+            door.leaf.size.z * door.leaf.transform.lossyScale.z * .5f);
+        for (int i = -18; i <= 18; i++)
+        {
+            var rotation = t.rotation * Quaternion.Euler(0, door.openAngle * i / 18, 0);
+            var centre = door.hinge.position + rotation * Vector3.right * (half.x + recess);
+            centre.y = door.leaf.bounds.center.y;
+            foreach (var hit in Physics.OverlapBox(centre, half, rotation, 1, QueryTriggerInteraction.Ignore))
+                Require(hit.transform.IsChildOf(t), $"{t.parent.name}/{door.name} swing blocked by {hit.name}");
+        }
     }
 
     static void CheckScene(string name, Action<Scene> check)

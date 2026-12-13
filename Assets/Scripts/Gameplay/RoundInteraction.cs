@@ -23,7 +23,11 @@ namespace CatchMe
                     !target.CanUse(p) || !p.Grounded || p.Dashing(now) ||
                     (p.IsCarrying && (target is not NetworkDoor || arena.CheckIntake(p.transform.position, true,
                         config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready))) continue;
-                else if (!target.Reachable(p, p.transform.forward, out _)) continue;
+                else if (!target.Reachable(p, p.transform.forward, out _))
+                {
+                    if (target is NetworkDoor) p.InteriorNoticeRpc("문 가까이에서 문을 바라보세요");
+                    continue;
+                }
                 target.Use(p, players, now, action);
                 Physics.SyncTransforms();
             }
