@@ -69,7 +69,13 @@ public static class ClassicInteriorCheck
                     continue;
                 }
                 var spot = (HideSpot)target;
-                Require(spot.cameraAnchor && (spot.underDesk || spot.hinge && spot.panel), spot.name + " presentation");
+                Require(spot.cameraAnchor, spot.name + " presentation");
+                if (!spot.underDesk)
+                {
+                    Require(spot.hinge && spot.rightHinge && spot.hinge != spot.rightHinge, spot.name + " hinges");
+                    CheckWardrobeLeaf(spot, spot.hinge, spot.panel, -1);
+                    CheckWardrobeLeaf(spot, spot.rightHinge, spot.rightPanel, 1);
+                }
                 foreach (var marker in new[] { spot.hideAnchor, spot.exitAnchor, spot.alternateExit })
                 {
                     Require(marker, spot.name + " marker");
@@ -84,6 +90,29 @@ public static class ClassicInteriorCheck
             }
         });
         Debug.Log("Classic interior scene ownership, references, capsules and sightlines passed.");
+    }
+
+    static void CheckWardrobeLeaf(HideSpot spot, Transform hinge, BoxCollider panel, int side)
+    {
+        var t = spot.transform;
+        Require(panel && panel.transform.IsChildOf(hinge) && hinge.localPosition.x * side > 0 &&
+            panel.GetComponentInChildren<MeshRenderer>(), spot.name + " leaf");
+        var from = t.TransformPoint(.4f * side, 1, -1.5f);
+        Require(Physics.Raycast(from, t.forward, out var hit, 1.5f, 1, QueryTriggerInteraction.Ignore) &&
+            hit.collider == panel, spot.name + " closed leaf");
+
+        // Project the open collider without moving the user's scene objects.
+        var turn = Quaternion.AngleAxis(-90 * side, t.up);
+        var centre = hinge.position + turn * (panel.bounds.center - hinge.position);
+        var half = Vector3.Scale(panel.size, panel.transform.lossyScale) * .5f;
+        var rotation = turn * panel.transform.rotation;
+        Require(Vector3.Dot(centre - hinge.position, t.forward) < 0, spot.name + " swing direction");
+        foreach (var exit in new[] { spot.exitAnchor, spot.alternateExit })
+        {
+            var local = Quaternion.Inverse(rotation) * (exit.position + Vector3.up - centre);
+            var bounds = new Bounds(Vector3.zero, half * 2);
+            Require(bounds.SqrDistance(local) > .36f * .36f, spot.name + " open leaf blocks exit");
+        }
     }
 
     static void CheckSwingSpace(NetworkDoor door)

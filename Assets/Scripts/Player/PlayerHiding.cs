@@ -24,7 +24,7 @@ namespace CatchMe
         {
             double now = NetworkManager.ServerTime.FixedTime;
             if (!Accept(id) || Captured.Value || round.State.Value != Phase.Playing ||
-                action > InteriorAction.CloseDoor || sequence <= interactionSequence || now < nextRequest || PendingTarget) return;
+                action > InteriorAction.ExitHideSpot || sequence <= interactionSequence || now < nextRequest || PendingTarget) return;
             interactionSequence = sequence;
             nextRequest = now + .1;
             if (reference.TryGet(out var obj, NetworkManager) && obj.IsSpawned)

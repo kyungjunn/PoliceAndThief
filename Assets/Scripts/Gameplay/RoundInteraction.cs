@@ -16,7 +16,7 @@ namespace CatchMe
                 var spot = p.Spot;
                 if (spot)
                 {
-                    if (spot != target || now < p.ExitReady) continue;
+                    if (spot != target || (action == InteriorAction.ExitHideSpot && now < p.ExitReady)) continue;
                 }
                 else if ((!p.Police.Value && HasPrisoner.Value && arena.IsNearPoint(p.transform.position,
                     Security.Value == GatePhase.Open, config.rescueRange + .25f)) ||

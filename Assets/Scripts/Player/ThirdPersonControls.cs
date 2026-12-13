@@ -8,7 +8,7 @@ namespace CatchMe
     {
         public InputActionAsset bindings;
         InputActionMap controls;
-        InputAction move, look, jump, sprint, stealth, dash, interact, attack;
+        InputAction move, look, jump, sprint, stealth, dash, interact, hide, attack;
         RoundController round;
         ClassicArena arena;
         ChasePlayer player;
@@ -36,9 +36,11 @@ namespace CatchMe
             jump = controls["Jump"];
             sprint = controls["Sprint"];
             interact = controls["Interact"];
+            hide = controls["Hide"];
             attack = controls["Attack"];
             stealth = controls["Crouch"];
             dash = controls.AddAction("Dash", InputActionType.Button, "<Keyboard>/q");
+            hide.performed += HidePressed;
             interact.performed += InteractPressed;
             interact.canceled += InteractCanceled;
             controls.Enable();
@@ -115,6 +117,12 @@ namespace CatchMe
             return target ? target.Prompt(player, roster) : null;
         }
 
+        void HidePressed(InputAction.CallbackContext context)
+        {
+            if (!CanInput || Candidate() is not HideSpot spot || spot.HideAction(player) is not InteriorAction action) return;
+            player.RequestInteractRpc(round.RoundId.Value, ++actionSequence, spot.NetworkObject, action);
+        }
+
         void InteractPressed(InputAction.CallbackContext context)
         {
             if (!CanPlay || player.Captured.Value || round.State.Value != Phase.Playing) return;
@@ -128,10 +136,10 @@ namespace CatchMe
                 return;
             }
             var target = Candidate();
-            if (!target) return;
+            if (!target || target is HideSpot { underDesk: true }) return;
             var action = target switch
             {
-                HideSpot hideSpot => hideSpot.ActionFor(player),
+                HideSpot hideSpot => hideSpot.PanelAction,
                 NetworkDoor door => door.Action,
                 _ => InteriorAction.Use
             };
@@ -292,6 +300,7 @@ namespace CatchMe
             if (controls == null) return;
             ResetCamera();
             if (NetworkManager.NetworkTickSystem != null) NetworkManager.NetworkTickSystem.Tick -= SendInput;
+            hide.performed -= HidePressed;
             interact.performed -= InteractPressed;
             interact.canceled -= InteractCanceled;
             controls.Dispose();

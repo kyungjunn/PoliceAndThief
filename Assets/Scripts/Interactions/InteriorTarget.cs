@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace CatchMe
 {
-    public enum InteriorAction : byte { Use, OpenWardrobe, CloseWardrobe, OpenDoor, CloseDoor }
+    public enum InteriorAction : byte { Use, OpenWardrobe, CloseWardrobe, OpenDoor, CloseDoor, EnterHideSpot, ExitHideSpot }
 
     public abstract class InteriorTarget : NetworkBehaviour
     {

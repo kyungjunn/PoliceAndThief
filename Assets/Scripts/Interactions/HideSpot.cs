@@ -8,6 +8,8 @@ namespace CatchMe
         public bool underDesk;
         public Transform hideAnchor, exitAnchor, alternateExit, cameraAnchor, hinge;
         public BoxCollider panel;
+        public Transform rightHinge;
+        public BoxCollider rightPanel;
         public NetworkVariable<bool> PanelOpen = new();
         ChasePlayer occupant;
         const float OpenAngle = 90;
@@ -15,24 +17,34 @@ namespace CatchMe
         public override bool CanUse(ChasePlayer player) => !player.Police.Value || !underDesk;
         // Let players operate the wardrobe from beyond the outward swing.
         protected override float ReachRange(RoundConfig rules) => base.ReachRange(rules) + (underDesk ? 0 : .6f);
-        protected override bool IsHandleSurface(Collider hit) => !underDesk && hit == panel;
+        protected override bool IsHandleSurface(Collider hit) => !underDesk && (hit == panel || hit == rightPanel);
 
-        internal InteriorAction ActionFor(ChasePlayer player)
+        internal InteriorAction PanelAction => PanelOpen.Value ? InteriorAction.CloseWardrobe : InteriorAction.OpenWardrobe;
+
+        internal InteriorAction? HideAction(ChasePlayer player)
         {
-            if (underDesk) return InteriorAction.Use;
-            if (player.Spot == this)
-                return PanelOpen.Value ? InteriorAction.CloseWardrobe : InteriorAction.Use;
-            if (!PanelOpen.Value) return InteriorAction.OpenWardrobe;
-            return player.Police.Value ? InteriorAction.CloseWardrobe : InteriorAction.Use;
+            if (player.Police.Value) return null;
+            if (player.Spot == this) return InteriorAction.ExitHideSpot;
+            return underDesk || PanelOpen.Value ? InteriorAction.EnterHideSpot : null;
         }
 
-        public override string Prompt(ChasePlayer player, ChasePlayer[] players) => ActionFor(player) switch
+        public override string Prompt(ChasePlayer player, ChasePlayer[] players)
         {
-            InteriorAction.OpenWardrobe => "E 옷장 열기",
-            InteriorAction.CloseWardrobe => "E 옷장 닫기",
-            _ when player.Spot != this => "E 숨기",
-            _ => underDesk ? "E 나오기" : "E 옷장 나가기"
-        };
+            var hide = HideAction(player);
+            if (underDesk) return hide == InteriorAction.ExitHideSpot ? "T 나오기" : "T 숨기";
+            if (SwingBlocked(players, !PanelOpen.Value))
+            {
+                if (!PanelOpen.Value || hide == null) return "옷장 문이 막혔습니다";
+                return hide == InteriorAction.ExitHideSpot ? "옷장 문이 막혔습니다 · T 나오기" : "옷장 문이 막혔습니다 · T 숨기";
+            }
+            if (!PanelOpen.Value) return hide == null ? "E 옷장 열기" : "E 옷장 열기 · T 나오기";
+            return hide switch
+            {
+                InteriorAction.ExitHideSpot => "E 옷장 닫기 · T 나오기",
+                InteriorAction.EnterHideSpot => "E 옷장 닫기 · T 숨기",
+                _ => "E 옷장 닫기"
+            };
+        }
 
         public override void OnNetworkSpawn()
         {
@@ -43,6 +55,7 @@ namespace CatchMe
         void SetPanel(bool before, bool open)
         {
             if (hinge) hinge.localRotation = Quaternion.Euler(0, open ? OpenAngle : 0, 0);
+            if (rightHinge) rightHinge.localRotation = Quaternion.Euler(0, open ? -OpenAngle : 0, 0);
         }
 
         bool Clear(ChasePlayer player, Transform marker, ChasePlayer[] players, bool crouch)
@@ -88,24 +101,40 @@ namespace CatchMe
         internal override void Use(ChasePlayer p, ChasePlayer[] players, double now, InteriorAction action)
         {
             // Keep a delayed press from performing a different action after the panel changes.
-            if (!CanUse(p) || action != ActionFor(p)) return;
-            if (action != InteriorAction.Use)
+            if (!CanUse(p)) return;
+            if (!underDesk && action == PanelAction)
             {
                 TrySetPanel(p, players, action == InteriorAction.OpenWardrobe);
                 return;
             }
-            if (p == occupant) { TryExit(p, players, now); return; }
+            if (action != HideAction(p)) return;
+            if (action == InteriorAction.ExitHideSpot)
+            {
+                if (p == occupant) TryExit(p, players, now);
+                return;
+            }
             if (occupant) { p.InteriorNoticeRpc("사용 중"); return; }
-            if (now < p.NextHide || !Clear(p, hideAnchor, players, underDesk) ||
-                !Exit(p, players) || !PathClear(p.transform.position, hideAnchor.position, p, players)) return;
+            if (now < p.NextHide) { p.InteriorNoticeRpc("잠시 후 다시 숨을 수 있습니다"); return; }
+            if (!Clear(p, hideAnchor, players, underDesk) || !Exit(p, players) ||
+                !PathClear(p.transform.position, hideAnchor.position, p, players))
+            {
+                p.InteriorNoticeRpc("은신처 입구가 막혔습니다");
+                return;
+            }
             occupant = p;
             p.EnterSpot(this, now);
         }
 
-        bool SwingBlocked(ChasePlayer[] players, bool open) =>
-            NetworkDoor.SwingBlocked(players, hinge, transform.rotation,
-                panel.size.x * panel.transform.lossyScale.x, panel.bounds.max.y - hinge.position.y,
-                open ? 0 : OpenAngle, open ? OpenAngle : 0);
+        bool SwingBlocked(ChasePlayer[] players, bool open)
+        {
+            // The right leaf starts along -X. Both free ends swing toward local -Z.
+            bool Blocked(Transform pivot, BoxCollider leaf, Quaternion closed, float angle) =>
+                NetworkDoor.SwingBlocked(players, pivot, closed, leaf.size.x * leaf.transform.lossyScale.x,
+                    leaf.bounds.max.y - pivot.position.y, open ? 0 : angle, open ? angle : 0);
+
+            return Blocked(hinge, panel, transform.rotation, OpenAngle) ||
+                (rightHinge && Blocked(rightHinge, rightPanel, transform.rotation * Quaternion.Euler(0, 180, 0), -OpenAngle));
+        }
 
         void TrySetPanel(ChasePlayer p, ChasePlayer[] players, bool open)
         {
