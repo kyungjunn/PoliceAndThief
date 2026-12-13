@@ -1,0 +1,633 @@
+Classic City V3.0 / Unity 6000.3.10f1 / 1 host and 3 clients, 30 Hz, local automated matches
+Filtered server events with 5 s position samples and peer result confirmations. Positions ordered by owner ID.
+A = waiting through preparation, B = move during preparation. Round clock starts after preparation.
+
+[A]
+PLAY R1 0.02 START owner=0 police=0 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R1 0.02 P0 free (0.00, 0.05, -17.00)
+PLAY R1 0.02 P1 free (-2.00, 0.09, 12.00)
+PLAY R1 0.02 P2 free (0.00, 0.09, 12.00)
+PLAY R1 0.02 P3 free (2.00, 0.09, 12.00)
+PLAY R1 0.02 TRACK (0.0, 0.1, -17.0) (-2.0, 0.1, 12.0) (0.0, 0.1, 12.0) (2.0, 0.1, 12.0) doors=0
+PLAY R1 0.35 SIGHT
+PLAY R1 4.58 P2 wardrobe (-3.65, 0.08, 36.72)
+PLAY R1 5.02 TRACK (-7.4, 0.1, 10.2) (-24.1, 0.1, -1.0) (-3.7, 0.1, 36.7) (-9.3, 0.1, 10.9) doors=2
+PLAY R1 5.40 ARREST 1
+PLAY R1 5.40 P3 dragged (-8.79, 0.10, 11.28)
+PLAY R1 6.85 P1 desk (-30.80, 0.08, 5.65)
+PLAY R1 10.00 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R1 10.04 TRACK (-0.5, 0.1, -21.4) (-30.8, 0.1, 5.7) (-3.7, 0.1, 36.7) (-1.3, 0.1, -29.0) doors=2
+PLAY R1 10.07 P1 free (-31.28, 0.08, 4.37)
+PLAY R1 10.07 P2 free (-4.06, 0.08, 34.72)
+PLAY R1 15.05 TRACK (22.3, 0.1, 2.3) (-25.0, 0.1, 12.5) (-14.0, 0.1, 10.4) (-1.3, 0.1, -29.0) doors=3
+[Classic] round=1 hold_start gate=Locked slot=0 player=1 at=26.33
+PLAY R1 17.67 P2 wardrobe (-23.40, 0.08, 5.75)
+PLAY R1 18.47 GATE Opening
+PLAY R1 19.32 GATE Open
+PLAY R1 19.75 P2 free (-23.81, 0.08, 3.75)
+PLAY R1 20.05 TRACK (35.2, 0.1, 16.5) (-24.6, 0.1, 13.8) (-22.2, 0.1, 4.0) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 25.07 TRACK (27.5, 0.1, 5.8) (-15.1, 0.1, -12.5) (-0.1, 0.1, 22.3) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 27.50 P2 wardrobe (-3.65, 0.08, 36.72)
+[Classic] round=1 hold_start gate=Open slot=0 player=1 at=38.63
+PLAY R1 29.60 P2 free (-4.06, 0.08, 34.72)
+PLAY R1 30.07 TRACK (-0.7, 0.1, -14.8) (-12.6, 0.1, -27.1) (-2.2, 0.1, 34.3) (-1.3, 0.1, -29.0) doors=4
+[Classic] round=1 release=3 at=41.13 wait=20.27
+PLAY R1 30.28 RESCUE 1
+PLAY R1 30.28 P3 free (2.90, 0.06, -24.50)
+PLAY R1 31.52 GATE Closing
+[Classic] round=1 recapture=3 after=1.43
+PLAY R1 31.72 ARREST 2
+PLAY R1 31.72 P3 dragged (2.67, 0.06, -24.76)
+PLAY R1 32.00 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R1 32.33 GATE Resetting
+PLAY R1 35.10 TRACK (-14.1, 0.1, -7.9) (-15.1, 0.1, -4.4) (7.2, 0.1, 6.8) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 37.33 GATE Locked
+PLAY R1 40.10 TRACK (-17.6, 0.1, 23.2) (-17.6, 0.3, 24.6) (26.5, 0.1, 6.3) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 40.85 P2 desk (28.32, 0.08, 9.70)
+PLAY R1 42.15 ARREST 3
+PLAY R1 42.15 P1 dragged (-21.87, 0.10, 30.47)
+PLAY R1 42.92 P2 free (27.84, 0.08, 8.42)
+PLAY R1 45.13 TRACK (-14.4, 0.1, 9.4) (-15.3, 0.1, 10.2) (29.1, 0.1, 14.0) (-1.3, 0.1, -29.0) doors=4
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=56.83
+PLAY R1 48.98 GATE Opening
+PLAY R1 49.67 P1 jailed (0.00, 0.08, -29.00)
+PLAY R1 49.80 GATE Open
+PLAY R1 50.17 TRACK (-3.2, 0.1, -20.7) (0.0, 0.1, -29.0) (25.6, 0.1, 13.9) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 55.18 TRACK (-5.0, 0.1, -26.2) (0.0, 0.1, -29.0) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 60.20 TRACK (10.2, 0.1, -27.3) (0.0, 0.1, -29.0) (32.3, 0.1, 5.5) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 65.23 TRACK (-11.4, 0.1, -27.0) (0.0, 0.1, -29.0) (31.4, 0.1, 4.1) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 70.25 TRACK (11.7, 0.1, -27.0) (0.0, 0.1, -29.0) (32.5, 0.1, 5.7) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 74.82 GATE Closing
+PLAY R1 75.28 TRACK (-4.2, 0.1, -23.4) (0.0, 0.1, -29.0) (32.9, 0.1, 8.2) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 75.65 GATE Resetting
+PLAY R1 80.28 TRACK (7.8, 0.1, 12.1) (0.0, 0.1, -29.0) (25.1, 0.1, 15.9) (-1.3, 0.1, -29.0) doors=4
+PLAY R1 80.65 GATE Locked
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=91.53
+PLAY R1 83.67 GATE Opening
+PLAY R1 84.50 GATE Open
+PLAY R1 85.30 TRACK (21.3, 0.1, 21.9) (0.0, 0.1, -29.0) (27.6, 0.1, 11.9) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 90.30 TRACK (3.5, 0.1, -8.4) (0.0, 0.1, -29.0) (31.8, 0.1, 5.5) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 95.31 TRACK (12.1, 0.1, -26.3) (0.0, 0.1, -29.0) (31.4, 0.1, 4.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 100.32 TRACK (-11.5, 0.1, -27.0) (0.0, 0.1, -29.0) (32.6, 0.1, 5.7) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 105.32 TRACK (10.5, 0.1, -27.0) (0.0, 0.1, -29.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 109.50 GATE Closing
+PLAY R1 110.32 TRACK (-0.9, 0.1, -18.8) (0.0, 0.1, -29.0) (32.6, 0.1, 9.8) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 110.35 GATE Resetting
+PLAY R1 115.34 GATE Locked
+PLAY R1 115.34 TRACK (9.4, 0.1, 17.4) (0.0, 0.1, -29.0) (25.2, 0.1, 15.9) (-1.3, 0.1, -29.0) doors=5
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=126.23
+PLAY R1 118.41 GATE Opening
+PLAY R1 119.25 GATE Open
+PLAY R1 120.35 TRACK (20.5, 0.1, 25.5) (0.0, 0.1, -29.0) (30.6, 0.1, 11.8) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 125.35 TRACK (4.2, 0.1, -4.8) (0.0, 0.1, -29.0) (31.4, 0.1, 4.9) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 130.37 TRACK (12.0, 0.1, -26.2) (0.0, 0.1, -29.0) (32.6, 0.1, 5.9) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 135.40 TRACK (-11.6, 0.1, -27.0) (0.0, 0.1, -29.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 140.42 TRACK (5.2, 0.1, -26.6) (0.0, 0.1, -29.0) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 144.24 GATE Closing
+PLAY R1 145.07 GATE Resetting
+PLAY R1 145.44 TRACK (5.1, 0.1, -23.9) (0.0, 0.1, -29.0) (32.3, 0.1, 12.0) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 150.07 GATE Locked
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=160.97
+PLAY R1 150.47 TRACK (0.5, 0.1, 13.6) (0.0, 0.1, -29.0) (25.2, 0.1, 15.9) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 153.10 GATE Opening
+PLAY R1 153.94 GATE Open
+PLAY R1 155.47 TRACK (-0.3, 0.1, 20.3) (0.0, 0.1, -29.0) (33.6, 0.1, 10.3) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 160.48 TRACK (-8.1, 0.1, -15.9) (0.0, 0.1, -29.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 165.51 TRACK (11.5, 0.1, -27.0) (0.0, 0.1, -29.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 170.53 TRACK (-4.9, 0.1, -26.6) (0.0, 0.1, -29.0) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 175.57 TRACK (-2.4, 0.1, -26.3) (0.0, 0.1, -29.0) (31.4, 0.1, 4.5) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 178.95 GATE Closing
+PLAY R1 179.78 GATE Resetting
+[Classic] round=1 unrescued=3 wait=148.00
+[Classic] round=1 unrescued=1 wait=130.33
+PLAY R1 180.00 GATE Locked
+PLAY R1 180.00 RESULT owner=0 TimeExpired arrests=3 rescues=1 players=4
+PLAY R2 0.00 START owner=0 police=1 start=(-2.00, 0.09, 12.00) timer=180 team=4
+PLAY R2 0.00 P0 free (-2.00, 0.09, 12.00)
+PLAY R2 0.00 P1 free (0.00, 0.05, -17.00)
+PLAY R2 0.00 P2 free (0.00, 0.09, 12.00)
+PLAY R2 0.00 P3 free (2.00, 0.09, 12.00)
+PLAY R2 0.00 TRACK (-2.0, 0.1, 12.0) (0.0, 0.1, -17.0) (0.0, 0.1, 12.0) (2.0, 0.1, 12.0) doors=0
+PLAY R2 0.33 SIGHT
+PLAY R2 3.88 P2 desk (4.76, 0.08, 36.62)
+PLAY R2 5.04 TRACK (21.1, 0.1, 23.8) (22.3, 0.1, 1.8) (4.8, 0.1, 36.6) (22.9, 0.1, 4.8) doors=3
+PLAY R2 7.07 P0 desk (18.45, 0.08, 36.64)
+PLAY R2 8.90 ARREST 1
+PLAY R2 8.90 P3 dragged (22.07, 0.10, 9.40)
+PLAY R2 10.07 TRACK (18.5, 0.1, 36.6) (21.0, 0.1, 0.4) (4.8, 0.1, 36.6) (21.0, 0.1, 0.5) doors=3
+PLAY R2 10.97 P2 free (4.28, 0.08, 35.34)
+PLAY R2 12.14 P0 free (17.97, 0.08, 35.36)
+PLAY R2 14.92 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R2 15.10 TRACK (33.8, 0.1, 30.6) (-0.2, 0.1, -21.6) (10.2, 0.1, 17.9) (-1.3, 0.1, -29.0) doors=4
+PLAY R2 20.10 TRACK (35.4, 0.1, 30.6) (-20.3, 0.1, 7.3) (33.9, 0.1, 29.5) (-1.3, 0.1, -29.0) doors=4
+PLAY R2 25.13 TRACK (37.0, 0.1, 29.2) (-12.0, 0.1, 11.3) (38.2, 0.1, 28.9) (-1.3, 0.1, -29.0) doors=5
+[Classic] round=2 hold_start gate=Locked slot=1 player=0 at=231.70
+PLAY R2 30.15 TRACK (26.2, 0.1, 16.3) (-2.8, 0.1, 32.0) (25.3, 0.1, 16.0) (-1.3, 0.1, -29.0) doors=5
+PLAY R2 32.17 GATE Opening
+PLAY R2 33.00 GATE Open
+PLAY R2 35.17 TRACK (32.4, 0.1, 7.2) (5.4, 0.1, -4.3) (33.3, 0.1, 6.8) (-1.3, 0.1, -29.0) doors=5
+PLAY R2 40.20 TRACK (21.8, 0.1, -17.1) (-12.8, 0.1, -27.4) (21.5, 0.1, -18.1) (-1.3, 0.1, -29.0) doors=6
+[Classic] round=2 hold_start gate=Open slot=1 player=2 at=245.00
+[Classic] round=2 hold_cancel slot=1 player=2 reason=input/state
+[Classic] round=2 hold_start gate=Open slot=1 player=0 at=247.00
+[Classic] round=2 hold_cancel slot=1 player=0 reason=input/state
+[Classic] round=2 hold_start gate=Open slot=1 player=2 at=247.13
+[Classic] round=2 hold_cancel slot=1 player=2 reason=input/state
+PLAY R2 45.21 TRACK (14.4, 0.1, -27.7) (8.1, 0.1, -26.7) (14.7, 0.1, -26.9) (-1.3, 0.1, -29.0) doors=6
+PLAY R2 46.67 ARREST 2
+PLAY R2 46.67 P2 dragged (17.88, 0.06, -27.64)
+[Classic] round=2 hold_start gate=Open slot=1 player=0 at=250.43
+PLAY R2 49.20 P2 jailed (0.00, 0.08, -29.00)
+[Classic] round=2 hold_cancel slot=1 player=0 reason=input/state
+[Classic] round=2 hold_start gate=Open slot=1 player=0 at=252.63
+PLAY R2 50.24 TRACK (13.8, 0.1, -27.0) (0.1, 0.1, -25.9) (0.0, 0.1, -29.0) (-1.3, 0.1, -29.0) doors=6
+[Classic] round=2 release=3 at=255.13 wait=37.70
+PLAY R2 52.60 RESCUE 1
+PLAY R2 52.60 P3 free (2.90, 0.06, -24.50)
+[Classic] round=2 hold_start gate=Open slot=1 player=0 at=257.13
+PLAY R2 55.24 TRACK (13.8, 0.1, -27.0) (-3.0, 0.1, -15.7) (0.0, 0.1, -29.0) (-5.0, 0.1, -9.6) doors=6
+[Classic] round=2 release=2 at=259.63 wait=7.90
+PLAY R2 57.12 RESCUE 2
+PLAY R2 57.12 P2 free (2.90, 0.06, -24.50)
+PLAY R2 58.01 GATE Closing
+PLAY R2 58.83 GATE Resetting
+[Classic] round=2 recapture=3 after=7.30
+PLAY R2 59.90 ARREST 3
+PLAY R2 59.90 P3 dragged (-17.11, 0.10, 12.27)
+PLAY R2 60.25 TRACK (19.9, 0.1, -5.8) (-17.0, 0.1, 10.9) (-6.2, 0.1, -7.3) (-18.0, 0.1, 11.5) doors=6
+PLAY R2 63.30 P0 desk (28.32, 0.08, 9.70)
+PLAY R2 63.83 GATE Locked
+PLAY R2 65.18 P2 wardrobe (-23.40, 0.08, 5.75)
+PLAY R2 65.27 TRACK (28.3, 0.1, 9.7) (-0.3, 0.1, -22.8) (-23.4, 0.1, 5.8) (-1.1, 0.1, -22.0) doors=6
+PLAY R2 65.30 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R2 65.37 P0 free (27.84, 0.08, 8.42)
+PLAY R2 67.24 P2 free (-23.81, 0.08, 3.75)
+[Classic] round=2 hold_start gate=Locked slot=1 player=0 at=270.60
+PLAY R2 70.28 TRACK (26.0, 0.1, 15.3) (22.9, 0.1, 2.5) (-25.0, 0.1, 13.5) (-1.3, 0.1, -29.0) doors=6
+[Classic] round=2 hold_start gate=Locked slot=0 player=2 at=273.43
+PLAY R2 71.07 GATE Opening
+PLAY R2 71.91 GATE Open
+PLAY R2 75.28 TRACK (30.5, 0.1, -4.8) (11.5, 0.1, -3.3) (-17.1, 0.1, 5.6) (-1.3, 0.1, -29.0) doors=6
+PLAY R2 80.31 TRACK (14.1, 0.1, -25.9) (-14.8, 0.1, -17.3) (-13.6, 0.1, -22.2) (-1.3, 0.1, -29.0) doors=6
+[Classic] round=2 hold_start gate=Open slot=1 player=0 at=283.00
+[Classic] round=2 recapture=2 after=25.63
+PLAY R2 82.75 ARREST 4
+PLAY R2 82.75 P2 dragged (-15.41, 0.06, -33.54)
+[Classic] round=2 release=3 at=285.50 wait=17.67
+PLAY R2 82.97 RESCUE 3
+PLAY R2 82.97 P3 free (2.90, 0.06, -24.50)
+PLAY R2 84.21 GATE Closing
+PLAY R2 85.04 GATE Resetting
+PLAY R2 85.32 TRACK (10.9, 0.1, -14.0) (-0.7, 0.1, -24.0) (-1.2, 0.1, -25.0) (-10.8, 0.1, -18.9) doors=6
+PLAY R2 85.35 P2 jailed (-1.30, 0.08, -29.00)
+PLAY R2 90.05 GATE Locked
+PLAY R2 90.32 TRACK (31.3, 0.1, 4.6) (23.6, 0.1, 1.0) (-1.3, 0.1, -29.0) (-28.8, 0.1, -3.1) doors=7
+PLAY R2 91.75 P3 desk (-30.80, 0.08, 5.65)
+PLAY R2 93.82 P3 free (-31.28, 0.08, 4.37)
+PLAY R2 94.05 ARREST 5
+PLAY R2 94.05 P0 dragged (21.06, 0.10, 4.60)
+PLAY R2 95.32 TRACK (20.9, 0.1, -2.0) (19.9, 0.1, -2.7) (-1.3, 0.1, -29.0) (-25.5, 0.1, -1.3) doors=7
+PLAY R2 99.62 P0 jailed (0.00, 0.08, -29.00)
+[Classic] round=2 hold_start gate=Locked slot=0 player=3 at=302.50
+PLAY R2 100.33 TRACK (0.0, 0.1, -29.0) (1.7, 0.1, -17.5) (-1.3, 0.1, -29.0) (-25.0, 0.1, 10.2) doors=7
+PLAY R2 102.98 GATE Opening
+PLAY R2 103.82 GATE Open
+PLAY R2 105.35 TRACK (0.0, 0.1, -29.0) (6.4, 0.1, -3.3) (-1.3, 0.1, -29.0) (-21.8, 0.1, 12.7) doors=7
+PLAY R2 110.38 TRACK (0.0, 0.1, -29.0) (-3.2, 0.1, -22.1) (-1.3, 0.1, -29.0) (-14.7, 0.1, -16.4) doors=7
+[Classic] round=2 recapture=3 after=29.93
+PLAY R2 112.92 ARREST 6
+PLAY R2 112.92 P3 dragged (-19.01, 0.06, -23.20)
+PLAY R2 115.38 TRACK (0.0, 0.1, -29.0) (-1.2, 0.1, -24.3) (-1.3, 0.1, -29.0) (-1.8, 0.1, -25.3) doors=7
+[Classic] round=2 unrescued=2 wait=30.13
+[Classic] round=2 unrescued=0 wait=15.87
+[Classic] round=2 unrescued=3 wait=0.00
+PLAY R2 115.48 GATE Locked
+PLAY R2 115.48 P3 jailed (1.30, 0.08, -29.00)
+PLAY R2 115.48 RESULT owner=0 AllThievesCaughtOrLeft arrests=6 rescues=3 players=4
+PLAY R3 0.00 START owner=0 police=2 start=(-2.00, 0.09, 12.00) timer=180 team=4
+PLAY R3 0.00 P0 free (-2.00, 0.09, 12.00)
+PLAY R3 0.00 P1 free (0.00, 0.09, 12.00)
+PLAY R3 0.00 P2 free (0.00, 0.05, -17.00)
+PLAY R3 0.00 P3 free (2.00, 0.09, 12.00)
+PLAY R3 0.00 TRACK (-2.0, 0.1, 12.0) (0.0, 0.1, 12.0) (0.0, 0.1, -17.0) (2.0, 0.1, 12.0) doors=0
+PLAY R3 0.40 SIGHT
+PLAY R3 3.88 P0 wardrobe (-3.65, 0.08, 36.72)
+PLAY R3 4.98 P3 wardrobe (-23.40, 0.08, 5.75)
+PLAY R3 5.02 TRACK (-3.7, 0.1, 36.7) (20.4, 0.1, 3.5) (21.0, 0.1, -0.8) (-23.4, 0.1, 5.8) doors=3
+PLAY R3 7.97 ARREST 1
+PLAY R3 7.97 P1 dragged (27.75, 0.10, 4.06)
+PLAY R3 8.95 P0 free (-4.06, 0.08, 34.72)
+PLAY R3 10.05 TRACK (-1.3, 0.1, 27.6) (17.6, 0.1, -1.9) (16.7, 0.1, -2.6) (-23.4, 0.1, 5.8) doors=3
+PLAY R3 13.95 P1 jailed (-1.30, 0.08, -29.00)
+PLAY R3 14.02 P3 free (-23.81, 0.08, 3.75)
+PLAY R3 15.05 TRACK (-19.8, 0.1, 7.3) (-1.3, 0.1, -29.0) (-7.1, 0.1, -20.2) (-23.0, 0.1, 4.7) doors=3
+PLAY R3 16.12 P0 wardrobe (-23.40, 0.08, 5.75)
+PLAY R3 18.18 P0 free (-23.81, 0.08, 3.75)
+[Classic] round=3 hold_start gate=Locked slot=0 player=3 at=348.07
+PLAY R3 20.08 TRACK (-21.7, 0.1, 4.7) (-1.3, 0.1, -29.0) (-29.9, 0.1, 0.3) (-25.1, 0.1, 10.3) doors=4
+PLAY R3 21.44 GATE Opening
+PLAY R3 22.28 GATE Open
+PLAY R3 25.12 TRACK (-0.9, 0.1, 19.3) (-1.3, 0.1, -29.0) (-22.9, 0.1, -18.0) (-16.8, 0.1, 3.8) doors=4
+PLAY R3 27.90 P0 wardrobe (-3.65, 0.08, 36.72)
+PLAY R3 29.95 P0 free (-4.06, 0.08, 34.72)
+PLAY R3 30.05 ARREST 2
+PLAY R3 30.05 P3 dragged (-15.57, 0.06, -9.82)
+PLAY R3 30.12 TRACK (-4.3, 0.1, 33.6) (-1.3, 0.1, -29.0) (-16.1, 0.1, -9.0) (-17.2, 0.1, -9.2) doors=4
+PLAY R3 33.22 P3 jailed (0.00, 0.08, -29.00)
+PLAY R3 35.13 TRACK (-3.5, 0.1, 2.9) (-1.3, 0.1, -29.0) (12.8, 0.1, -27.1) (0.0, 0.1, -29.0) doors=4
+PLAY R3 40.17 TRACK (-11.2, 0.1, -21.2) (-1.3, 0.1, -29.0) (-10.4, 0.1, -18.2) (0.0, 0.1, -29.0) doors=4
+[Classic] round=3 hold_start gate=Open slot=0 player=0 at=370.47
+[Classic] round=3 hold_cancel slot=0 player=0 reason=input/state
+PLAY R3 41.80 ARREST 3
+PLAY R3 41.80 P0 dragged (-14.15, 0.06, -28.35)
+[Classic] round=3 unrescued=1 wait=30.30
+[Classic] round=3 unrescued=3 wait=11.03
+[Classic] round=3 unrescued=0 wait=0.00
+PLAY R3 44.25 GATE Locked
+PLAY R3 44.25 P0 jailed (1.30, 0.08, -29.00)
+PLAY R3 44.25 RESULT owner=0 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 0.00 START owner=0 police=3 start=(-2.00, 0.09, 12.00) timer=180 team=4
+PLAY R4 0.00 P0 free (-2.00, 0.09, 12.00)
+PLAY R4 0.00 P1 free (0.00, 0.09, 12.00)
+PLAY R4 0.00 P2 free (2.00, 0.09, 12.00)
+PLAY R4 0.00 P3 free (0.00, 0.05, -17.00)
+PLAY R4 0.00 TRACK (-2.0, 0.1, 12.0) (0.0, 0.1, 12.0) (2.0, 0.1, 12.0) (0.0, 0.1, -17.0) doors=0
+PLAY R4 0.30 SIGHT
+PLAY R4 3.65 P0 desk (4.76, 0.08, 36.62)
+PLAY R4 5.02 TRACK (4.8, 0.1, 36.6) (-8.8, 0.1, 10.7) (-20.6, 0.1, -0.7) (-5.8, 0.1, 10.0) doors=2
+PLAY R4 6.15 ARREST 1
+PLAY R4 6.15 P1 dragged (-12.73, 0.10, 11.97)
+PLAY R4 7.48 P2 desk (-30.80, 0.08, 5.65)
+PLAY R4 8.72 P0 free (4.28, 0.08, 35.34)
+PLAY R4 10.05 TRACK (1.5, 0.1, 27.4) (-4.0, 0.1, -14.1) (-30.8, 0.1, 5.7) (-3.1, 0.1, -14.9) doors=2
+PLAY R4 11.22 P1 jailed (-1.30, 0.08, -29.00)
+PLAY R4 11.28 P2 free (-31.28, 0.08, 4.37)
+PLAY R4 15.08 TRACK (-24.5, 0.1, 13.7) (-1.3, 0.1, -29.0) (-22.9, 0.1, 12.3) (6.7, 0.1, 5.0) doors=2
+[Classic] round=4 hold_start gate=Locked slot=0 player=0 at=401.03
+PLAY R4 18.58 GATE Opening
+PLAY R4 19.42 GATE Open
+PLAY R4 20.08 TRACK (-23.8, 0.1, 14.2) (-1.3, 0.1, -29.0) (-26.8, 0.1, 13.3) (20.2, 0.1, 21.7) doors=3
+PLAY R4 25.12 TRACK (-14.8, 0.1, -15.5) (-1.3, 0.1, -29.0) (-15.5, 0.1, -9.8) (6.0, 0.1, -4.8) doors=3
+[Classic] round=4 hold_start gate=Open slot=0 player=0 at=412.50
+[Classic] round=4 hold_cancel slot=0 player=0 reason=input/state
+[Classic] round=4 hold_start gate=Open slot=0 player=2 at=414.33
+[Classic] round=4 hold_cancel slot=0 player=2 reason=input/state
+PLAY R4 29.38 ARREST 2
+PLAY R4 29.38 P2 dragged (-13.73, 0.06, -26.28)
+[Classic] round=4 hold_start gate=Open slot=0 player=0 at=415.13
+PLAY R4 30.12 TRACK (-13.5, 0.1, -27.6) (-1.3, 0.1, -29.0) (-9.2, 0.1, -27.3) (-8.3, 0.1, -26.6) doors=3
+PLAY R4 31.25 P2 jailed (0.00, 0.08, -29.00)
+[Classic] round=4 hold_cancel slot=0 player=0 reason=input/state
+PLAY R4 33.82 ARREST 3
+PLAY R4 33.82 P0 dragged (-17.75, 0.06, -26.08)
+PLAY R4 35.15 TRACK (-10.0, 0.1, -26.9) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (-9.0, 0.1, -26.3) doors=3
+[Classic] round=4 unrescued=1 wait=25.13
+[Classic] round=4 unrescued=2 wait=5.10
+[Classic] round=4 unrescued=0 wait=0.00
+PLAY R4 36.35 GATE Locked
+PLAY R4 36.35 P0 jailed (1.30, 0.08, -29.00)
+PLAY R4 36.35 RESULT owner=0 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+
+[A client 1]
+PLAY R1 0.01 START owner=3 police=0 start=(2.00, 0.09, 12.00) timer=180 team=4
+PLAY R1 180.00 RESULT owner=3 TimeExpired arrests=3 rescues=1 players=4
+PLAY R2 0.01 START owner=3 police=1 start=(2.00, 0.09, 12.00) timer=180 team=4
+PLAY R2 115.47 RESULT owner=3 AllThievesCaughtOrLeft arrests=6 rescues=3 players=4
+PLAY R3 -0.02 START owner=3 police=2 start=(2.00, 0.09, 12.00) timer=180 team=4
+PLAY R3 44.23 RESULT owner=3 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 0.00 START owner=3 police=3 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R4 36.33 RESULT owner=3 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+
+[A client 2]
+PLAY R1 0.00 START owner=2 police=0 start=(0.00, 0.09, 12.00) timer=180 team=4
+PLAY R1 180.00 RESULT owner=2 TimeExpired arrests=3 rescues=1 players=4
+PLAY R2 0.00 START owner=2 police=1 start=(0.00, 0.09, 12.00) timer=180 team=4
+PLAY R2 115.47 RESULT owner=2 AllThievesCaughtOrLeft arrests=6 rescues=3 players=4
+PLAY R3 -0.03 START owner=2 police=2 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R3 44.25 RESULT owner=2 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 0.00 START owner=2 police=3 start=(2.00, 0.09, 12.00) timer=180 team=4
+PLAY R4 36.33 RESULT owner=2 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+
+[A client 3]
+PLAY R1 0.01 START owner=1 police=0 start=(-2.00, 0.09, 12.00) timer=180 team=4
+PLAY R1 180.00 RESULT owner=1 TimeExpired arrests=3 rescues=1 players=4
+PLAY R2 0.00 START owner=1 police=1 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R2 115.48 RESULT owner=1 AllThievesCaughtOrLeft arrests=6 rescues=3 players=4
+PLAY R3 -0.02 START owner=1 police=2 start=(0.00, 0.09, 12.00) timer=180 team=4
+PLAY R3 44.23 RESULT owner=1 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 0.01 START owner=1 police=3 start=(0.00, 0.09, 12.00) timer=180 team=4
+PLAY R4 36.35 RESULT owner=1 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+
+[B]
+PLAY R1 0.00 START owner=0 police=1 start=(0.71, 0.12, 17.41) timer=180 team=4
+PLAY R1 0.00 P0 free (0.71, 0.12, 17.41)
+PLAY R1 0.00 P1 free (0.00, 0.05, -17.00)
+PLAY R1 0.00 P2 free (21.93, 0.08, -1.33)
+PLAY R1 0.00 P3 free (-24.38, 0.12, 14.17)
+PLAY R1 0.00 TRACK (0.7, 0.1, 17.4) (0.0, 0.1, -17.0) (21.9, 0.1, -1.3) (-24.4, 0.1, 14.2) doors=0
+PLAY R1 1.77 SIGHT
+PLAY R1 5.00 TRACK (-21.0, 0.1, -0.5) (0.0, 0.5, 7.8) (0.4, 0.1, 19.6) (-8.3, 0.1, 10.6) doors=1
+PLAY R1 7.17 P0 desk (-30.80, 0.08, 5.65)
+PLAY R1 10.00 TRACK (-30.8, 0.1, 5.7) (-19.5, 0.1, 0.2) (-3.8, 0.1, 35.0) (-19.6, 0.1, -2.0) doors=2
+PLAY R1 11.55 ARREST 1
+PLAY R1 11.55 P3 dragged (-20.30, 0.10, -8.22)
+PLAY R1 12.22 P0 free (-31.28, 0.08, 4.37)
+PLAY R1 13.42 P2 desk (4.76, 0.08, 36.62)
+PLAY R1 15.02 TRACK (-20.1, 0.1, 6.3) (-12.8, 0.1, -12.6) (4.8, 0.1, 36.6) (-13.9, 0.1, -13.1) doors=3
+PLAY R1 17.25 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R1 17.32 P2 free (4.28, 0.08, 35.34)
+PLAY R1 20.05 TRACK (-23.5, 0.1, 14.2) (12.0, 0.1, -9.7) (-1.5, 0.1, 18.0) (-1.3, 0.1, -29.0) doors=3
+[Classic] round=1 hold_start gate=Locked slot=0 player=0 at=31.70
+PLAY R1 23.82 GATE Opening
+PLAY R1 24.65 GATE Open
+PLAY R1 25.05 TRACK (-24.6, 0.1, 13.1) (29.3, 0.1, 4.8) (-20.6, 0.1, 1.2) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 27.92 P2 desk (-30.80, 0.08, 5.65)
+PLAY R1 29.98 P2 free (-31.28, 0.08, 4.37)
+PLAY R1 30.05 TRACK (-15.1, 0.1, -13.4) (-3.3, 0.1, -8.0) (-31.4, 0.1, 4.2) (-1.3, 0.1, -29.0) doors=5
+[Classic] round=1 hold_start gate=Open slot=0 player=0 at=43.27
+[Classic] round=1 hold_cancel slot=0 player=0 reason=input/state
+PLAY R1 35.08 TRACK (-10.6, 0.1, -36.4) (-12.2, 0.1, -35.0) (-12.9, 0.1, 10.8) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 36.45 ARREST 2
+PLAY R1 36.45 P0 dragged (-6.85, 0.06, -40.22)
+PLAY R1 40.08 P0 jailed (0.00, 0.08, -29.00)
+PLAY R1 40.12 TRACK (0.0, 0.1, -29.0) (-0.8, 0.1, -24.0) (-5.7, 0.1, -7.5) (-1.3, 0.1, -29.0) doors=5
+PLAY R1 42.93 ARREST 3
+PLAY R1 42.93 P2 dragged (-6.17, 0.08, -4.76)
+PLAY R1 45.12 TRACK (0.0, 0.1, -29.0) (-1.6, 0.1, -19.0) (-2.5, 0.1, -18.2) (-1.3, 0.1, -29.0) doors=5
+[Classic] round=1 unrescued=3 wait=28.43
+[Classic] round=1 unrescued=0 wait=5.60
+[Classic] round=1 unrescued=2 wait=0.00
+PLAY R1 45.68 GATE Locked
+PLAY R1 45.68 P2 jailed (1.30, 0.08, -29.00)
+PLAY R1 45.68 RESULT owner=0 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R2 0.02 START owner=0 police=2 start=(21.93, 0.08, -1.32) timer=180 team=4
+PLAY R2 0.02 P0 free (21.93, 0.08, -1.32)
+PLAY R2 0.02 P1 free (-24.38, 0.12, 14.16)
+PLAY R2 0.02 P2 free (0.00, 0.05, -17.00)
+PLAY R2 0.02 P3 free (0.98, 0.12, 18.15)
+PLAY R2 0.02 TRACK (21.9, 0.1, -1.3) (-24.4, 0.1, 14.2) (0.0, 0.1, -17.0) (1.0, 0.1, 18.1) doors=0
+PLAY R2 0.85 SIGHT
+PLAY R2 5.02 TRACK (21.6, 0.1, 21.5) (0.8, 0.1, 25.2) (-1.4, 0.5, 8.5) (-3.6, 0.1, 9.1) doors=2
+PLAY R2 5.73 ARREST 1
+PLAY R2 5.73 P3 dragged (-5.24, 0.10, 10.19)
+PLAY R2 6.98 P1 desk (4.76, 0.08, 36.62)
+PLAY R2 7.45 P0 desk (18.45, 0.08, 36.64)
+PLAY R2 10.05 TRACK (18.5, 0.1, 36.6) (4.8, 0.1, 36.6) (-0.4, 0.1, -21.5) (-1.1, 0.1, -20.6) doors=2
+PLAY R2 10.25 P3 jailed (-1.30, 0.08, -29.00)
+PLAY R2 10.28 P0 free (17.97, 0.08, 35.36)
+PLAY R2 10.32 P1 free (4.28, 0.08, 35.34)
+PLAY R2 15.07 TRACK (35.4, 0.1, 30.6) (15.4, 0.1, 17.6) (2.4, 0.5, 5.6) (-1.3, 0.1, -29.0) doors=3
+PLAY R2 20.08 TRACK (35.4, 0.1, 30.5) (36.1, 0.1, 30.7) (31.7, 0.1, 26.4) (-1.3, 0.1, -29.0) doors=3
+PLAY R2 23.67 ARREST 2
+PLAY R2 23.67 P0 dragged (43.12, 0.06, 43.55)
+PLAY R2 25.12 TRACK (37.3, 0.1, 36.3) (32.3, 0.1, 16.6) (37.3, 0.1, 35.1) (-1.3, 0.1, -29.0) doors=3
+[Classic] round=2 hold_start gate=Locked slot=1 player=1 at=94.67
+PLAY R2 29.45 GATE Opening
+PLAY R2 30.12 TRACK (13.4, 0.1, 7.4) (25.1, 0.1, 16.0) (13.4, 0.1, 7.1) (-1.3, 0.1, -29.0) doors=3
+PLAY R2 30.28 GATE Open
+PLAY R2 34.48 P0 jailed (0.00, 0.08, -29.00)
+PLAY R2 35.15 TRACK (0.0, 0.1, -29.0) (27.6, 0.1, -6.8) (4.3, 0.1, -25.3) (-1.3, 0.1, -29.0) doors=4
+[Classic] round=2 hold_start gate=Open slot=1 player=1 at=108.13
+PLAY R2 40.15 TRACK (0.0, 0.1, -29.0) (12.9, 0.1, -26.9) (-12.9, 0.1, -27.1) (-1.3, 0.1, -29.0) doors=4
+[Classic] round=2 release=3 at=110.63 wait=32.17
+PLAY R2 42.40 RESCUE 1
+PLAY R2 42.40 P3 free (2.90, 0.06, -24.50)
+[Classic] round=2 hold_start gate=Open slot=1 player=1 at=112.63
+PLAY R2 45.18 TRACK (0.0, 0.1, -29.0) (12.9, 0.1, -26.9) (4.3, 0.1, -19.5) (13.2, 0.1, -10.9) doors=4
+[Classic] round=2 hold_cancel slot=1 player=1 reason=input/state
+[Classic] round=2 hold_start gate=Open slot=1 player=1 at=113.70
+[Classic] round=2 hold_cancel slot=1 player=1 reason=input/state
+PLAY R2 47.50 ARREST 3
+PLAY R2 47.50 P1 dragged (14.09, 0.06, -30.26)
+PLAY R2 49.92 P1 jailed (-1.30, 0.08, -29.00)
+PLAY R2 50.18 TRACK (0.0, 0.1, -29.0) (-1.3, 0.1, -29.0) (2.5, 0.1, -24.8) (16.0, 0.1, -16.9) doors=5
+[Classic] round=2 hold_start gate=Open slot=1 player=3 at=120.30
+[Classic] round=2 release=0 at=122.80 wait=20.10
+PLAY R2 54.58 RESCUE 2
+PLAY R2 54.58 P0 free (2.90, 0.06, -24.50)
+PLAY R2 55.22 TRACK (6.5, 0.1, -26.2) (-1.3, 0.1, -29.0) (-8.9, 0.1, -26.2) (10.9, 0.1, -23.4) doors=5
+PLAY R2 55.28 GATE Closing
+PLAY R2 56.10 GATE Resetting
+PLAY R2 60.22 TRACK (21.4, 0.1, -1.3) (-1.3, 0.1, -29.0) (16.2, 0.1, -7.3) (20.7, 0.1, 2.8) doors=5
+PLAY R2 61.10 GATE Locked
+PLAY R2 62.25 P3 wardrobe (18.15, 0.08, 9.78)
+PLAY R2 64.34 P3 free (17.75, 0.08, 7.78)
+PLAY R2 65.23 TRACK (20.3, 0.1, 6.0) (-1.3, 0.1, -29.0) (20.5, 0.1, 4.7) (21.6, 0.1, 8.1) doors=5
+[Classic] round=2 recapture=0 after=10.83
+PLAY R2 65.40 ARREST 4
+PLAY R2 65.40 P0 dragged (21.00, 0.10, 4.69)
+[Classic] round=2 hold_start gate=Locked slot=1 player=3 at=137.57
+PLAY R2 70.23 TRACK (1.9, 0.1, -16.3) (-1.3, 0.1, -29.0) (2.1, 0.1, -17.5) (25.0, 0.1, 16.0) doors=5
+PLAY R2 71.00 P0 jailed (0.00, 0.08, -29.00)
+PLAY R2 72.35 GATE Opening
+PLAY R2 73.17 GATE Open
+PLAY R2 75.27 TRACK (0.0, 0.1, -29.0) (-1.3, 0.1, -29.0) (-10.3, 0.1, -21.8) (33.5, 0.1, 8.2) doors=5
+PLAY R2 80.27 TRACK (0.0, 0.1, -29.0) (-1.3, 0.1, -29.0) (2.9, 0.1, -26.5) (22.4, 0.1, -15.7) doors=5
+[Classic] round=2 recapture=3 after=41.13
+PLAY R2 83.53 ARREST 5
+PLAY R2 83.53 P3 dragged (24.42, 0.06, -18.76)
+PLAY R2 85.28 TRACK (0.0, 0.1, -29.0) (-1.3, 0.1, -29.0) (11.3, 0.1, -19.9) (12.2, 0.1, -19.2) doors=5
+[Classic] round=2 unrescued=1 wait=36.87
+[Classic] round=2 unrescued=0 wait=15.77
+[Classic] round=2 unrescued=3 wait=0.00
+PLAY R2 86.78 GATE Locked
+PLAY R2 86.78 P3 jailed (1.30, 0.08, -29.00)
+PLAY R2 86.78 RESULT owner=0 AllThievesCaughtOrLeft arrests=5 rescues=2 players=4
+PLAY R3 0.02 START owner=0 police=3 start=(-23.40, 0.12, 14.13) timer=180 team=4
+PLAY R3 0.02 P0 free (-23.40, 0.12, 14.13)
+PLAY R3 0.02 P1 free (1.02, 0.12, 18.15)
+PLAY R3 0.02 P2 free (21.93, 0.08, -1.33)
+PLAY R3 0.02 P3 free (0.00, 0.05, -17.00)
+PLAY R3 0.02 TRACK (-23.4, 0.1, 14.1) (1.0, 0.1, 18.1) (21.9, 0.1, -1.3) (0.0, 0.1, -17.0) doors=0
+PLAY R3 5.03 TRACK (-1.2, 0.1, 26.9) (21.1, 0.1, -0.3) (-11.0, 0.1, 5.1) (-27.7, 0.1, -6.9) doors=3
+PLAY R3 6.83 P0 wardrobe (-3.65, 0.08, 36.72)
+PLAY R3 7.62 P1 wardrobe (18.15, 0.08, 9.78)
+PLAY R3 8.55 SIGHT
+PLAY R3 8.58 P2 wardrobe (-23.40, 0.08, 5.75)
+PLAY R3 10.03 TRACK (-3.7, 0.1, 36.7) (18.2, 0.1, 9.8) (-23.4, 0.1, 5.8) (-17.7, 0.1, 9.5) doors=4
+PLAY R3 11.88 P0 free (-4.06, 0.08, 34.72)
+PLAY R3 14.70 P1 free (17.75, 0.08, 7.78)
+PLAY R3 15.07 TRACK (-4.2, 0.1, 31.6) (19.7, 0.1, 6.8) (-23.4, 0.1, 5.8) (-4.3, 0.1, 34.2) doors=4
+PLAY R3 17.50 ARREST 1
+PLAY R3 17.50 P0 dragged (-2.32, 0.10, 21.45)
+PLAY R3 17.67 P2 free (-23.81, 0.08, 3.75)
+PLAY R3 20.08 TRACK (-2.4, 0.1, 21.1) (4.5, 0.1, 11.7) (-11.9, 0.1, 7.1) (-1.4, 0.1, 20.6) doors=4
+PLAY R3 24.50 P1 wardrobe (-3.65, 0.08, 36.72)
+PLAY R3 25.10 TRACK (-1.2, 0.1, -5.6) (-3.7, 0.1, 36.7) (16.0, 0.1, -1.4) (-0.6, 0.1, -6.6) doors=4
+PLAY R3 27.28 P0 jailed (-1.30, 0.08, -29.00)
+PLAY R3 27.35 P1 free (-4.06, 0.08, 34.72)
+PLAY R3 30.10 TRACK (-1.3, 0.1, -29.0) (0.6, 0.1, 18.8) (32.4, 0.1, 11.3) (0.7, 0.1, -1.6) doors=5
+[Classic] round=3 hold_start gate=Locked slot=1 player=2 at=198.30
+PLAY R3 34.67 GATE Opening
+PLAY R3 35.13 TRACK (-1.3, 0.1, -29.0) (26.0, 0.1, 22.3) (25.3, 0.1, 15.8) (23.0, 0.1, 17.9) doors=6
+PLAY R3 35.50 GATE Open
+PLAY R3 36.33 ARREST 2
+PLAY R3 36.33 P1 dragged (28.17, 0.10, 21.89)
+PLAY R3 40.13 TRACK (-1.3, 0.1, -29.0) (10.9, 0.1, 3.1) (32.8, 0.1, 5.6) (10.9, 0.1, 1.9) doors=6
+PLAY R3 43.77 P1 jailed (0.00, 0.08, -29.00)
+PLAY R3 45.15 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (32.7, 0.1, 5.6) (8.9, 0.1, -26.9) doors=6
+PLAY R3 50.17 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (31.5, 0.1, 5.3) (3.2, 0.1, -26.4) doors=6
+PLAY R3 55.18 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (31.4, 0.1, 5.3) (-8.2, 0.1, -26.5) doors=6
+PLAY R3 60.20 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (32.8, 0.1, 5.6) (12.1, 0.1, -26.5) doors=6
+PLAY R3 60.50 GATE Closing
+PLAY R3 61.33 GATE Resetting
+PLAY R3 65.23 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (25.2, 0.1, 15.9) (6.2, 0.1, 4.6) doors=6
+PLAY R3 66.33 GATE Locked
+[Classic] round=3 hold_start gate=Locked slot=1 player=2 at=233.00
+PLAY R3 69.37 GATE Opening
+PLAY R3 70.20 GATE Open
+PLAY R3 70.23 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (25.2, 0.1, 15.9) (3.4, 0.1, 31.6) doors=6
+PLAY R3 75.27 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (33.0, 0.1, 5.6) (-3.8, 0.1, -5.1) doors=6
+PLAY R3 80.27 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (32.6, 0.1, 5.6) (4.6, 0.1, -26.5) doors=6
+PLAY R3 85.27 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (31.7, 0.1, 5.5) (8.6, 0.1, -26.5) doors=6
+PLAY R3 90.30 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (31.4, 0.1, 5.1) (-11.6, 0.1, -27.5) doors=6
+PLAY R3 95.24 GATE Closing
+PLAY R3 95.31 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (32.9, 0.1, 5.8) (13.0, 0.1, -26.9) doors=6
+PLAY R3 96.08 GATE Resetting
+PLAY R3 100.32 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (25.3, 0.1, 15.8) (-10.7, 0.1, 0.4) doors=6
+PLAY R3 101.08 GATE Locked
+[Classic] round=3 hold_start gate=Locked slot=1 player=2 at=267.73
+PLAY R3 104.12 GATE Opening
+PLAY R3 104.93 GATE Open
+PLAY R3 105.33 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (25.5, 0.1, 13.1) (-18.2, 0.1, 8.4) doors=6
+PLAY R3 110.35 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (24.7, 0.1, 1.0) (-10.9, 0.1, -22.8) doors=6
+PLAY R3 115.38 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (13.7, 0.1, -23.8) (-3.4, 0.1, -26.5) doors=6
+[Classic] round=3 hold_start gate=Open slot=1 player=2 at=282.60
+[Classic] round=3 hold_cancel slot=1 player=2 reason=input/state
+[Classic] round=3 hold_start gate=Open slot=1 player=2 at=282.87
+[Classic] round=3 hold_cancel slot=1 player=2 reason=input/state
+[Classic] round=3 hold_start gate=Open slot=1 player=2 at=283.20
+[Classic] round=3 hold_cancel slot=1 player=2 reason=input/state
+PLAY R3 118.18 ARREST 3
+PLAY R3 118.18 P2 dragged (16.20, 0.06, -27.78)
+PLAY R3 120.40 TRACK (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) (4.7, 0.1, -26.4) (3.6, 0.1, -26.4) doors=6
+[Classic] round=3 unrescued=0 wait=93.67
+[Classic] round=3 unrescued=1 wait=77.17
+[Classic] round=3 unrescued=2 wait=0.00
+PLAY R3 120.95 GATE Locked
+PLAY R3 120.95 P2 jailed (1.30, 0.08, -29.00)
+PLAY R3 120.95 RESULT owner=0 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 0.02 START owner=0 police=0 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R4 0.02 P0 free (0.00, 0.05, -17.00)
+PLAY R4 0.02 P1 free (1.20, 0.12, 18.40)
+PLAY R4 0.02 P2 free (21.94, 0.08, -1.33)
+PLAY R4 0.02 P3 free (-24.38, 0.12, 14.16)
+PLAY R4 0.02 TRACK (0.0, 0.1, -17.0) (1.2, 0.1, 18.4) (21.9, 0.1, -1.3) (-24.4, 0.1, 14.2) doors=0
+PLAY R4 1.30 SIGHT
+PLAY R4 2.47 P2 desk (28.32, 0.08, 9.70)
+PLAY R4 3.00 P1 desk (4.76, 0.08, 36.62)
+PLAY R4 5.03 TRACK (19.3, 0.1, -1.4) (4.8, 0.1, 36.6) (28.3, 0.1, 9.7) (-30.6, 0.1, 3.6) doors=3
+PLAY R4 5.24 P3 desk (-30.80, 0.08, 5.65)
+PLAY R4 8.11 P1 free (4.28, 0.08, 35.34)
+PLAY R4 9.57 P2 free (27.84, 0.08, 8.42)
+PLAY R4 10.07 TRACK (20.3, 0.1, 26.9) (0.0, 0.1, 23.7) (26.8, 0.1, 5.3) (-30.8, 0.1, 5.7) doors=4
+PLAY R4 14.37 P3 free (-31.28, 0.08, 4.37)
+PLAY R4 15.07 TRACK (34.8, 0.1, 30.5) (-20.8, 0.1, 5.4) (5.3, 0.1, 10.0) (-29.6, 0.1, 0.0) doors=5
+PLAY R4 18.20 P3 wardrobe (-23.40, 0.08, 5.75)
+PLAY R4 18.64 P1 desk (-30.80, 0.08, 5.65)
+PLAY R4 19.97 P2 desk (4.76, 0.08, 36.62)
+PLAY R4 20.07 TRACK (34.7, 0.1, 30.5) (-30.8, 0.1, 5.7) (4.8, 0.1, 36.6) (-23.4, 0.1, 5.8) doors=5
+PLAY R4 23.70 P1 free (-31.28, 0.08, 4.37)
+PLAY R4 25.08 TRACK (35.0, 0.1, 30.5) (-24.7, 0.1, -1.1) (4.8, 0.1, 36.6) (-23.4, 0.1, 5.8) doors=5
+PLAY R4 27.05 P2 free (4.28, 0.08, 35.34)
+PLAY R4 27.32 P3 free (-23.81, 0.08, 3.75)
+PLAY R4 30.08 TRACK (35.5, 0.1, 30.6) (-2.7, 0.5, 5.6) (4.9, 0.1, 18.1) (-19.9, 0.1, 3.5) doors=5
+PLAY R4 35.10 TRACK (33.0, 0.1, 30.1) (21.1, 0.1, 1.5) (20.3, 0.1, 28.0) (3.2, 0.1, 3.3) doors=5
+PLAY R4 36.48 P2 desk (18.45, 0.08, 36.64)
+PLAY R4 37.38 ARREST 1
+PLAY R4 37.38 P1 wardrobe (18.15, 0.08, 9.78)
+PLAY R4 37.38 P2 dragged (19.36, 0.10, 34.47)
+PLAY R4 40.12 TRACK (20.6, 0.1, 16.4) (18.2, 0.1, 9.8) (20.9, 0.1, 17.5) (25.3, 0.1, 6.0) doors=5
+PLAY R4 41.01 P3 desk (28.32, 0.08, 9.70)
+PLAY R4 42.47 P1 free (17.75, 0.08, 7.78)
+PLAY R4 45.15 TRACK (2.6, 0.1, -16.5) (33.1, 0.1, 6.7) (2.5, 0.1, -15.3) (28.3, 0.1, 9.7) doors=6
+PLAY R4 45.90 P2 jailed (-1.30, 0.08, -29.00)
+PLAY R4 45.97 P3 free (27.84, 0.08, 8.42)
+[Classic] round=4 hold_start gate=Locked slot=1 player=1 at=347.13
+PLAY R4 50.18 TRACK (21.0, 0.1, 0.5) (25.1, 0.1, 16.0) (-1.3, 0.1, -29.0) (25.8, 0.1, 15.6) doors=6
+PLAY R4 50.91 GATE Opening
+PLAY R4 51.75 GATE Open
+PLAY R4 55.20 TRACK (11.1, 0.1, -12.8) (32.5, 0.1, 5.5) (-1.3, 0.1, -29.0) (31.5, 0.1, 5.4) doors=6
+PLAY R4 60.21 TRACK (11.6, 0.1, -26.9) (31.4, 0.1, 5.3) (-1.3, 0.1, -29.0) (31.4, 0.1, 4.6) doors=6
+PLAY R4 65.22 TRACK (-11.7, 0.1, -27.0) (32.9, 0.1, 5.6) (-1.3, 0.1, -29.0) (32.1, 0.1, 6.1) doors=6
+PLAY R4 70.23 TRACK (11.6, 0.1, -27.0) (32.4, 0.1, 5.5) (-1.3, 0.1, -29.0) (31.6, 0.1, 5.5) doors=6
+PLAY R4 75.27 TRACK (-8.5, 0.1, -26.8) (23.3, 0.1, -11.7) (-1.3, 0.1, -29.0) (23.4, 0.1, -10.7) doors=6
+PLAY R4 76.75 GATE Closing
+PLAY R4 77.58 GATE Resetting
+PLAY R4 80.30 TRACK (-26.3, 0.1, -10.6) (21.9, 0.1, -1.1) (-1.3, 0.1, -29.0) (22.1, 0.1, 0.5) doors=7
+PLAY R4 82.58 GATE Locked
+[Classic] round=4 hold_start gate=Locked slot=1 player=3 at=384.20
+PLAY R4 85.33 TRACK (-16.7, 0.1, 7.6) (26.0, 0.1, 15.5) (-1.3, 0.1, -29.0) (25.3, 0.1, 15.8) doors=7
+PLAY R4 87.97 GATE Opening
+PLAY R4 88.82 GATE Open
+PLAY R4 90.35 TRACK (-0.6, 0.1, 12.2) (33.2, 0.1, 8.4) (-1.3, 0.1, -29.0) (32.6, 0.1, 11.4) doors=7
+PLAY R4 95.37 TRACK (11.1, 0.1, -23.5) (31.4, 0.1, 4.7) (-1.3, 0.1, -29.0) (34.2, 0.1, 4.7) doors=7
+PLAY R4 100.38 TRACK (-11.5, 0.1, -27.0) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) (21.4, 0.1, -18.1) doors=7
+[Classic] round=4 hold_start gate=Open slot=1 player=3 at=401.90
+[Classic] round=4 hold_cancel slot=1 player=3 reason=input/state
+[Classic] round=4 hold_start gate=Open slot=1 player=3 at=403.30
+[Classic] round=4 hold_cancel slot=1 player=3 reason=input/state
+PLAY R4 105.40 TRACK (13.6, 0.1, -27.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) (17.3, 0.1, -26.8) doors=7
+PLAY R4 105.64 ARREST 2
+PLAY R4 105.64 P3 dragged (14.18, 0.06, -27.58)
+PLAY R4 107.52 P3 jailed (0.00, 0.08, -29.00)
+PLAY R4 110.41 TRACK (-0.1, 0.1, -26.4) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 113.80 GATE Closing
+PLAY R4 114.65 GATE Resetting
+PLAY R4 115.43 TRACK (-5.5, 0.1, -16.7) (29.9, 0.1, 13.4) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 119.63 GATE Locked
+[Classic] round=4 hold_start gate=Locked slot=1 player=1 at=418.90
+PLAY R4 120.43 TRACK (0.3, 0.1, 20.0) (25.3, 0.1, 15.8) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 122.68 GATE Opening
+PLAY R4 123.52 GATE Open
+PLAY R4 125.45 TRACK (-1.5, 0.1, 12.5) (33.7, 0.1, 9.7) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 130.47 TRACK (9.6, 0.1, -22.6) (32.6, 0.1, 5.9) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 135.48 TRACK (-11.5, 0.1, -27.0) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 140.50 TRACK (5.7, 0.1, -26.6) (32.6, 0.1, 5.6) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 145.50 TRACK (4.5, 0.1, -26.7) (31.4, 0.1, 5.3) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 148.52 GATE Closing
+PLAY R4 149.35 GATE Resetting
+PLAY R4 150.52 TRACK (-20.0, 0.1, -16.9) (28.4, 0.1, 14.2) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 154.33 GATE Locked
+[Classic] round=4 hold_start gate=Locked slot=1 player=1 at=453.60
+PLAY R4 155.53 TRACK (-13.0, 0.1, 7.4) (25.2, 0.1, 15.9) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 157.37 GATE Opening
+PLAY R4 158.20 GATE Open
+PLAY R4 160.57 TRACK (-3.3, 0.1, 3.8) (33.0, 0.1, 5.6) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 165.57 TRACK (11.9, 0.1, -26.3) (32.7, 0.1, 5.6) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 170.60 TRACK (-4.4, 0.1, -26.6) (31.4, 0.1, 4.3) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+PLAY R4 175.62 TRACK (-0.1, 0.1, -26.5) (31.7, 0.1, 6.2) (-1.3, 0.1, -29.0) (0.0, 0.1, -29.0) doors=7
+[Classic] round=4 unrescued=2 wait=134.10
+[Classic] round=4 unrescued=3 wait=72.50
+PLAY R4 180.00 GATE Locked
+PLAY R4 180.00 RESULT owner=0 TimeExpired arrests=2 rescues=0 players=4
+
+[B client 1]
+PLAY R1 0.00 START owner=2 police=1 start=(21.93, 0.08, -1.33) timer=180 team=4
+PLAY R1 45.67 RESULT owner=2 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R2 0.01 START owner=2 police=2 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R2 86.77 RESULT owner=2 AllThievesCaughtOrLeft arrests=5 rescues=2 players=4
+PLAY R3 0.00 START owner=2 police=3 start=(21.93, 0.08, -1.33) timer=180 team=4
+PLAY R3 120.94 RESULT owner=2 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 -0.01 START owner=2 police=0 start=(21.93, 0.08, -1.33) timer=180 team=4
+PLAY R4 179.99 RESULT owner=2 TimeExpired arrests=2 rescues=0 players=4
+
+[B client 2]
+PLAY R1 0.00 START owner=3 police=1 start=(-24.38, 0.12, 14.17) timer=180 team=4
+PLAY R1 45.67 RESULT owner=3 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R2 0.01 START owner=3 police=2 start=(0.98, 0.12, 18.14) timer=180 team=4
+PLAY R2 86.78 RESULT owner=3 AllThievesCaughtOrLeft arrests=5 rescues=2 players=4
+PLAY R3 0.00 START owner=3 police=3 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R3 120.94 RESULT owner=3 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 -0.02 START owner=3 police=0 start=(-24.38, 0.12, 14.16) timer=180 team=4
+PLAY R4 180.00 RESULT owner=3 TimeExpired arrests=2 rescues=0 players=4
+
+[B client 3]
+PLAY R1 0.00 START owner=1 police=1 start=(0.00, 0.05, -17.00) timer=180 team=4
+PLAY R1 45.67 RESULT owner=1 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R2 0.00 START owner=1 police=2 start=(-24.37, 0.12, 14.16) timer=180 team=4
+PLAY R2 86.77 RESULT owner=1 AllThievesCaughtOrLeft arrests=5 rescues=2 players=4
+PLAY R3 0.00 START owner=1 police=3 start=(1.02, 0.12, 18.14) timer=180 team=4
+PLAY R3 120.94 RESULT owner=1 AllThievesCaughtOrLeft arrests=3 rescues=0 players=4
+PLAY R4 -0.02 START owner=1 police=0 start=(1.20, 0.12, 18.39) timer=180 team=4
+PLAY R4 179.99 RESULT owner=1 TimeExpired arrests=2 rescues=0 players=4

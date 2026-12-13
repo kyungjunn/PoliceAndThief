@@ -1,0 +1,427 @@
+Classic City V3 · Unity 6000.3.10f1 · 2026-12-13 · filtered test events
+
+[camera before + after]
+VIEW through Residence player=(0.00, 0.04, 19.69) camera=(-0.31, 1.67, 20.13) near=0.3 side=-1
+VIEW through Residence player=(0.00, 0.04, 19.69) camera=(0.00, 2.88, 23.97) near=0.3 side=-1
+VIEW through Residence player=(0.00, 0.04, 19.69) camera=(0.31, 1.67, 20.13) near=0.3 side=-1
+VIEW count=192 blocked=32 nearOverlap=32 crossed=32 maxRecoveryAt60Hz=4.485
+VIEW count=192 blocked=0 nearOverlap=0 crossed=0 maxRecoveryAt60Hz=0.200
+
+[windowed host, virtual keyboard/gamepad, 3 clients]
+CONTROL START police=False focused=True cursor=Locked
+CONTROL input key Escape [E 문 열기] ground=True pos=(-26.00, 0.08, -13.89) forward=(0.00, 0.00, 1.00)
+CONTROL input key E [none] ground=True pos=(-26.00, 0.08, -13.89) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Esc unlocked blocks actions t=14.60
+CONTROL input key Escape [none] ground=True pos=(-26.00, 0.08, -13.89) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Esc restored t=14.92
+CONTROL input key E [E 문 열기] ground=True pos=(-26.56, 0.08, -13.74) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/Door_Front side=-1 open t=15.77
+CONTROL input key E [E 문 닫기] ground=True pos=(-26.56, 0.08, -13.74) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/Door_Front side=-1 close t=16.37
+CONTROL input pad E [E 문 열기] ground=True pos=(-25.48, 0.09, -12.04) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Market/Door_Front side=1 open t=17.22
+CONTROL input pad E [E 문 닫기] ground=True pos=(-25.48, 0.09, -12.04) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Market/Door_Front side=1 close t=17.82
+CONTROL input key E [E 문 열기] ground=True pos=(-19.94, 0.08, 7.74) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Market/Door_Back side=-1 open t=18.67
+CONTROL input key E [E 문 닫기] ground=True pos=(-19.94, 0.08, 7.74) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Market/Door_Back side=-1 close t=19.27
+CONTROL input pad E [E 문 열기] ground=True pos=(-21.02, 0.09, 6.04) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/Door_Back side=1 open t=20.12
+CONTROL input pad E [E 문 닫기] ground=True pos=(-21.02, 0.09, 6.04) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/Door_Back side=1 close t=20.72
+CONTROL input key E [E 문 열기] ground=True pos=(21.94, 0.08, 17.26) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/Door_Front side=-1 open t=21.57
+CONTROL input key E [E 문 닫기] ground=True pos=(21.94, 0.08, 17.26) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/Door_Front side=-1 close t=22.17
+CONTROL input pad E [E 문 열기] ground=True pos=(23.02, 0.09, 18.96) forward=(0.00, 0.00, -1.00)
+CONTROL PASS MotorWorks/Door_Front side=1 open t=23.02
+CONTROL input pad E [E 문 닫기] ground=True pos=(23.02, 0.09, 18.96) forward=(0.00, 0.00, -1.00)
+CONTROL PASS MotorWorks/Door_Front side=1 close t=23.62
+CONTROL input key E [E 문 열기] ground=True pos=(35.74, 0.08, 30.44) forward=(-1.00, 0.00, 0.00)
+CONTROL PASS MotorWorks/Door_Back side=-1 open t=24.47
+CONTROL input key E [E 문 닫기] ground=True pos=(35.74, 0.08, 30.44) forward=(-1.00, 0.00, 0.00)
+CONTROL PASS MotorWorks/Door_Back side=-1 close t=25.07
+CONTROL input pad E [E 문 열기] ground=True pos=(34.04, 0.09, 31.52) forward=(1.00, 0.00, 0.00)
+CONTROL PASS MotorWorks/Door_Back side=1 open t=25.92
+CONTROL input pad E [E 문 닫기] ground=True pos=(34.04, 0.09, 31.52) forward=(1.00, 0.00, 0.00)
+CONTROL PASS MotorWorks/Door_Back side=1 close t=26.52
+CONTROL input key E [E 문 열기] ground=True pos=(-0.56, 0.09, 19.26) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/Door_Front side=-1 open t=27.37
+CONTROL input key E [E 문 닫기] ground=True pos=(-0.56, 0.09, 19.26) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/Door_Front side=-1 close t=27.96
+CONTROL input pad E [E 문 열기] ground=True pos=(0.52, 0.09, 20.96) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Residence/Door_Front side=1 open t=28.80
+CONTROL input pad E [E 문 닫기] ground=True pos=(0.52, 0.09, 20.96) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Residence/Door_Front side=1 close t=29.40
+CONTROL input key E [E 문 열기] ground=True pos=(0.56, 0.08, 38.74) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Residence/Door_Back side=-1 open t=30.25
+CONTROL input key E [E 문 닫기] ground=True pos=(0.56, 0.08, 38.74) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Residence/Door_Back side=-1 close t=30.85
+CONTROL input pad E [E 문 열기] ground=True pos=(-0.52, 0.09, 37.04) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/Door_Back side=1 open t=31.70
+CONTROL input pad E [E 문 닫기] ground=True pos=(-0.52, 0.09, 37.04) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/Door_Back side=1 close t=32.30
+CONTROL input key E [E 문 열기] ground=True pos=(20.94, 0.08, -1.74) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/Door_Front side=-1 open t=33.15
+CONTROL input key E [E 문 닫기] ground=True pos=(20.94, 0.08, -1.74) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/Door_Front side=-1 close t=33.75
+CONTROL input pad E [E 문 열기] ground=True pos=(22.02, 0.09, -0.04) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Roastery/Door_Front side=1 open t=34.60
+CONTROL input pad E [E 문 닫기] ground=True pos=(22.02, 0.09, -0.04) forward=(0.00, 0.00, -1.00)
+CONTROL PASS Roastery/Door_Front side=1 close t=35.20
+CONTROL input key E [E 문 열기] ground=True pos=(32.74, 0.08, 5.44) forward=(-1.00, 0.00, 0.00)
+CONTROL PASS Roastery/Door_Back side=-1 open t=36.05
+CONTROL input key E [E 문 닫기] ground=True pos=(32.74, 0.08, 5.44) forward=(-1.00, 0.00, 0.00)
+CONTROL PASS Roastery/Door_Back side=-1 close t=36.65
+CONTROL input pad E [E 문 열기] ground=True pos=(31.04, 0.09, 6.52) forward=(1.00, 0.00, 0.00)
+CONTROL PASS Roastery/Door_Back side=1 open t=37.50
+CONTROL input pad E [E 문 닫기] ground=True pos=(31.04, 0.09, 6.52) forward=(1.00, 0.00, 0.00)
+CONTROL PASS Roastery/Door_Back side=1 close t=38.10
+CONTROL input key E [E 옷장 열기] ground=True pos=(-3.65, 0.10, 34.54) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe E t=38.72
+CONTROL input key T [E 옷장 닫기 · T 숨기] ground=True pos=(-3.65, 0.10, 34.54) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe T enter + camera t=39.19
+CONTROL input key E [E 옷장 닫기 · T 나오기] ground=True pos=(-3.65, 0.08, 36.72) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe E inside t=39.50
+CONTROL input key T [E 옷장 열기 · T 나오기] ground=True pos=(-3.65, 0.08, 36.72) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe T exit + camera + cooldown t=39.92
+CONTROL input key T [E 옷장 닫기 · 은신 대기] ground=True pos=(-4.06, 0.08, 34.72) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe T repeat denied t=40.14
+CONTROL input key E [E 옷장 닫기 · 은신 대기] ground=True pos=(-4.06, 0.08, 34.72) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/wardrobe E during cooldown t=40.40
+CONTROL input pad E [T 숨기] ground=True pos=(4.76, 0.10, 34.82) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/desk E t=42.14
+CONTROL input pad T [T 숨기] ground=True pos=(4.76, 0.10, 34.82) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/desk T enter + camera t=42.60
+CONTROL input pad E [T 나오기] ground=True pos=(4.76, 0.08, 36.62) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/desk E inside t=42.94
+CONTROL input pad T [T 나오기] ground=True pos=(4.76, 0.08, 36.62) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/desk T exit + camera + cooldown t=43.35
+CONTROL input pad T [은신 대기] ground=True pos=(4.28, 0.08, 35.34) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Residence/desk T repeat denied t=43.59
+CONTROL PASS Residence/desk cooldown cleared t=44.69
+CONTROL input key E [E 옷장 열기] ground=True pos=(-23.40, 0.10, 3.57) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe E t=45.31
+CONTROL input key T [E 옷장 닫기 · T 숨기] ground=True pos=(-23.40, 0.10, 3.57) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe T enter + camera t=45.79
+CONTROL input key E [E 옷장 닫기 · T 나오기] ground=True pos=(-23.40, 0.08, 5.75) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe E inside t=46.10
+CONTROL input key T [E 옷장 열기 · T 나오기] ground=True pos=(-23.40, 0.08, 5.75) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe T exit + camera + cooldown t=46.52
+CONTROL input key T [E 옷장 닫기 · 은신 대기] ground=True pos=(-23.81, 0.08, 3.75) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe T repeat denied t=46.74
+CONTROL input key E [E 옷장 닫기 · 은신 대기] ground=True pos=(-23.81, 0.08, 3.75) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/wardrobe E during cooldown t=47.00
+CONTROL input pad E [T 숨기] ground=True pos=(-30.80, 0.10, 3.85) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/desk E t=48.71
+CONTROL input pad T [T 숨기] ground=True pos=(-30.80, 0.10, 3.85) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/desk T enter + camera t=49.19
+CONTROL input pad E [T 나오기] ground=True pos=(-30.80, 0.08, 5.65) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/desk E inside t=49.50
+CONTROL input pad T [T 나오기] ground=True pos=(-30.80, 0.08, 5.65) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/desk T exit + camera + cooldown t=49.92
+CONTROL input pad T [은신 대기] ground=True pos=(-31.28, 0.08, 4.37) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Market/desk T repeat denied t=50.14
+CONTROL PASS Market/desk cooldown cleared t=51.25
+CONTROL input key E [E 옷장 열기] ground=True pos=(18.15, 0.10, 7.60) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe E t=51.87
+CONTROL input key T [E 옷장 닫기 · T 숨기] ground=True pos=(18.15, 0.10, 7.60) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe T enter + camera t=52.34
+CONTROL input key E [E 옷장 닫기 · T 나오기] ground=True pos=(18.15, 0.08, 9.78) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe E inside t=52.65
+CONTROL input key T [E 옷장 열기 · T 나오기] ground=True pos=(18.15, 0.08, 9.78) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe T exit + camera + cooldown t=53.07
+CONTROL input key T [E 옷장 닫기 · 은신 대기] ground=True pos=(17.75, 0.08, 7.78) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe T repeat denied t=53.30
+CONTROL input key E [E 옷장 닫기 · 은신 대기] ground=True pos=(17.75, 0.08, 7.78) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/wardrobe E during cooldown t=53.57
+CONTROL input pad E [T 숨기] ground=True pos=(28.32, 0.10, 7.90) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/desk E t=55.29
+CONTROL input pad T [T 숨기] ground=True pos=(28.32, 0.10, 7.90) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/desk T enter + camera t=55.77
+CONTROL input pad E [T 나오기] ground=True pos=(28.32, 0.08, 9.70) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/desk E inside t=56.10
+CONTROL input pad T [T 나오기] ground=True pos=(28.32, 0.08, 9.70) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/desk T exit + camera + cooldown t=56.52
+CONTROL input pad T [은신 대기] ground=True pos=(27.84, 0.08, 8.42) forward=(0.00, 0.00, 1.00)
+CONTROL PASS Roastery/desk T repeat denied t=56.74
+CONTROL PASS Roastery/desk cooldown cleared t=57.84
+CONTROL input key E [T 숨기] ground=True pos=(18.45, 0.10, 34.84) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/desk E t=58.47
+CONTROL input key T [T 숨기] ground=True pos=(18.45, 0.10, 34.84) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/desk T enter + camera t=58.94
+CONTROL input key E [T 나오기] ground=True pos=(18.45, 0.08, 36.64) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/desk E inside t=59.25
+CONTROL input key T [T 나오기] ground=True pos=(18.45, 0.08, 36.64) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/desk T exit + camera + cooldown t=59.67
+CONTROL input key T [은신 대기] ground=True pos=(17.97, 0.08, 35.36) forward=(0.00, 0.00, 1.00)
+CONTROL PASS MotorWorks/desk T repeat denied t=59.89
+CONTROL PASS MotorWorks/desk cooldown cleared t=61.00
+CONTROL input key E [E 소음 교란] ground=True pos=(-31.94, 0.10, -3.40) forward=(-1.00, 0.00, 0.00)
+CONTROL PASS SIREN trigger t=61.67
+CONTROL AUDIO active=True vol=0.8 max=18 cam=(-29.42, 2.37, -3.40) src=(-33.29, 1.18, -3.40)
+CONTROL AUDIO distant=0.304 filter=True
+CONTROL PASS SIREN attenuation t=62.15
+CONTROL PASS SIREN restore t=64.70
+CONTROL PASS jump dash against closed door t=66.09
+CONTROL input key E [E 문 열기] ground=True pos=(-26.00, 0.08, -13.33) forward=(0.00, 0.00, 1.00)
+CONTROL PASS E after collision t=66.70
+CONTROL DONE passed=81 failed=0 police=False focused=True
+
+[controlled 4-peer checks: initial run, client sampling overlapped next pose]
+STRESS DONE peer=0 pass=30 fail=0
+STRESS FAIL opening pause Opening at 7.65
+STRESS FAIL cafe east return (1.00, 0.08, -15.90) at 12.36
+STRESS DONE peer=3 pass=25 fail=2
+STRESS FAIL opening pause Opening at 7.65
+STRESS FAIL cafe east return (1.00, 0.08, -15.90) at 12.36
+STRESS DONE peer=2 pass=28 fail=2
+STRESS FAIL cafe east return (1.00, 0.08, -15.90) at 12.36
+STRESS DONE peer=1 pass=26 fail=1
+
+[controlled 4-peer checks: distinct timestamps, both directions]
+peer log h
+STRESS start peer=0 thief=1 cop=2
+STRESS PASS remote enter ready at 1.52
+STRESS PASS remote reentry blocked 은신 대기 at 2.00
+STRESS PASS remote cooldown end at 3.42
+STRESS PASS concurrent open at 4.72
+STRESS PASS concurrent close at 5.42
+STRESS PASS opposite obstruction HUD at 5.92
+STRESS PASS opposite blocked at 6.50
+STRESS PASS opening pause Paused at 7.53
+STRESS PASS resume at 8.52
+STRESS PASS reverse on close Open at 9.27
+STRESS PASS cafe east crossing (30.24, 0.12, 6.00) at 10.92
+STRESS PASS cafe east return (33.82, 0.08, 6.00) at 12.37
+STRESS PASS first escort at 13.52
+STRESS PASS second escort at 16.62
+STRESS PASS Market Door_Back escort open at 18.25
+STRESS PASS Market Door_Back escort side=1 through z=3.19 at 19.62
+STRESS PASS Market Door_Front escort open at 21.47
+STRESS PASS Market Door_Front escort side=1 through z=3.02 at 22.82
+STRESS PASS MotorWorks Door_Back escort open at 24.67
+STRESS PASS MotorWorks Door_Back escort side=1 through z=3.19 at 26.02
+STRESS PASS MotorWorks Door_Front escort open at 27.87
+STRESS PASS MotorWorks Door_Front escort side=1 through z=3.19 at 29.22
+STRESS PASS Residence Door_Back escort open at 31.07
+STRESS PASS Residence Door_Back escort side=1 through z=3.19 at 32.40
+STRESS PASS Residence Door_Front escort open at 34.25
+STRESS PASS Residence Door_Front escort side=1 through z=3.02 at 35.62
+STRESS PASS Roastery Door_Back escort open at 37.45
+STRESS PASS Roastery Door_Back escort side=1 through z=3.19 at 38.80
+STRESS PASS Roastery Door_Front escort open at 40.66
+STRESS PASS Roastery Door_Front escort side=1 through z=3.02 at 42.01
+STRESS PASS Market Door_Back escort open at 43.85
+STRESS PASS Market Door_Back escort side=-1 through z=3.02 at 45.22
+STRESS PASS Market Door_Front escort open at 47.07
+STRESS PASS Market Door_Front escort side=-1 through z=3.19 at 48.40
+STRESS PASS MotorWorks Door_Back escort open at 50.26
+STRESS PASS MotorWorks Door_Back escort side=-1 through z=3.02 at 51.60
+STRESS PASS MotorWorks Door_Front escort open at 53.45
+STRESS PASS MotorWorks Door_Front escort side=-1 through z=3.19 at 54.80
+STRESS PASS Residence Door_Back escort open at 56.65
+STRESS PASS Residence Door_Back escort side=-1 through z=3.19 at 58.01
+STRESS PASS Residence Door_Front escort open at 59.86
+STRESS PASS Residence Door_Front escort side=-1 through z=3.02 at 61.20
+STRESS PASS Roastery Door_Back escort open at 63.07
+STRESS PASS Roastery Door_Back escort side=-1 through z=3.19 at 64.42
+STRESS PASS Roastery Door_Front escort open at 66.27
+STRESS PASS Roastery Door_Front escort side=-1 through z=3.02 at 67.61
+STRESS DONE peer=0 pass=46 fail=0
+peer log 1
+STRESS start peer=3 thief=1 cop=2
+STRESS PASS concurrent open at 4.72
+STRESS PASS concurrent close at 5.42
+STRESS PASS opposite obstruction HUD at 5.92
+STRESS PASS opposite blocked at 6.50
+STRESS PASS opening pause Paused at 7.55
+STRESS PASS resume at 8.50
+STRESS PASS reverse on close Open at 9.27
+STRESS PASS cafe east crossing (30.25, 0.12, 6.00) at 10.91
+STRESS PASS cafe east return (33.77, 0.08, 6.00) at 12.37
+STRESS PASS first escort at 13.52
+STRESS PASS second escort at 16.60
+STRESS PASS Market Door_Back escort open at 18.25
+STRESS PASS Market Door_Back escort side=1 through z=3.19 at 19.60
+STRESS PASS Market Door_Front escort open at 21.46
+STRESS PASS Market Door_Front escort side=1 through z=3.01 at 22.82
+STRESS PASS MotorWorks Door_Back escort open at 24.65
+STRESS PASS MotorWorks Door_Back escort side=1 through z=3.19 at 26.01
+STRESS PASS MotorWorks Door_Front escort open at 27.85
+STRESS PASS MotorWorks Door_Front escort side=1 through z=3.19 at 29.20
+STRESS PASS Residence Door_Back escort open at 31.06
+STRESS PASS Residence Door_Back escort side=1 through z=3.19 at 32.40
+STRESS PASS Residence Door_Front escort open at 34.26
+STRESS PASS Residence Door_Front escort side=1 through z=3.01 at 35.60
+STRESS PASS Roastery Door_Back escort open at 37.46
+STRESS PASS Roastery Door_Back escort side=1 through z=3.19 at 38.80
+STRESS PASS Roastery Door_Front escort open at 40.67
+STRESS PASS Roastery Door_Front escort side=1 through z=3.01 at 42.02
+STRESS PASS Market Door_Back escort open at 43.85
+STRESS PASS Market Door_Back escort side=-1 through z=3.01 at 45.22
+STRESS PASS Market Door_Front escort open at 47.06
+STRESS PASS Market Door_Front escort side=-1 through z=3.19 at 48.40
+STRESS PASS MotorWorks Door_Back escort open at 50.26
+STRESS PASS MotorWorks Door_Back escort side=-1 through z=3.01 at 51.62
+STRESS PASS MotorWorks Door_Front escort open at 53.46
+STRESS PASS MotorWorks Door_Front escort side=-1 through z=3.19 at 54.81
+STRESS PASS Residence Door_Back escort open at 56.65
+STRESS PASS Residence Door_Back escort side=-1 through z=3.19 at 58.01
+STRESS PASS Residence Door_Front escort open at 59.86
+STRESS PASS Residence Door_Front escort side=-1 through z=3.01 at 61.22
+STRESS PASS Roastery Door_Back escort open at 63.07
+STRESS PASS Roastery Door_Back escort side=-1 through z=3.19 at 64.40
+STRESS PASS Roastery Door_Front escort open at 66.25
+STRESS PASS Roastery Door_Front escort side=-1 through z=3.01 at 67.60
+STRESS DONE peer=3 pass=43 fail=0
+peer log 2
+STRESS start peer=2 thief=1 cop=2
+STRESS PASS concurrent open at 4.70
+STRESS PASS concurrent close at 5.40
+STRESS PASS opposite obstruction HUD at 5.92
+STRESS PASS opposite blocked at 6.50
+STRESS PASS opening pause Paused at 7.53
+STRESS PASS resume at 8.50
+STRESS PASS reverse on close Open at 9.26
+STRESS PASS cafe east crossing (30.25, 0.12, 6.00) at 10.91
+STRESS PASS cafe east return (33.76, 0.08, 6.00) at 12.35
+STRESS PASS first escort at 13.50
+STRESS PASS second escort at 16.60
+STRESS PASS Market Door_Back escort open at 18.25
+STRESS PASS Market Door_Back escort side=1 through z=3.19 at 19.60
+STRESS PASS Market Door_Front escort open at 21.45
+STRESS PASS Market Door_Front escort side=1 through z=3.01 at 22.80
+STRESS PASS MotorWorks Door_Back escort open at 24.66
+STRESS PASS MotorWorks Door_Back escort side=1 through z=3.19 at 26.00
+STRESS PASS MotorWorks Door_Front escort open at 27.85
+STRESS PASS MotorWorks Door_Front escort side=1 through z=3.19 at 29.20
+STRESS PASS Residence Door_Back escort open at 31.06
+STRESS PASS Residence Door_Back escort side=1 through z=3.19 at 32.40
+STRESS PASS Residence Door_Front escort open at 34.26
+STRESS PASS Residence Door_Front escort side=1 through z=3.01 at 35.60
+STRESS PASS Roastery Door_Back escort open at 37.46
+STRESS PASS Roastery Door_Back escort side=1 through z=3.19 at 38.81
+STRESS PASS Roastery Door_Front escort open at 40.66
+STRESS PASS Roastery Door_Front escort side=1 through z=3.01 at 42.00
+STRESS PASS Market Door_Back escort open at 43.86
+STRESS PASS Market Door_Back escort side=-1 through z=3.01 at 45.21
+STRESS PASS Market Door_Front escort open at 47.06
+STRESS PASS Market Door_Front escort side=-1 through z=3.19 at 48.41
+STRESS PASS MotorWorks Door_Back escort open at 50.25
+STRESS PASS MotorWorks Door_Back escort side=-1 through z=3.01 at 51.60
+STRESS PASS MotorWorks Door_Front escort open at 53.46
+STRESS PASS MotorWorks Door_Front escort side=-1 through z=3.19 at 54.80
+STRESS PASS Residence Door_Back escort open at 56.65
+STRESS PASS Residence Door_Back escort side=-1 through z=3.19 at 58.01
+STRESS PASS Residence Door_Front escort open at 59.86
+STRESS PASS Residence Door_Front escort side=-1 through z=3.01 at 61.22
+STRESS PASS Roastery Door_Back escort open at 63.05
+STRESS PASS Roastery Door_Back escort side=-1 through z=3.19 at 64.40
+STRESS PASS Roastery Door_Front escort open at 66.27
+STRESS PASS Roastery Door_Front escort side=-1 through z=3.01 at 67.60
+STRESS DONE peer=2 pass=43 fail=0
+peer log 3
+STRESS start peer=1 thief=1 cop=2
+STRESS PASS remote enter ready at 1.50
+STRESS PASS remote reentry blocked 은신 대기 at 2.00
+STRESS PASS remote cooldown end at 3.41
+STRESS PASS concurrent open at 4.70
+STRESS PASS concurrent close at 5.40
+STRESS PASS opposite obstruction HUD at 5.90
+STRESS PASS opposite blocked at 6.50
+STRESS PASS opening pause Paused at 7.54
+STRESS PASS resume at 8.51
+STRESS PASS reverse on close Open at 9.26
+STRESS PASS cafe east crossing (30.25, 0.12, 6.00) at 10.90
+STRESS PASS cafe east return (33.77, 0.08, 6.00) at 12.35
+STRESS PASS first escort at 13.50
+STRESS PASS second escort at 16.62
+STRESS PASS Market Door_Back escort open at 18.26
+STRESS PASS Market Door_Back escort side=1 through z=3.19 at 19.60
+STRESS PASS Market Door_Front escort open at 21.45
+STRESS PASS Market Door_Front escort side=1 through z=3.01 at 22.81
+STRESS PASS MotorWorks Door_Back escort open at 24.65
+STRESS PASS MotorWorks Door_Back escort side=1 through z=3.19 at 26.02
+STRESS PASS MotorWorks Door_Front escort open at 27.85
+STRESS PASS MotorWorks Door_Front escort side=1 through z=3.19 at 29.22
+STRESS PASS Residence Door_Back escort open at 31.06
+STRESS PASS Residence Door_Back escort side=1 through z=3.19 at 32.40
+STRESS PASS Residence Door_Front escort open at 34.27
+STRESS PASS Residence Door_Front escort side=1 through z=3.01 at 35.60
+STRESS PASS Roastery Door_Back escort open at 37.46
+STRESS PASS Roastery Door_Back escort side=1 through z=3.19 at 38.80
+STRESS PASS Roastery Door_Front escort open at 40.66
+STRESS PASS Roastery Door_Front escort side=1 through z=3.01 at 42.00
+STRESS PASS Market Door_Back escort open at 43.86
+STRESS PASS Market Door_Back escort side=-1 through z=3.01 at 45.21
+STRESS PASS Market Door_Front escort open at 47.06
+STRESS PASS Market Door_Front escort side=-1 through z=3.19 at 48.40
+STRESS PASS MotorWorks Door_Back escort open at 50.27
+STRESS PASS MotorWorks Door_Back escort side=-1 through z=3.01 at 51.60
+STRESS PASS MotorWorks Door_Front escort open at 53.46
+STRESS PASS MotorWorks Door_Front escort side=-1 through z=3.19 at 54.81
+STRESS PASS Residence Door_Back escort open at 56.65
+STRESS PASS Residence Door_Back escort side=-1 through z=3.19 at 58.01
+STRESS PASS Residence Door_Front escort open at 59.86
+STRESS PASS Residence Door_Front escort side=-1 through z=3.01 at 61.20
+STRESS PASS Roastery Door_Back escort open at 63.05
+STRESS PASS Roastery Door_Back escort side=-1 through z=3.19 at 64.41
+STRESS PASS Roastery Door_Front escort open at 66.26
+STRESS PASS Roastery Door_Front escort side=-1 through z=3.01 at 67.61
+STRESS DONE peer=1 pass=46 fail=0
+
+[NavMesh route estimates]
+ROUTE to=Market pos=(-26.00, 0.08, -14.34) length=26.24 police=4.23 sprint=3.50 thief=4.77
+ROUTE to=Residence pos=(0.00, 0.08, 18.66) length=45.01 police=7.26 sprint=6.00 thief=8.18
+ROUTE to=MotorWorks pos=(22.50, 0.08, 16.66) length=22.59 police=3.64 sprint=3.01 thief=4.11
+ROUTE to=Roastery pos=(21.50, 0.08, -2.34) length=27.18 police=4.38 sprint=3.62 thief=4.94
+ROUTE to=Station pos=(0.00, 0.05, -17.00) length=28.30 police=4.56 sprint=3.77 thief=5.15
+ROUTE total=149.32 police=24.08 sprint=19.91 thief=27.15
+ROUTE Park terminal to West rescue point pass=True length=48.99 time=8.91 spare=13.59
+ROUTE Park terminal to East rescue point pass=True length=60.06 time=10.92 spare=11.58
+ROUTE Alley terminal to West rescue point pass=True length=74.84 time=13.61 spare=8.89
+ROUTE Alley terminal to East rescue point pass=True length=55.54 time=10.10 spare=12.40
+
+[4-peer patrol and movement audio]
+PATROL sample 0.50 (0.00, 0.05, -17.00)
+PATROL sample 1.00 (-3.50, 0.10, -16.92)
+PATROL sample 2.00 (-11.00, 0.10, -16.76)
+PATROL sample 3.00 (-18.43, 0.08, -16.03)
+PATROL reached Market t=3.47 leg=3.47 distance=25.76 pos=(-25.51, 0.08, -14.45)
+PATROL sample 4.00 (-25.75, 0.08, -14.40)
+PATROL sample 5.00 (-19.76, 0.08, -13.58)
+PATROL sample 6.00 (-15.14, 0.08, -9.36)
+PATROL sample 7.02 (-13.11, 0.10, -2.16)
+PATROL sample 8.02 (-8.81, 0.10, 3.99)
+PATROL sample 9.00 (-4.86, 0.12, 10.35)
+PATROL sample 10.00 (-1.07, 0.12, 16.83)
+PATROL reached Residence t=9.70 leg=6.23 distance=72.51 pos=(-0.32, 0.12, 18.12)
+PATROL sample 11.00 (5.04, 0.08, 18.72)
+PATROL sample 12.00 (12.49, 0.10, 17.84)
+PATROL sample 13.00 (19.94, 0.08, 16.96)
+PATROL reached MotorWorks t=12.77 leg=3.07 distance=95.52 pos=(21.92, 0.08, 16.73)
+PATROL sample 14.00 (19.74, 0.08, 14.07)
+PATROL sample 15.02 (14.85, 0.10, 9.17)
+PATROL sample 16.00 (15.41, 0.12, 1.69)
+PATROL sample 17.00 (18.89, 0.08, -2.73)
+PATROL reached Roastery t=16.77 leg=4.00 distance=125.53 pos=(20.88, 0.08, -2.47)
+PATROL sample 18.02 (17.88, 0.08, -2.67)
+PATROL sample 19.00 (10.42, 0.10, -3.40)
+PATROL sample 20.00 (5.40, 0.10, -8.60)
+PATROL sample 21.00 (1.34, 0.12, -14.90)
+PATROL reached Station t=20.77 leg=4.00 distance=155.53 pos=(0.26, 0.12, -16.59)
+PATROL DONE stops=5 focused=True lock=Locked cop=2
+PATROL SOUND walk gait=Walk play=True max=12 moved=4.58
+PATROL SOUND sprint gait=Sprint play=True max=22 moved=6.00
+PATROL SOUND quiet gait=StealthWalk play=False max=22 moved=2.29
+
+[development player without test drivers]
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.88 m / 5.5 m/s = 11.61 s (PASS)
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+PLAY BUILD Succeeded

@@ -1,0 +1,258 @@
+Unity 6000.3.10f1 / macOS Development / 1 host + 3 clients / seconds from round start
+[Initial run / timer checks only / unmodified server deadline]
+run-1.log
+PATH OK 0.00 timer 300
+PATH OK 300.01 timer expired TimeExpired
+run-2.log
+PATH OK 0.01 timer 300
+PATH OK 300.00 timer expired TimeExpired
+run-3.log
+PATH OK 0.00 timer 300
+PATH OK 299.99 timer expired TimeExpired
+run-h.log
+PATH OK 0.02 timer 300
+[Classic] Round 1 ended: TimeExpired.
+PATH OK 300.00 timer expired TimeExpired
+[Owner RPC / after step offset correction and test timing adjustment]
+rerun-1.log
+PATH OK 0.00 timer 300
+PATH OK 0.00 windows
+PATH OK 1.50 West Window 1 E 창문 열기
+PATH OK 1.96 opened
+PATH OK 3.01 jump (17.95, 0.13, 5.00)
+PATH OK 3.51 busy
+PATH OK 3.96 protected
+PATH OK 4.81 closed
+PATH OK 5.71 West Window -1 E 창문 열기
+PATH OK 6.16 opened
+PATH OK 7.20 jump (14.27, 0.12, 5.00)
+PATH OK 7.71 busy
+PATH OK 8.16 protected
+PATH OK 9.00 closed
+PATH OK 9.92 East Window 1 E 창문 열기
+PATH OK 10.35 opened
+PATH OK 11.41 jump (30.05, 0.13, 2.03)
+PATH OK 11.91 busy
+PATH OK 12.36 protected
+PATH OK 13.21 closed
+PATH OK 14.12 East Window -1 E 창문 열기
+PATH OK 14.55 opened
+PATH OK 15.60 jump (33.73, 0.10, 2.03)
+PATH OK 16.10 busy
+PATH OK 16.57 protected
+PATH OK 17.40 closed
+PATH OK 18.30 east Door_Back (33.17, 0.06, 6.66)
+PATH OK 19.06 door open
+PATH OK 20.00 door walk (30.07, 0.12, 6.66)
+PATH OK 20.70 inside swing 문이 막혔습니다
+PATH OK 21.05 swing protected
+PATH OK 22.35 door closed
+PATH OK 23.31 east Door_Back (30.61, 0.06, 6.66)
+PATH OK 24.05 door open
+PATH OK 25.01 door walk (33.71, 0.08, 6.66)
+PATH OK 25.72 inside swing 문이 막혔습니다
+PATH OK 26.05 swing protected
+PATH OK 27.35 door closed
+PATH OK 29.31 standing (18.00, 0.08, -4.10)
+PATH OK 30.03 slide (18.00, 0.07, -4.36) 0.88
+PATH OK 30.70 exit (18.00, 0.07, -2.01) 1.8
+PATH OK 31.25 cooldown
+PATH OK 33.30 standing (34.80, 0.08, 1.60)
+PATH OK 34.04 slide (34.80, 0.07, 1.77) 0.88
+PATH OK 34.70 exit (34.80, 0.07, -0.50) 1.8
+PATH OK 35.26 cooldown
+PATH DONE
+rerun-2.log
+PATH OK 0.00 timer 300
+PATH OK 0.00 windows
+PATH OK 1.50 West Window 1 E 창문 열기
+PATH OK 1.96 opened
+PATH OK 3.01 jump (17.95, 0.13, 5.00)
+PATH OK 3.51 busy
+PATH OK 3.96 protected
+PATH OK 4.81 closed
+PATH OK 5.71 West Window -1 E 창문 열기
+PATH OK 6.16 opened
+PATH OK 7.21 jump (14.27, 0.11, 5.00)
+PATH OK 7.71 busy
+PATH OK 8.16 protected
+PATH OK 9.02 closed
+PATH OK 9.92 East Window 1 E 창문 열기
+PATH OK 10.35 opened
+PATH OK 11.41 jump (30.05, 0.13, 2.03)
+PATH OK 11.90 busy
+PATH OK 12.36 protected
+PATH OK 13.21 closed
+PATH OK 14.11 East Window -1 E 창문 열기
+PATH OK 14.55 opened
+PATH OK 15.60 jump (33.73, 0.10, 2.03)
+PATH OK 16.10 busy
+PATH OK 16.55 protected
+PATH OK 17.42 closed
+PATH OK 18.30 east Door_Back (33.17, 0.06, 6.66)
+PATH OK 19.06 door open
+PATH OK 20.00 door walk (30.07, 0.12, 6.66)
+PATH OK 20.71 inside swing 문이 막혔습니다
+PATH OK 21.06 swing protected
+PATH OK 22.35 door closed
+PATH OK 23.31 east Door_Back (30.61, 0.06, 6.66)
+PATH OK 24.05 door open
+PATH OK 25.01 door walk (33.71, 0.08, 6.66)
+PATH OK 25.70 inside swing 문이 막혔습니다
+PATH OK 26.06 swing protected
+PATH OK 27.36 door closed
+PATH OK 29.31 standing (18.00, 0.08, -4.10)
+PATH OK 30.03 slide (18.00, 0.07, -4.32) 0.88
+PATH OK 30.70 exit (18.00, 0.07, -2.00) 1.8
+PATH OK 31.25 cooldown
+PATH OK 33.32 standing (34.80, 0.08, 1.60)
+PATH OK 34.03 slide (34.80, 0.07, 1.88) 0.88
+PATH OK 34.71 exit (34.80, 0.07, -0.50) 1.8
+PATH OK 35.26 cooldown
+PATH DONE
+rerun-3.log
+PATH OK 0.00 timer 300
+PATH OK 0.00 windows
+PATH OK 1.51 West Window 1 E 창문 열기
+PATH OK 1.96 opened
+PATH OK 3.00 jump (17.95, 0.13, 5.00)
+PATH OK 3.50 busy
+PATH OK 3.96 protected
+PATH OK 4.81 closed
+PATH OK 5.71 West Window -1 E 창문 열기
+PATH OK 6.16 opened
+PATH OK 7.22 jump (14.27, 0.11, 5.00)
+PATH OK 7.71 busy
+PATH OK 8.16 protected
+PATH OK 9.02 closed
+PATH OK 9.90 East Window 1 E 창문 열기
+PATH OK 10.35 opened
+PATH OK 11.41 jump (30.05, 0.13, 2.03)
+PATH OK 11.90 busy
+PATH OK 12.36 protected
+PATH OK 13.21 closed
+PATH OK 14.11 East Window -1 E 창문 열기
+PATH OK 14.55 opened
+PATH OK 15.60 jump (33.73, 0.10, 2.03)
+PATH OK 16.11 busy
+PATH OK 16.56 protected
+PATH OK 17.41 closed
+PATH OK 18.30 east Door_Back (33.17, 0.06, 6.66)
+PATH OK 19.06 door open
+PATH OK 20.00 door walk (30.07, 0.12, 6.66)
+PATH OK 20.70 inside swing 문이 막혔습니다
+PATH OK 21.05 swing protected
+PATH OK 22.35 door closed
+PATH OK 23.31 east Door_Back (30.61, 0.06, 6.66)
+PATH OK 24.05 door open
+PATH OK 25.01 door walk (33.71, 0.08, 6.66)
+PATH OK 25.70 inside swing 문이 막혔습니다
+PATH OK 26.05 swing protected
+PATH OK 27.36 door closed
+PATH OK 29.31 standing (18.00, 0.08, -4.10)
+PATH OK 30.04 slide (18.00, 0.07, -4.24) 0.88
+PATH OK 30.71 exit (18.00, 0.07, -2.00) 1.8
+PATH OK 31.26 cooldown
+PATH OK 33.32 standing (34.80, 0.08, 1.60)
+PATH OK 34.03 slide (34.80, 0.07, 1.87) 0.88
+PATH OK 34.70 exit (34.80, 0.07, -0.50) 1.8
+PATH OK 35.25 cooldown
+PATH DONE
+rerun-h.log
+PATH OK 0.02 timer 300
+PATH OK 0.02 windows
+PATH OK 1.50 West Window 1 E 창문 열기
+PATH OK 1.95 opened
+PATH OK 3.02 jump (17.96, 0.12, 5.00)
+PATH OK 3.52 busy
+PATH OK 3.95 protected
+PATH OK 4.80 closed
+PATH OK 5.72 West Window -1 E 창문 열기
+PATH OK 6.17 opened
+PATH OK 7.20 jump (14.26, 0.10, 5.00)
+PATH OK 7.72 busy
+PATH OK 8.17 protected
+PATH OK 9.02 closed
+PATH OK 9.90 East Window 1 E 창문 열기
+PATH OK 10.36 opened
+PATH OK 11.40 jump (30.04, 0.12, 2.03)
+PATH OK 11.91 busy
+PATH OK 12.37 protected
+PATH OK 13.22 closed
+PATH OK 14.12 East Window -1 E 창문 열기
+PATH OK 14.55 opened
+PATH OK 15.62 jump (33.74, 0.08, 2.03)
+PATH OK 16.12 busy
+PATH OK 16.57 protected
+PATH OK 17.42 closed
+PATH OK 18.30 east Door_Back (33.17, 0.06, 6.66)
+PATH OK 19.07 door open
+PATH OK 20.01 door walk (30.05, 0.12, 6.66)
+PATH OK 20.72 inside swing 문이 막혔습니다
+PATH OK 21.07 swing protected
+PATH OK 22.35 door closed
+PATH OK 23.32 east Door_Back (30.61, 0.06, 6.66)
+PATH OK 24.05 door open
+PATH OK 25.00 door walk (33.73, 0.08, 6.66)
+PATH OK 25.72 inside swing 문이 막혔습니다
+PATH OK 26.07 swing protected
+PATH OK 27.37 door closed
+PATH OK 29.32 standing (18.00, 0.08, -4.10)
+PATH OK 30.03 slide (18.00, 0.07, -3.57) 0.88
+PATH OK 30.70 exit (18.00, 0.07, -2.00) 1.8
+PATH OK 31.25 cooldown
+PATH OK 33.30 standing (34.80, 0.08, 1.60)
+PATH OK 34.03 slide (34.80, 0.07, 1.07) 0.88
+PATH OK 34.72 exit (34.80, 0.07, -0.50) 1.8
+PATH OK 35.27 cooldown
+PATH DONE
+[Input System / simulated keys / focus and cursor lock checks disabled in test only]
+key-1.log
+PATH OK 2.15 E open
+PATH OK 3.29 Space+W (30.20, 0.13, 2.03)
+PATH OK 4.63 cop E close
+PATH OK 5.96 no Q through closed window
+PATH OK 7.91 no air Q
+PATH OK 8.11 Q slide
+PATH OK 8.92 reverse alley (34.80, 0.08, 2.50)
+PATH OK 10.86 reverse terrace (18.00, 0.07, -5.00)
+PATH DONE
+key-2.log
+PATH OK 2.16 E open
+PATH OK 3.29 Space+W (30.20, 0.13, 2.03)
+PATH OK 4.63 cop E close
+PATH OK 5.96 no Q through closed window
+PATH OK 7.91 no air Q
+PATH OK 8.11 Q slide
+PATH OK 8.90 reverse alley (34.80, 0.08, 2.50)
+PATH OK 10.85 reverse terrace (18.00, 0.07, -5.00)
+PATH DONE
+key-3.log
+PATH OK 1.61 prompt E 창문 열기
+PATH OK 2.15 E open
+PATH OK 2.15 jump hint
+PATH OK 3.29 Space+W (30.20, 0.13, 2.03)
+PATH OK 4.63 cop E close
+PATH OK 5.96 no Q through closed window
+PATH OK 7.91 no air Q
+PATH OK 7.91 gate hint Q 슬라이딩으로 통과
+PATH OK 8.11 Q slide
+PATH OK 8.91 reverse alley (34.80, 0.08, 2.50)
+PATH OK 10.85 reverse terrace (18.00, 0.07, -5.00)
+PATH DONE
+key-h.log
+PATH OK 2.15 E open
+PATH OK 3.28 Space+W (30.19, 0.12, 2.03)
+PATH OK 4.63 cop E close
+PATH OK 5.95 no Q through closed window
+PATH OK 7.92 no air Q
+PATH OK 8.12 Q slide
+PATH OK 8.92 reverse alley (34.80, 0.08, 2.50)
+PATH OK 10.87 reverse terrace (18.00, 0.07, -5.00)
+PATH DONE
+[Build without test driver]
+Classic interior scene ownership, references, capsules and sightlines passed.
+Rescue input ordering checks passed.
+QA checks passed
+Build Finished, Result: Success.
+QA build passed
