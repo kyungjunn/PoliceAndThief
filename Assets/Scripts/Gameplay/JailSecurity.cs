@@ -65,7 +65,7 @@ namespace CatchMe
 
         Status Approach(ChasePlayer player, Transform point, double now)
         {
-            if (player.Dashing(now)) return Status.Dashing;
+            if (player.Sliding) return Status.Sliding;
             if (!player.Grounded) return Status.Airborne;
             return RescueTerminal.CheckApproach(point.position, player.transform.position,
                 player.transform.forward, config.rescueRange);

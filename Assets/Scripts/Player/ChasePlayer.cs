@@ -17,7 +17,7 @@ namespace CatchMe
         public NetworkVariable<Motion> Pose = new();
         public NetworkVariable<RescueTerminal.Status> RescueStatus =
             new(readPerm: NetworkVariableReadPermission.Owner);
-        public enum Motion : byte { Idle, Walk, Run, Jump, Fall, Dash }
+        public enum Motion : byte { Idle, Walk, Run, Jump, Fall, Slide }
         public NetworkVariable<double> ActionEndsAt = new(readPerm: NetworkVariableReadPermission.Owner);
         internal bool HoldInterrupted;
         internal double JailedAt;
@@ -44,7 +44,7 @@ namespace CatchMe
         static readonly int[] PoseHashes = {
             Animator.StringToHash("Base Layer.MoveIdleLeft"), Animator.StringToHash("Base Layer.MoveWalk"),
             Animator.StringToHash("Base Layer.MoveRun"), Animator.StringToHash("Base Layer.JumpLeft"),
-            Animator.StringToHash("Base Layer.Fall"), Animator.StringToHash("Base Layer.DashJump")
+            Animator.StringToHash("Base Layer.Fall"), Animator.StringToHash("Base Layer.MoveIdleLeft")
         };
 
         public RoundController Round => round;
@@ -57,8 +57,8 @@ namespace CatchMe
         RescueHoldInput rescueInput;
         int lastInputTick;
         uint lastState, lastAction;
-        double regenAt, dashUntil;
-        Vector3 dashDirection;
+        double regenAt, slideUntil;
+        Vector3 slideDirection;
         byte pending;
         public const byte Jump = 1, Skill = 2, Arrest = 4, Deposit = 8;
         public bool Grounded => motor && (motor.enabled ? motor.isGrounded :
@@ -68,7 +68,7 @@ namespace CatchMe
 
         public void ClearRescueInput() => rescueInput.Stop();
 
-        public bool Dashing(double now) => now < dashUntil;
+        public bool Sliding => Pose.Value == Motion.Slide;
 
         public override void OnNetworkSpawn()
         {
@@ -79,6 +79,7 @@ namespace CatchMe
             motor = GetComponent<CharacterController>();
             motor.enabled = IsServer;
             standingHeight = motor.height;
+            standingStep = motor.stepOffset;
             standingCenter = motor.center;
             modelScale = animator.transform.localScale;
             if (IsOwner && !IsServer) hidingPlace.OnValueChanged += ObserveSpot;
@@ -168,7 +169,8 @@ namespace CatchMe
             sprint = stealth = false;
             ClearRescueInput();
             vertical = 0;
-            dashUntil = 0;
+            slideUntil = 0;
+            if (Sliding) Crouched.Value = false;
             Gait.Value = GroundMotion.Idle;
             Pose.Value = Motion.Idle;
             motor.enabled = false;
@@ -186,11 +188,66 @@ namespace CatchMe
             if (cuffRelease) cuffRelease.Play();
         }
 
-        void UpdateGait(Vector3 before, bool running, bool dash, float dt)
+        void BeginSlide(Vector3 direction, double now, RoundConfig c)
+        {
+            slideDirection = direction.sqrMagnitude > .001f ? direction.normalized : transform.forward;
+            var start = transform.position;
+            float radius = motor.radius - .02f;
+            var foot = start + Vector3.up * (motor.radius + .03f);
+            var head = start + Vector3.up * (standingHeight - motor.radius);
+            var end = slideDirection * c.slideDistance;
+
+            // Never treat an arbitrary desk, closed window or gate as a slide passage.
+            // The final footprint must fit the standing capsule before spending the cooldown.
+            foreach (var hit in Physics.CapsuleCastAll(foot, head, radius, slideDirection, c.slideDistance,
+                1, QueryTriggerInteraction.Ignore))
+            {
+                if (hit.collider.TryGetComponent<SlideGate>(out _)) continue;
+                InteriorNoticeRpc("슬라이딩 경로가 막혔습니다");
+                return;
+            }
+            if (Physics.CheckCapsule(foot + end, head + end, radius, 1, QueryTriggerInteraction.Ignore) ||
+                !Physics.Raycast(foot + end, Vector3.down, .72f, 1, QueryTriggerInteraction.Ignore))
+            {
+                InteriorNoticeRpc("슬라이딩을 시작하기엔 거리가 부족합니다");
+                return;
+            }
+            slideUntil = now + c.slideSeconds;
+            SkillReady.Value = now + c.slideCooldown;
+            Gait.Value = GroundMotion.Idle;
+            Pose.Value = Motion.Slide;
+            Crouched.Value = true;
+            vertical = -1;
+        }
+
+        bool StepSlide(Vector3 direction, double now, float dt, RoundConfig c)
+        {
+            if (now < slideUntil)
+            {
+                transform.rotation = Quaternion.LookRotation(slideDirection);
+                float step = c.slideDistance * Mathf.Min(dt, (float)(slideUntil - now)) / c.slideSeconds;
+                var hit = motor.Move(slideDirection * step + Vector3.down * (2 * dt));
+                if ((hit & CollisionFlags.Sides) != 0) slideUntil = 0;
+                return true;
+            }
+            // A moving player or door can stop the motor early. Allow a slow exit under
+            // the bar and never grow the capsule into a solid surface.
+            var centre = transform.position + Vector3.up * (motor.height - motor.radius);
+            if (Physics.SphereCast(centre, motor.radius, Vector3.up, out _, standingHeight - motor.height,
+                1, QueryTriggerInteraction.Ignore))
+            {
+                motor.Move((direction * (c.thiefSpeed * c.stealthWalkMultiplier) + Vector3.down * 2) * dt);
+                return true;
+            }
+            Crouched.Value = false;
+            return false;
+        }
+
+        void UpdateGait(Vector3 before, bool running, float dt)
         {
             var moved = transform.position - before;
             moved.y = 0;
-            bool walking = !dash && motor.isGrounded && move.sqrMagnitude > .001f && moved.sqrMagnitude > .01f * dt * dt;
+            bool walking = motor.isGrounded && move.sqrMagnitude > .001f && moved.sqrMagnitude > .01f * dt * dt;
             Gait.Value = !walking ? GroundMotion.Idle : stealth ? GroundMotion.StealthWalk :
                 running ? GroundMotion.Sprint : GroundMotion.Walk;
         }
@@ -227,17 +284,20 @@ namespace CatchMe
                 // A diagonal collision may slide the capsule sideways at a corner.
                 var corrected = arena.Station.LimitCellMotion(transform.position, motor.radius + motor.skinWidth);
                 if ((corrected - transform.position).sqrMagnitude > .000001f) motor.Move(corrected - transform.position);
-                UpdateGait(at, false, false, dt);
+                UpdateGait(at, false, dt);
                 Pose.Value = direction.sqrMagnitude > .001f ? Motion.Walk : Motion.Idle;
                 return 0;
             }
-            if (playing && !Police.Value && (actions & Skill) != 0 && now >= SkillReady.Value)
+            if (playing && !Police.Value && !Sliding && (actions & Skill) != 0 &&
+                now >= SkillReady.Value && motor.isGrounded)
+                BeginSlide(direction, now, c);
+            if (Sliding)
             {
-                dashUntil = now + c.dashSeconds;
-                SkillReady.Value = now + c.dashCooldown;
-                dashDirection = direction.sqrMagnitude > .001f ? direction.normalized : transform.forward;
+                if (StepSlide(direction, now, dt, c)) return 0;
+                actions = 0;
             }
-            bool running = sprint && move.sqrMagnitude > 0 && (Police.Value || Stamina.Value >= c.staminaDrain * dt) && !Dashing(now);
+
+            bool running = sprint && move.sqrMagnitude > 0 && (Police.Value || Stamina.Value >= c.staminaDrain * dt);
             if (running && !Police.Value)
             {
                 Stamina.Value -= dt * c.staminaDrain;
@@ -250,7 +310,6 @@ namespace CatchMe
             var delta = direction * (speed * (stealth ? c.stealthWalkMultiplier : 1f) * dt);
             if (IsCarrying) delta *= c.EscortSpeed(EscortedCount.Value);
             if (now < BoostUntil.Value) delta *= c.escapeMultiplier;
-            if (Dashing(now)) delta = dashDirection * (c.dashDistance / c.dashSeconds) * Mathf.Min(dt, (float)(dashUntil - now));
             if (!playing && Police.Value)
             {
                 var offset = transform.position + delta - arena.policeSpawn.position;
@@ -258,12 +317,9 @@ namespace CatchMe
                 delta += Vector3.ClampMagnitude(offset, 3) - offset;
             }
             var before = transform.position;
-            bool dashStep = Dashing(now);
-            var flags = motor.Move(delta + Vector3.up * (vertical * dt));
-            if ((flags & CollisionFlags.Sides) != 0) dashUntil = 0;
-            UpdateGait(before, running, dashStep, dt);
-            Pose.Value = Dashing(now) ? Motion.Dash :
-                !motor.isGrounded ? (vertical > 0 ? Motion.Jump : Motion.Fall) :
+            motor.Move(delta + Vector3.up * (vertical * dt));
+            UpdateGait(before, running, dt);
+            Pose.Value = !motor.isGrounded ? (vertical > 0 ? Motion.Jump : Motion.Fall) :
                 Gait.Value == GroundMotion.Idle ? Motion.Idle : running || (Police.Value && !stealth) ? Motion.Run : Motion.Walk;
             if (!playing || !Police.Value) return 0;
             byte allowed = IsCarrying ? Deposit : (byte)0;

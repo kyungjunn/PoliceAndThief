@@ -8,7 +8,7 @@ namespace CatchMe
     {
         public InputActionAsset bindings;
         InputActionMap controls;
-        InputAction move, look, jump, sprint, stealth, dash, interact, hide, attack;
+        InputAction move, look, jump, sprint, stealth, slide, interact, hide, attack;
         RoundController round;
         ClassicArena arena;
         ChasePlayer player;
@@ -39,7 +39,7 @@ namespace CatchMe
             hide = controls["Hide"];
             attack = controls["Attack"];
             stealth = controls["Crouch"];
-            dash = controls.AddAction("Dash", InputActionType.Button, "<Keyboard>/q");
+            slide = controls.AddAction("Slide", InputActionType.Button, "<Keyboard>/q");
             hide.performed += HidePressed;
             interact.performed += InteractPressed;
             interact.canceled += InteractCanceled;
@@ -100,7 +100,7 @@ namespace CatchMe
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             if (!arena || round.State.Value != Phase.Playing || player.Captured.Value || player.Dragged.Value) return null;
             if (player.Spot) return player.Spot;
-            if (player.Pose.Value == ChasePlayer.Motion.Dash || player.ActionEndsAt.Value > NetworkManager.ServerTime.Time ||
+            if (player.Sliding || player.ActionEndsAt.Value > NetworkManager.ServerTime.Time ||
                 !player.Grounded || NearDevice(out _) || (player.IsCarrying &&
                 arena.CheckIntake(transform.position, true, round.config.jailIntakeRange) != ClassicArena.IntakeStatus.Outside)) return null;
             float best = float.PositiveInfinity;
@@ -116,7 +116,14 @@ namespace CatchMe
             if (!CanInput) return null;
             if (Time.unscaledTime < player.NoticeUntil) return player.InteriorNotice;
             var target = Candidate();
-            return target ? target.Prompt(player, roster) : null;
+            if (target) return target.Prompt(player, roster);
+            if (player.Police.Value || player.Captured.Value || player.Sliding || !player.Grounded ||
+                player.SkillReady.Value > NetworkManager.ServerTime.Time) return null;
+            // Aim at a marked crossbar within the slide's reach, leaving room to stand beyond it.
+            var origin = transform.position + Vector3.up * 1.32f;
+            return Physics.Raycast(origin, AimForward, out var hit, round.config.slideDistance - .85f,
+                1, QueryTriggerInteraction.Ignore) && hit.collider.TryGetComponent<SlideGate>(out _)
+                ? "Q 슬라이딩으로 통과" : null;
         }
 
         void HidePressed(InputAction.CallbackContext context)
@@ -144,6 +151,7 @@ namespace CatchMe
             {
                 HideSpot hideSpot => hideSpot.PanelAction,
                 NetworkDoor door => door.Action,
+                NetworkWindow window => window.Action,
                 _ => InteriorAction.Use
             };
             player.RequestInteractRpc(round.RoundId.Value, ++actionSequence, target.NetworkObject, action);
@@ -196,7 +204,7 @@ namespace CatchMe
             }
             byte actions = 0;
             if (jump.WasPressedThisFrame()) actions |= ChasePlayer.Jump;
-            if (dash.WasPressedThisFrame()) actions |= ChasePlayer.Skill;
+            if (!player.Police.Value && slide.WasPressedThisFrame()) actions |= ChasePlayer.Skill;
             if (player.Police.Value && attack.WasPressedThisFrame()) actions |= ChasePlayer.Arrest;
             if (actions != 0) player.ActionRpc(round.RoundId.Value, ++actionSequence, actions);
         }
@@ -262,14 +270,16 @@ namespace CatchMe
                 return;
             }
 
-            var pivot = transform.position + Vector3.up * 1.45f;
+            bool low = player.Sliding;
+            var pivot = transform.position + Vector3.up * (low ? .57f : 1.45f);
             bool inside = arena && arena.Inside(transform.position);
-            float range = inside ? 2.65f : 4.5f;
-            var rotation = Quaternion.Euler(pitch, yaw, 0);
+            float range = low ? 1.65f : inside ? 2.65f : 4.5f;
+            var rotation = Quaternion.Euler(low ? Mathf.Clamp(pitch, -8, 9) : pitch, yaw, 0);
             var back = rotation * Vector3.back;
             // Ease room transitions and recovery, but retract immediately for a new obstruction.
             float reach = chaseDistance < 0 ? range : Mathf.MoveTowards(chaseDistance, range, 12 * dt);
-            float near = inside ? Mathf.Min(.09f, normalNearClip) : normalNearClip;
+            if (low) reach = Mathf.Min(reach, range);
+            float near = low || inside ? Mathf.Min(.09f, normalNearClip) : normalNearClip;
             chaseDistance = ChaseDistance(pivot, back, reach, ref near);
             view.nearClipPlane = near;
             view.transform.SetPositionAndRotation(pivot + back * chaseDistance, rotation);

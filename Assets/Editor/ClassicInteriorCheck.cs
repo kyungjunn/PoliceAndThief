@@ -13,10 +13,12 @@ public static class ClassicInteriorCheck
     public static void Verify()
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play mode first.");
+        float cameraNear = 0;
         CheckScene("InGame", scene =>
         {
             var game = scene.GetRootGameObjects().Single().GetComponent<InGame>();
             Require(game && game.chaseCamera && game.mainCanvas && game.mainCanvas.GetComponent<MatchScreen>(), "match presentation");
+            cameraNear = game.chaseCamera.nearClipPlane;
             Require(game.GetComponentsInChildren<Collider>().Length == 0, "geometry in InGame");
         });
         CheckScene("Classic_Blockout", scene =>
@@ -38,6 +40,9 @@ public static class ClassicInteriorCheck
             }
             var hashes = new System.Collections.Generic.HashSet<long>();
             Physics.SyncTransforms();
+            var gates = arena.GetComponentsInChildren<SlideGate>();
+            Require(gates.Length == 2 && targets.OfType<NetworkWindow>().Count() == 2, "cafe shortcuts");
+            foreach (var gate in gates) CheckSlide(gate);
             foreach (var target in targets)
             {
                 var net = target.GetComponent<NetworkObject>();
@@ -48,7 +53,9 @@ public static class ClassicInteriorCheck
                 {
                     Require(door.hinge && door.leaf && door.leaf.transform.IsChildOf(door.hinge), door.name + " leaf");
                     CheckSwingSpace(door);
-                    var centre = door.transform.TransformPoint(.9f, 1, 0);
+                    CheckChaseView(door, arena, cameraNear);
+                    var centre = door.leaf.bounds.center;
+                    centre.y = door.transform.position.y + 1;
                     var axis = door.transform.forward;
                     Require(Physics.Linecast(centre - axis, centre + axis, out var hit, 1,
                         QueryTriggerInteraction.Ignore) && hit.collider == door.leaf, door.name + " closed");
@@ -60,6 +67,11 @@ public static class ClassicInteriorCheck
                             .35f, axis, 2.4f, 1, QueryTriggerInteraction.Ignore);
                         Require(hits.All(h => h.collider == door.leaf), door.name + " obstructed");
                     }
+                    continue;
+                }
+                if (target is NetworkWindow window)
+                {
+                    CheckWindow(window);
                     continue;
                 }
                 if (target is NoiseBeacon)
@@ -90,6 +102,66 @@ public static class ClassicInteriorCheck
             }
         });
         Debug.Log("Classic interior scene ownership, references, capsules and sightlines passed.");
+    }
+
+    static void CheckSlide(SlideGate gate)
+    {
+        var t = gate.transform;
+        var bar = gate.GetComponent<BoxCollider>();
+        var from = t.position - t.forward * 1.5f;
+        from.y = .06f;
+        var low = from + Vector3.up * .37f;
+        Require(Physics.CapsuleCast(low, from + Vector3.up * 1.45f, .34f, t.forward, out var hit,
+            3, 1, QueryTriggerInteraction.Ignore) && hit.collider == bar, t.parent.name + " standing clearance");
+        Require(!Physics.CapsuleCast(low, from + Vector3.up * .53f, .34f, t.forward, 3,
+            1, QueryTriggerInteraction.Ignore), t.parent.name + " slide clearance");
+        foreach (int side in new[] { -1, 1 })
+        {
+            var feet = from + t.forward * (side > 0 ? 3 : 0);
+            Require(!Physics.CheckCapsule(feet + Vector3.up * .37f, feet + Vector3.up * 1.45f, .34f,
+                1, QueryTriggerInteraction.Ignore), t.parent.name + " slide recovery");
+        }
+    }
+
+    static void CheckWindow(NetworkWindow window)
+    {
+        var t = window.transform;
+        Require(window.sash && window.sash.transform.IsChildOf(t), t.name + " sash");
+        var start = t.position - t.forward * 1.5f;
+        Require(Physics.Raycast(start + Vector3.up, t.forward, out var hit, 3, 1, QueryTriggerInteraction.Ignore)
+            && hit.collider == window.sash, t.name + " closed");
+        Require(Physics.Raycast(start + Vector3.up * .5f, t.forward, 3, 1, QueryTriggerInteraction.Ignore),
+            t.name + " sill");
+        // At the crest of the standard jump only the closed sash may obstruct a standing player.
+        var hits = Physics.CapsuleCastAll(start + Vector3.up * 1.26f, start + Vector3.up * 2.36f, .35f,
+            t.forward, 3, 1, QueryTriggerInteraction.Ignore);
+        Require(hits.All(h => h.collider == window.sash), t.name + " jump clearance");
+        foreach (int side in new[] { -1, 1 })
+        {
+            var feet = t.position + t.forward * (1.5f * side);
+            Require(!Physics.CheckCapsule(feet + Vector3.up * .45f, feet + Vector3.up * 1.55f, .35f,
+                1, QueryTriggerInteraction.Ignore), t.name + " landing");
+        }
+    }
+
+    static void CheckChaseView(NetworkDoor door, ClassicArena arena, float normalNear)
+    {
+        // Back up against each side and turn the camera toward the closed leaf.
+        foreach (int side in new[] { -1, 1 })
+        foreach (float gap in new[] { .42f, .52f, .68f, 1f })
+        foreach (int yaw in new[] { -35, 0, 35 })
+        {
+            var feet = door.transform.TransformPoint(door.leaf.size.x * door.leaf.transform.lossyScale.x * .5f, 0, side * gap);
+            var pivot = feet + Vector3.up * 1.45f;
+            var back = door.transform.rotation * Quaternion.Euler(18, side < 0 ? 180 + yaw : yaw, 0) * Vector3.back;
+            bool inside = arena.Inside(feet);
+            float near = inside ? Mathf.Min(.09f, normalNear) : normalNear;
+            float distance = ThirdPersonControls.ChaseDistance(pivot, back, inside ? 2.65f : 4.5f, ref near);
+            var camera = pivot + back * distance;
+            Require(!Physics.Linecast(pivot, camera, 1, QueryTriggerInteraction.Ignore) &&
+                !Physics.CheckSphere(camera, near * 1.35f, 1, QueryTriggerInteraction.Ignore),
+                $"{door.transform.parent.name}/{door.name} camera crossed door at {side * gap}m, yaw {yaw}");
+        }
     }
 
     static void CheckWardrobeLeaf(HideSpot spot, Transform hinge, BoxCollider panel, int side)

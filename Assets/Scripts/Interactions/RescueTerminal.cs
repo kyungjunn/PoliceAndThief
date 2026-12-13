@@ -23,7 +23,7 @@ namespace CatchMe
             statusLamp.SetPropertyBlock(tint);
         }
 
-        public enum Status : byte { None, TooFar, TurnToward, Blocked, Airborne, Dashing, CoolingDown, Busy, Holding, TooLate }
+        public enum Status : byte { None, TooFar, TurnToward, Blocked, Airborne, Sliding, CoolingDown, Busy, Holding, TooLate }
 
         public static Status CheckApproach(Vector3 target, Vector3 feet, Vector3 forward, float range)
         {

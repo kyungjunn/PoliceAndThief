@@ -17,7 +17,8 @@ namespace CatchMe
         [Min(.05f)] public float walkFootstepInterval = .5f, sprintFootstepInterval = .3f;
         [Min(1.5f)] public float walkFootstepDistance = 12, sprintFootstepDistance = 22;
         public float staminaMax = 100, staminaDrain = 25, staminaRegen = 20, regenDelay = 1;
-        public float dashDistance = 3, dashSeconds = .25f, dashCooldown = 12;
+        [Header("Thief slide")]
+        [Min(.1f)] public float slideDistance = 3, slideSeconds = .35f, slideCooldown = 12;
         public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 2.5f;
         public float prisonerSpeed = 3, helpCooldown = 10, boostSeconds = 3, escapeMultiplier = 1.15f;
         [Header("Escort")]

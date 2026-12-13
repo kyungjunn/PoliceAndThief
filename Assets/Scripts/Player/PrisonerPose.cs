@@ -28,9 +28,11 @@ namespace CatchMe
             {
                 // Plant the feet while lowering the hips. The humanoid solver bends both knees.
                 var stance = player.transform;
-                body.bodyPosition -= stance.up * .58f;
-                PlantFoot(AvatarIKGoal.LeftFoot, stance.TransformPoint(new Vector3(-.14f, .08f, .14f)));
-                PlantFoot(AvatarIKGoal.RightFoot, stance.TransformPoint(new Vector3(.14f, .08f, .14f)));
+                bool slide = player.Sliding;
+                body.bodyPosition -= stance.up * (slide ? .63f : .58f);
+                if (slide) body.bodyRotation = Quaternion.AngleAxis(-48, stance.right) * body.bodyRotation;
+                PlantFoot(AvatarIKGoal.LeftFoot, stance.TransformPoint(new Vector3(-.14f, .08f, slide ? .55f : .14f)));
+                PlantFoot(AvatarIKGoal.RightFoot, stance.TransformPoint(new Vector3(.14f, .08f, slide ? .35f : .14f)));
                 feetPlanted = true;
             }
             else if (feetPlanted)

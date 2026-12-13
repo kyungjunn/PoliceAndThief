@@ -134,7 +134,7 @@ namespace CatchMe
             }
             skill.text = p.Police.Value ? "좌클릭  체포" : p.Captured.Value
                 ? (p.HelpReadyAt.Value > now ? $"구조 요청 대기 {Math.Ceiling(p.HelpReadyAt.Value-now)}초" : "G  구조 요청")
-                : $"체력 {p.Stamina.Value:0} · Q 대시";
+                : $"체력 {p.Stamina.Value:0} · Q 슬라이딩";
             if (!p.Captured.Value && p.SkillReady.Value > now) skill.text += $"   {Math.Ceiling(p.SkillReady.Value-now)}초";
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             string message = "";
@@ -242,7 +242,8 @@ namespace CatchMe
             {
                 RescueTerminal.Status.Blocked => "장치가 보이는 위치로 이동하세요",
                 RescueTerminal.Status.TurnToward => "장치를 바라보세요",
-                RescueTerminal.Status.Dashing or RescueTerminal.Status.Airborne => "착지 후 조작하세요",
+                RescueTerminal.Status.Sliding => "슬라이딩 종료 후 조작하세요",
+                RescueTerminal.Status.Airborne => "착지 후 조작하세요",
                 RescueTerminal.Status.Busy => "팀원이 조작 중",
                 RescueTerminal.Status.CoolingDown => "잠금장치 재설정 중",
                 RescueTerminal.Status.TooLate => "개방 시간이 부족합니다",

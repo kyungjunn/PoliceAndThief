@@ -30,9 +30,9 @@ MonoBehaviour:
   staminaDrain: 25
   staminaRegen: 20
   regenDelay: 1
-  dashDistance: 3
-  dashSeconds: 0.25
-  dashCooldown: 12
+  slideDistance: 3
+  slideSeconds: 0.35
+  slideCooldown: 12
   arrestRange: 1.6
   arrestHalfAngle: 50
   arrestCooldown: 2.5

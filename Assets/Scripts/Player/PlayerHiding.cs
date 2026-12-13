@@ -14,7 +14,7 @@ namespace CatchMe
         double nextRequest;
         uint interactionSequence;
         Vector3 modelScale;
-        float standingHeight;
+        float standingHeight, standingStep;
         Vector3 standingCenter;
         public string InteriorNotice { get; private set; }
         public float NoticeUntil { get; private set; }
@@ -24,7 +24,7 @@ namespace CatchMe
         {
             double now = NetworkManager.ServerTime.FixedTime;
             if (!Accept(id) || Captured.Value || round.State.Value != Phase.Playing ||
-                action > InteriorAction.ExitHideSpot || sequence <= interactionSequence || now < nextRequest || PendingTarget) return;
+                action > InteriorAction.CloseWindow || sequence <= interactionSequence || now < nextRequest || PendingTarget) return;
             interactionSequence = sequence;
             nextRequest = now + .1;
             if (reference.TryGet(out var obj, NetworkManager) && obj.IsSpawned)
@@ -72,6 +72,8 @@ namespace CatchMe
 
         void ApplyCrouch(bool previous, bool crouched)
         {
+            // The motor's automatic step-up would lift the low capsule into the crossbar.
+            motor.stepOffset = crouched ? 0 : standingStep;
             motor.height = crouched ? .88f : standingHeight;
             motor.center = crouched ? new Vector3(standingCenter.x, .44f, standingCenter.z) : standingCenter;
             animator.transform.localScale = modelScale * (crouched ? .82f : 1f);
