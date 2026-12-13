@@ -1,0 +1,154 @@
+Unity 6000.3.10f1 · 2026-12-13 · filtered editor and development player logs
+PROBE t = elapsed tenths of a second. Only the owner reads its hiding place.
+
+[before]
+Park terminal: 43.01 m / 5.5 m/s = 7.82 s (PASS)
+Alley terminal: 53.95 m / 5.5 m/s = 9.81 s (PASS)
+Between rescue points: 25.28 m (PASS)
+Classic interior scene ownership, references, capsules and sightlines passed.
+Rescue input ordering checks passed.
+
+[baseline]
+CITYSCAN 71 x 75, free 4778.25 m2, dual view 782 m2 490 renderers 152 colliders
+Build Finished, Result: Success.
+
+[checks3b]
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 52.02 m / 5.5 m/s = 9.46 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 55.54 m, 12.40 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+CITYSCAN 89 x 95, free 7527.125 m2, dual view 0 m2 983 renderers 351 colliders
+WALK Residence 20.38
+WALK Market 23.78705
+WALK Roastery 15.19739
+
+[finalbuild]
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.88 m / 5.5 m/s = 11.61 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 55.54 m, 12.40 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+CITYSCAN 89 x 95, free 7407.25 m2, dual view 0 m2 1252 renderers 435 colliders
+WALK Residence 20.3801
+WALK Market 23.44873
+WALK Roastery 15.19754
+WALK MotorWorks 21.07393
+Build Finished, Result: Success.
+
+[v2-host]
+PROBE round 1 targets=4 spawned=4 doorsClosed=2
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 176.95 p95ms 6.00 mainMs 5.64 gpuMs 14.50 ftMain 5.64 ftGPU 14.50 batches 1799.0 tris 787881 allocMB 128.51 rxBps 4302.8
+
+[long-host]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 176.41 p95ms 6.06 mainMs 5.65 gpuMs 14.57 ftMain 5.66 ftGPU 14.57 batches 902.0 tris 469127 allocMB 132.75 rxBps 4309.7
+PROBE t=104 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(2.00, 0.10, 12.00) gate=Locked releases=0 hidden= notice=
+PROBE t=109 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=120 beacon=False door=Closed panel=False desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=124 beacon=False door=Closed panel=True desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=139 beacon=False door=Open panel=True desk=False arrests=0 escort=0 pos=(-26.00, 0.08, -14.00) gate=Locked releases=0 hidden= notice=
+PROBE t=155 beacon=False door=Open panel=True desk=False arrests=1 escort=1 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=182 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=196 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.12, -9.85) gate=Locked releases=0 hidden= notice=
+[Classic] round=1 hold_start gate=Locked slot=0 player=2 at=33.63
+PROBE t=220 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=0 hidden= notice=
+[Classic] round=1 gate=Opening until=37.43
+PROBE t=252 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Opening releases=0 hidden= notice=
+[Classic] round=1 gate=Open until=62.47
+[Classic] round=1 hold_start gate=Open slot=0 player=2 at=38.10
+PROBE t=267 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=0 hidden= notice=
+[Classic] round=1 release=0 at=40.60 wait=8.00
+PROBE t=295 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=1 hidden= notice=
+[Classic] round=1 gate=Closing until=42.63
+[Classic] round=1 gate=Resetting until=47.67
+[Classic] round=1 gate=Locked until=0.00
+PROBE t=360 beacon=True door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE t=389 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE verify 1 2 Open 1
+PROBE patrol (-39.79, 0.08, -43.21)
+[Classic] round=1 unrescued=1 wait=138.63
+[Classic] Round 1 ended: TimeExpired.
+PROBE finished Finished False Closed False
+PROBE round 2 targets=16 spawned=16 doorsClosed=8
+
+[long-1]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE t=104 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(2.00, 0.10, 12.00) gate=Locked releases=0 hidden= notice=
+PROBE t=109 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden=HideSpot_Wardrobe (CatchMe.HideSpot) notice=
+PROBE t=120 beacon=False door=Closed panel=False desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden=HideSpot_Wardrobe (CatchMe.HideSpot) notice=
+PROBE t=124 beacon=False door=Closed panel=True desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=139 beacon=False door=Open panel=True desk=False arrests=0 escort=0 pos=(-26.00, 0.08, -14.00) gate=Locked releases=0 hidden= notice=
+PROBE t=155 beacon=False door=Open panel=True desk=False arrests=1 escort=1 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=182 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=196 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.12, -10.09) gate=Locked releases=0 hidden= notice=
+PROBE t=220 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=0 hidden= notice=
+PROBE t=252 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Opening releases=0 hidden= notice=
+PROBE t=267 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=0 hidden= notice=
+PROBE t=295 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=1 hidden= notice=
+PROBE t=360 beacon=True door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE t=389 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE patrol (-39.78, 0.08, -43.21)
+PROBE finished Finished False Closed False
+PROBE round 2 targets=16 spawned=16 doorsClosed=8
+
+[long-2]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE t=104 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(2.00, 0.10, 12.00) gate=Locked releases=0 hidden= notice=
+PROBE t=109 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=120 beacon=False door=Closed panel=False desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=124 beacon=False door=Closed panel=True desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=139 beacon=False door=Open panel=True desk=False arrests=0 escort=0 pos=(-26.00, 0.08, -14.00) gate=Locked releases=0 hidden= notice=
+PROBE t=155 beacon=False door=Open panel=True desk=False arrests=1 escort=1 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=182 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=196 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.12, -10.09) gate=Locked releases=0 hidden= notice=
+PROBE t=220 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=0 hidden= notice=
+PROBE t=252 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Opening releases=0 hidden= notice=
+PROBE t=267 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=0 hidden= notice=
+PROBE t=295 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=1 hidden= notice=
+PROBE t=360 beacon=True door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE t=389 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE patrol (-39.78, 0.08, -43.21)
+PROBE finished Finished False Closed False
+PROBE round 2 targets=16 spawned=16 doorsClosed=8
+
+[long-3]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE t=104 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(2.00, 0.10, 12.00) gate=Locked releases=0 hidden=HideSpot_Desk (CatchMe.HideSpot) notice=
+PROBE t=109 beacon=True door=Closed panel=True desk=True arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden=HideSpot_Desk (CatchMe.HideSpot) notice=
+PROBE t=120 beacon=False door=Closed panel=False desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=124 beacon=False door=Closed panel=True desk=False arrests=0 escort=0 pos=(-31.90, 0.09, -3.40) gate=Locked releases=0 hidden= notice=
+PROBE t=139 beacon=False door=Open panel=True desk=False arrests=0 escort=0 pos=(-26.00, 0.08, -14.00) gate=Locked releases=0 hidden= notice=
+PROBE t=155 beacon=False door=Open panel=True desk=False arrests=1 escort=1 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=182 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.08, -16.00) gate=Locked releases=0 hidden= notice=
+PROBE t=196 beacon=False door=Open panel=True desk=False arrests=2 escort=2 pos=(-26.00, 0.12, -10.07) gate=Locked releases=0 hidden= notice=
+PROBE t=220 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=0 hidden= notice=
+PROBE t=252 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Opening releases=0 hidden= notice=
+PROBE t=267 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=0 hidden= notice=
+PROBE t=295 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Open releases=1 hidden= notice=
+PROBE t=360 beacon=True door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE t=389 beacon=False door=Open panel=True desk=False arrests=2 escort=1 pos=(0.00, 0.08, -23.50) gate=Locked releases=1 hidden= notice=
+PROBE patrol (-39.78, 0.08, -43.21)
+PROBE finished Finished False Closed False
+PROBE round 2 targets=16 spawned=16 doorsClosed=8
+
+[capture]
+CAPTURE supported False
+
+[static-host]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE culling=True srp=True static=1036 instancing=0
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 176.31 p95ms 6.05 mainMs 5.66 gpuMs 14.58 ftMain 5.66 ftGPU 14.58 batches 901.1 tris 468684 allocMB 132.67 rxBps 4307.3
+PROBE culling=False srp=True static=1036 instancing=0
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 174.36 p95ms 6.30 mainMs 5.72 gpuMs 14.74 ftMain 5.73 ftGPU 14.74 batches 965.0 tris 480581 allocMB 132.68 rxBps 4308.6
+
+[instanced-host]
+PROBE round 1 targets=16 spawned=16 doorsClosed=8
+PROBE culling=True srp=True static=0 instancing=941
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 176.74 p95ms 5.99 mainMs 5.64 gpuMs 14.43 ftMain 5.65 ftGPU 14.43 batches 1599.0 tris 469127 allocMB 135.86 rxBps 4309.7
+PROBE culling=False srp=True static=0 instancing=941
+PROBE Apple M5 Apple M5 24576M 1920x1080 FPS 175.32 p95ms 6.03 mainMs 5.69 gpuMs 14.47 ftMain 5.69 ftGPU 14.47 batches 1844.2 tris 480124 allocMB 135.87 rxBps 4309.0

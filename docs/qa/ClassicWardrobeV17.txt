@@ -1,0 +1,81 @@
+Classic City V3 / protocol 17 / Unity 6000.3.10f1 / macOS
+Local headless host + 3 clients. Test build only: keyboard events via Unity Input System,
+focus and cursor lock gates bypassed. World poses set by the host. Camera yaw aligned to target.
+Player 1 is a remote thief. Player 0 is the officer. Only server and owner can read the hiding place.
+pose=True checks both panel rotations against the expected state. Timings are in seconds.
+
+finalkeys-1.log
+WTEST done failures=0
+
+finalkeys-2.log
+WTEST done failures=0
+
+finalkeys-3.log
+WTEST 1 E HUD [옷장 문이 막혔습니다] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [옷장 문이 막혔습니다] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 열기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 열기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 숨기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 열기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 닫기 · T 숨기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 나오기] ground True pos (-23.40, 0.08, 5.75) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 열기 · T 나오기] ground True pos (-23.40, 0.08, 5.75) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 나오기] ground True pos (-23.40, 0.08, 5.75) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 열기 · T 나오기] ground True pos (-23.40, 0.08, 5.75) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 열기 · T 나오기] ground True pos (-23.40, 0.08, 5.75) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 숨기] ground True pos (-23.00, 0.08, 3.75) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [T 숨기] ground True pos (4.76, 0.09, 34.85) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [T 숨기] ground True pos (4.76, 0.09, 34.85) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [T 나오기] ground True pos (4.76, 0.08, 36.62) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [T 나오기] ground True pos (4.76, 0.08, 36.62) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 열기] ground True pos (-3.65, 0.09, 34.47) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 닫기 · T 숨기] ground True pos (-3.65, 0.09, 34.47) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 닫기 · T 나오기] ground True pos (-3.65, 0.08, 36.72) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 숨기] ground True pos (-4.06, 0.08, 34.72) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 열기] ground True pos (18.15, 0.09, 7.53) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 닫기 · T 숨기] ground True pos (18.15, 0.09, 7.53) forward (0.00, 0.00, 1.00)
+WTEST 1 T HUD [E 옷장 닫기 · T 나오기] ground True pos (18.15, 0.08, 9.78) forward (0.00, 0.00, 1.00)
+WTEST 1 E HUD [E 옷장 닫기 · T 숨기] ground True pos (17.75, 0.08, 7.78) forward (0.00, 0.00, 1.00)
+WTEST done failures=0
+
+finalkeys-host.log
+WTEST playing Market (-23.40, 0.05, 5.75),Residence (-3.65, 0.05, 36.72),Roastery (18.15, 0.05, 9.78)
+WTEST PASS t=1.62 right blocked open=False pose=True hidden=False
+WTEST PASS t=2.82 left blocked open=False pose=True hidden=False
+WTEST PASS t=4.02 T closed open=False pose=True hidden=False
+WTEST PASS t=4.62 E open open=True pose=True hidden=False
+WTEST PASS t=5.22 E close outside open=False pose=True hidden=False
+WTEST PASS t=5.82 E reopen open=True pose=True hidden=False
+WTEST PASS t=6.52 T enter open=True pose=True hidden=True
+WTEST PASS t=7.12 E close inside open=False pose=True hidden=True
+WTEST PASS t=7.72 E open inside open=True pose=True hidden=True
+WTEST PASS t=8.32 E reclose open=False pose=True hidden=True
+WTEST 0 T HUD [E 옷장 열기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST PASS t=9.62 cop T open=False pose=True hidden=True
+WTEST 0 E HUD [E 옷장 열기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST PASS t=10.22 cop E open open=True pose=True hidden=True
+WTEST 0 E HUD [E 옷장 닫기] ground True pos (-23.40, 0.09, 3.50) forward (0.00, 0.00, 1.00)
+WTEST PASS t=10.81 cop E close open=False pose=True hidden=True
+WTEST PASS t=12.12 T both exits blocked rollback open=False pose=True hidden=True
+WTEST PASS t=13.42 T exit closed open=True pose=True hidden=False
+WTEST PASS t=13.42 alternate exit
+WTEST PASS t=14.02 E after alternate exit open=False pose=True hidden=False
+WTEST PASS t=15.72 desk E outside
+WTEST PASS t=16.32 desk T enter
+WTEST PASS t=16.90 desk E inside
+WTEST PASS t=17.52 desk T exit
+WTEST PASS t=19.52 E open 1 open=True pose=True hidden=False
+WTEST PASS t=20.12 T hide 1 open=True pose=True hidden=True
+WTEST PASS t=20.72 T exit 1 open=True pose=True hidden=False
+WTEST PASS t=21.92 E close 1 open=False pose=True hidden=False
+WTEST PASS t=23.50 E open 2 open=True pose=True hidden=False
+WTEST PASS t=24.12 T hide 2 open=True pose=True hidden=True
+WTEST PASS t=24.72 T exit 2 open=True pose=True hidden=False
+WTEST PASS t=25.92 E close 2 open=False pose=True hidden=False
+WTEST done failures=0
+
+Final development build with normal focus and cursor checks and no test driver
+Classic interior scene ownership, references, capsules and sightlines passed.
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.

@@ -1,0 +1,118 @@
+Classic City · protocol 16 · Unity 6000.3.10f1 · 2026-12-13
+Before (single-door reproduction, UI checks use distance + angle, clear LOS)
+QA door vertices x=0.000755012..1.779245 z=-0.06264019..0.06264019 hardware N=254 x=0.157625..0.378755
+QA z=-1 distance=1.05 angle=16.70 UI=True blocked=False
+QA z=-0.4 distance=0.50 angle=36.87 UI=True blocked=True
+QA z=0.4 distance=0.50 angle=36.87 UI=True blocked=True
+QA z=1 distance=1.05 angle=16.70 UI=True blocked=True
+QA z=1.5 distance=1.53 angle=11.31 UI=True blocked=True
+
+After (all eight doors, two approach directions, one remote owner and three observers including host)
+QA door vertices x=0.000755012..1.779245 z=-0.06264019..0.06264019 hardware N=254 x=1.401245..1.622375
+Classic interior scene ownership, references, capsules and sightlines passed.
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+
+[host]
+DTEST 0 Market/Door_Back side=-1 at=(0.53, 0.04, -0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 0 waiting 사용 중
+DTEST 0 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 0 before close Open hint=E 문 닫기
+DTEST 1 Market/Door_Front side=-1 at=(1.29, 0.04, -0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 1 waiting 사용 중
+DTEST 1 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 1 before close Open hint=E 문 닫기
+DTEST 2 MotorWorks/Door_Back side=-1 at=(0.89, 0.04, -0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 2 waiting 사용 중
+DTEST 2 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 2 before close Open hint=E 문 닫기
+DTEST 3 MotorWorks/Door_Front side=-1 at=(0.53, 0.04, -0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 3 waiting 사용 중
+DTEST 3 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 3 before close Open hint=E 문 닫기
+DTEST 4 Residence/Door_Back side=-1 at=(1.29, 0.04, -0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 4 waiting 사용 중
+DTEST 4 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 4 before close Open hint=E 문 닫기
+DTEST 5 Residence/Door_Front side=-1 at=(0.89, 0.05, -0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 5 waiting 사용 중
+DTEST 5 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 5 before close Open hint=E 문 닫기
+DTEST 6 Roastery/Door_Back side=-1 at=(0.53, 0.04, -0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 6 waiting 사용 중
+DTEST 6 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 6 before close Open hint=E 문 닫기
+DTEST 7 Roastery/Door_Front side=-1 at=(1.29, 0.04, -0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 7 waiting 사용 중
+DTEST 7 open ok=True angle=-90 state=Open hint=문이 막혔습니다 notice=
+DTEST 7 before close Open hint=E 문 닫기
+DTEST 8 Market/Door_Back side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 8 waiting 사용 중
+DTEST 8 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 8 before close Open hint=E 문 닫기
+DTEST 9 Market/Door_Front side=1 at=(0.53, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 9 waiting 사용 중
+DTEST 9 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 9 before close Open hint=E 문 닫기
+DTEST 10 MotorWorks/Door_Back side=1 at=(1.29, 0.05, 0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 10 waiting 사용 중
+DTEST 10 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 10 before close Open hint=E 문 닫기
+DTEST 11 MotorWorks/Door_Front side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 11 waiting 사용 중
+DTEST 11 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 11 before close Open hint=E 문 닫기
+DTEST 12 Residence/Door_Back side=1 at=(0.53, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 12 waiting 사용 중
+DTEST 12 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 12 before close Open hint=E 문 닫기
+DTEST 13 Residence/Door_Front side=1 at=(1.29, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 13 waiting 사용 중
+DTEST 13 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 13 before close Open hint=E 문 닫기
+DTEST 14 Roastery/Door_Back side=1 at=(0.89, 0.05, 0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 14 waiting 사용 중
+DTEST 14 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 14 before close Open hint=E 문 닫기
+DTEST 15 Roastery/Door_Front side=1 at=(0.53, 0.05, 0.40) reachable=True dist=0.40 hint=E 문 열기
+DTEST 15 waiting 사용 중
+DTEST 15 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 15 before close Open hint=E 문 닫기
+DTEST 16 Market/Door_Back side=1 at=(0.89, 0.05, 1.00) reachable=True dist=1.00 hint=문이 막혔습니다
+DTEST 16 waiting 문이 막혔습니다
+DTEST 16 open ok=True angle=0 state=Closed hint=문이 막혔습니다 notice=
+DTEST 17 Market/Door_Front side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.49 hint=E 문 열기
+DTEST 17 waiting 사용 중
+DTEST 17 open ok=True angle=90 state=Open hint=문이 막혔습니다 notice=
+DTEST 17 before close Open hint=E 문 닫기
+DTEST TOTAL 36/36
+
+[1]
+DTEST 16 Market/Door_Back side=1 at=(0.89, 0.05, 1.00) reachable=True dist=1.00 hint=문이 막혔습니다
+DTEST 16 waiting 문이 막혔습니다
+DTEST 16 open ok=True angle=0 state=Closed hint=문이 막혔습니다 notice=
+DTEST 17 Market/Door_Front side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 17 waiting 사용 중
+DTEST 17 open ok=True angle=90 state=Open hint=E 문 닫기 notice=
+DTEST 17 before close Open hint=E 문 닫기
+DTEST TOTAL 36/36
+
+[2]
+DTEST 16 Market/Door_Back side=1 at=(0.89, 0.05, 1.00) reachable=True dist=1.00 hint=문이 막혔습니다
+DTEST 16 waiting 문이 막혔습니다
+DTEST 16 open ok=True angle=0 state=Closed hint=문이 막혔습니다 notice=
+DTEST 17 Market/Door_Front side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 17 waiting 사용 중
+DTEST 17 open ok=True angle=90 state=Open hint=E 문 닫기 notice=
+DTEST 17 before close Open hint=E 문 닫기
+DTEST TOTAL 36/36
+
+[3]
+DTEST 16 Market/Door_Back side=1 at=(0.89, 0.05, 1.00) reachable=True dist=1.00 hint=문이 막혔습니다
+DTEST 16 waiting 문이 막혔습니다
+DTEST 16 open ok=True angle=0 state=Closed hint=문이 막혔습니다 notice=문이 막혔습니다
+DTEST 17 Market/Door_Front side=1 at=(0.89, 0.08, 0.48) reachable=True dist=0.48 hint=E 문 열기
+DTEST 17 waiting 사용 중
+DTEST 17 open ok=True angle=90 state=Open hint=E 문 닫기 notice=문이 막혔습니다
+DTEST 17 before close Open hint=E 문 닫기
+DTEST TOTAL 36/36
