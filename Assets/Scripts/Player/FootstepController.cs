@@ -32,11 +32,18 @@ namespace CatchMe
                 if (source.isPlaying) source.Stop();
                 return;
             }
-            if (Time.time < nextStep || footsteps.Length == 0) return;
+            if (Time.time < nextStep) return;
+            AudioClip clip = null;
+            if (Physics.Raycast(transform.position + Vector3.up * .22f, Vector3.down, out var hit, .55f,
+                1, QueryTriggerInteraction.Ignore) && hit.collider.TryGetComponent<StepSurface>(out var floor))
+                clip = floor.step;
+            if (!clip && footsteps.Length > 0) clip = footsteps[Random.Range(0, footsteps.Length)];
+            if (!clip) return;
             var config = round.config;
             source.maxDistance = sprint ? config.sprintFootstepDistance : config.walkFootstepDistance;
             source.pitch = Random.Range(pitchRange.x, pitchRange.y);
-            source.PlayOneShot(footsteps[Random.Range(0, footsteps.Length)], sprint ? sprintVolume : walkVolume);
+            source.PlayOneShot(clip, sprint ? sprintVolume : walkVolume);
+            SpatialOcclusion.Listen(source, .35f);
             nextStep = Time.time + (sprint ? config.sprintFootstepInterval : config.walkFootstepInterval);
         }
     }

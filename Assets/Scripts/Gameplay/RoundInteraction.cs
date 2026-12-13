@@ -18,9 +18,12 @@ namespace CatchMe
                 {
                     if (spot != target || now < p.ExitReady) continue;
                 }
-                else if (!target.CanUse(p) || !p.Grounded || p.Dashing(now) || !target.Reachable(p, p.transform.forward, out _) ||
-                    (p.IsCarrying && (target is HideSpot || arena.CheckIntake(p.transform.position, true,
+                else if ((!p.Police.Value && HasPrisoner.Value && arena.IsNearPoint(p.transform.position,
+                    Security.Value == GatePhase.Open, config.rescueRange + .25f)) ||
+                    !target.CanUse(p) || !p.Grounded || p.Dashing(now) ||
+                    (p.IsCarrying && (target is not NetworkDoor || arena.CheckIntake(p.transform.position, true,
                         config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready))) continue;
+                else if (!target.Reachable(p, p.transform.forward, out _)) continue;
                 target.Use(p, players, now, action);
                 Physics.SyncTransforms();
             }

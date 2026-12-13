@@ -14,7 +14,7 @@ namespace CatchMe
         readonly NetworkVariable<float> initial = new();
         double nextToggle;
         bool Moving => State.Value == DoorState.Opening || State.Value == DoorState.Closing;
-        public override string Prompt(ChasePlayer player) => Moving ? "사용 중" :
+        public override string Prompt(ChasePlayer player, ChasePlayer[] players) => Moving ? "사용 중" :
             State.Value == DoorState.Open ? "E 문 닫기" : "E 문 열기";
         protected override bool IsHandleSurface(Collider hit) => hit == leaf;
 

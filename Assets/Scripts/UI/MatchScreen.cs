@@ -168,7 +168,7 @@ namespace CatchMe
                 if (!p.Police.Value && (round.HasPrisoner.Value || round.Security.Value != GatePhase.Locked))
                     role.text += " · " + SecurityLabel(round, now);
             }
-            if (round.State.Value == Phase.Playing && controls.InteriorPrompt is string prompt) message = prompt;
+            if (round.State.Value == Phase.Playing && controls.InteriorPrompt(roster) is string prompt) message = prompt;
             if (marker) UpdateMarker(p, p.IsCarrying ? "감옥" : "구조 요청");
             else if (jailMarker) jailMarker.gameObject.SetActive(false);
             if (p.EscapeNoticeUntil > Time.time)

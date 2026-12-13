@@ -96,7 +96,8 @@ namespace CatchMe
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             if (!arena || round.State.Value != Phase.Playing || player.Captured.Value || player.Dragged.Value) return null;
             if (player.Spot) return player.Spot;
-            if (!player.Grounded || NearDevice(out _) || (player.IsCarrying &&
+            if (player.Pose.Value == ChasePlayer.Motion.Dash || player.ActionEndsAt.Value > NetworkManager.ServerTime.Time ||
+                !player.Grounded || NearDevice(out _) || (player.IsCarrying &&
                 arena.CheckIntake(transform.position, true, round.config.jailIntakeRange) != ClassicArena.IntakeStatus.Outside)) return null;
             float best = float.PositiveInfinity;
             InteriorTarget found = null;
@@ -106,15 +107,12 @@ namespace CatchMe
             return found;
         }
 
-        public string InteriorPrompt
+        public string InteriorPrompt(ChasePlayer[] roster)
         {
-            get
-            {
-                if (Time.unscaledTime < player.NoticeUntil) return player.InteriorNotice;
-                var target = Candidate();
-                if (!target) return null;
-                return target.Prompt(player);
-            }
+            if (!CanInput) return null;
+            if (Time.unscaledTime < player.NoticeUntil) return player.InteriorNotice;
+            var target = Candidate();
+            return target ? target.Prompt(player, roster) : null;
         }
 
         void InteractPressed(InputAction.CallbackContext context)
@@ -247,7 +245,9 @@ namespace CatchMe
             }
 
             var pivot = transform.position + Vector3.up * 1.45f;
-            float range = arena && arena.Inside(transform.position) ? 2.2f : 4.5f;
+            bool inside = arena && arena.Inside(transform.position);
+            view.nearClipPlane = inside ? Mathf.Min(.09f, normalNearClip) : normalNearClip;
+            float range = inside ? 2.65f : 4.5f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = rotation * Vector3.back;
             float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, range, 1, QueryTriggerInteraction.Ignore) ? Mathf.Max(0, hit.distance - .08f) : range;
@@ -276,7 +276,7 @@ namespace CatchMe
 
         void ResetCamera()
         {
-            if (view && (cameraSpot || hiddenBody != null)) view.nearClipPlane = normalNearClip;
+            if (view) view.nearClipPlane = normalNearClip;
             RestoreBody();
             cameraSpot = null;
             cameraFade = 0;

@@ -26,7 +26,7 @@ namespace CatchMe
         protected virtual float ReachRange(RoundConfig rules) => rules.interactionRange;
         protected virtual bool IsHandleSurface(Collider hit) => false;
         public virtual bool CanUse(ChasePlayer player) => true;
-        public abstract string Prompt(ChasePlayer player);
+        public abstract string Prompt(ChasePlayer player, ChasePlayer[] players);
         internal abstract void Use(ChasePlayer player, ChasePlayer[] roster, double now, InteriorAction action);
         internal virtual void Advance(ChasePlayer[] roster, double now) { }
         internal abstract void ResetInteraction();
@@ -34,7 +34,9 @@ namespace CatchMe
         [Rpc(SendTo.ClientsAndHost, InvokePermission = RpcInvokePermission.Server)]
         protected void MechanismSoundRpc()
         {
-            if (mechanism) mechanism.Play();
+            if (!mechanism) return;
+            mechanism.Play();
+            SpatialOcclusion.Listen(mechanism, 1);
         }
     }
 }

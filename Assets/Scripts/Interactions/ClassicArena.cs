@@ -7,10 +7,14 @@ namespace CatchMe
     {
         InteriorTarget[] targets;
         public InteriorTarget[] Targets => targets ??= GetComponentsInChildren<InteriorTarget>();
-        public Transform interiorBounds;
+        StepSurface[] rooms;
+        public Transform interiorBounds; // Fallback for maps with a single legacy cafe.
         public bool Inside(Vector3 position)
         {
-            if (!interiorBounds) return false;
+            rooms ??= System.Array.FindAll(GetComponentsInChildren<StepSurface>(), s => s.roomHeight > 0);
+            foreach (var room in rooms)
+                if (room.Contains(position)) return true;
+            if (rooms.Length != 0 || !interiorBounds) return false;
             var p = interiorBounds.InverseTransformPoint(position);
             return Mathf.Abs(p.x) < 5 && Mathf.Abs(p.z) < 4 && p.y >= -.1f && p.y < 3.3f;
         }

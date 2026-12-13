@@ -73,6 +73,9 @@ namespace CatchMe
             RemoveLobbyMember(id);
             policeTurns.Remove(id);
             DisconnectEscort(id);
+            if (arena)
+                foreach (var target in arena.Targets)
+                    if (target is NoiseBeacon beacon && beacon.IsSpawned) beacon.Disconnected(id);
             if (State.Value == Phase.Loading) loadFailed = true;
             if (State.Value == Phase.Preparing) ReturnToLobby();
         }

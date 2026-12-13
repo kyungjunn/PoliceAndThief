@@ -42,6 +42,12 @@ namespace CatchMe
             speaker.rolloffMode = AudioRolloffMode.Linear;
         }
 
+        void Play(AudioClip clip, float volume)
+        {
+            speaker.PlayOneShot(clip, volume);
+            SpatialOcclusion.Listen(speaker, 1);
+        }
+
         void Update()
         {
             if (!round || !round.IsSpawned) return;
@@ -49,10 +55,10 @@ namespace CatchMe
             if (!round.IsServer) ApplyGates(round.ShutterFraction(now), round.GrilleFraction(now));
             var phase = round.Security.Value;
             if (phase != lastPhase && (phase == GatePhase.Opening || phase == GatePhase.Closing))
-                speaker.PlayOneShot(shutterSound, .8f);
+                Play(shutterSound, .8f);
             if (round.Rescuing.Value && !lastRescuing || round.LastReleaseAt.Value > lastRelease)
-                speaker.PlayOneShot(lockSound, .7f);
-            if (round.LastDepositAt.Value > lastDeposit) speaker.PlayOneShot(depositSound, .65f);
+                Play(lockSound, .7f);
+            if (round.LastDepositAt.Value > lastDeposit) Play(depositSound, .65f);
             lastRelease = round.LastReleaseAt.Value;
             lastDeposit = round.LastDepositAt.Value;
             lastRescuing = round.Rescuing.Value;

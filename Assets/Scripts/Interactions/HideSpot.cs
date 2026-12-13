@@ -26,7 +26,7 @@ namespace CatchMe
             return player.Police.Value ? InteriorAction.CloseWardrobe : InteriorAction.Use;
         }
 
-        public override string Prompt(ChasePlayer player) => ActionFor(player) switch
+        public override string Prompt(ChasePlayer player, ChasePlayer[] players) => ActionFor(player) switch
         {
             InteriorAction.OpenWardrobe => "E 옷장 열기",
             InteriorAction.CloseWardrobe => "E 옷장 닫기",
