@@ -31,13 +31,20 @@ namespace CatchMe
         public override string Prompt(ChasePlayer player, ChasePlayer[] players)
         {
             var hide = HideAction(player);
-            if (underDesk) return hide == InteriorAction.ExitHideSpot ? "T 나오기" : "T 숨기";
+            bool ready = hide.HasValue && player.HideReady(hide == InteriorAction.ExitHideSpot);
+            if (underDesk)
+            {
+                if (!ready) return hide == InteriorAction.ExitHideSpot ? "숨는 중" : "은신 대기";
+                return hide == InteriorAction.ExitHideSpot ? "T 나오기" : "T 숨기";
+            }
+            if (!ready) hide = null;
             if (SwingBlocked(players, !PanelOpen.Value))
             {
                 if (!PanelOpen.Value || hide == null) return "옷장 문이 막혔습니다";
                 return hide == InteriorAction.ExitHideSpot ? "옷장 문이 막혔습니다 · T 나오기" : "옷장 문이 막혔습니다 · T 숨기";
             }
             if (!PanelOpen.Value) return hide == null ? "E 옷장 열기" : "E 옷장 열기 · T 나오기";
+            if (!ready && !player.Police.Value && player.Spot != this) return "E 옷장 닫기 · 은신 대기";
             return hide switch
             {
                 InteriorAction.ExitHideSpot => "E 옷장 닫기 · T 나오기",

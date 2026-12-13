@@ -41,11 +41,24 @@ namespace CatchMe
             NoticeUntil = Time.unscaledTime + 1;
         }
 
+        const double ExitDelay = .25;
+
+        // The remote owner estimates the hint timer from the replicated transition.
+        // The server still enforces its own deadlines in the interaction tick.
+        void ObserveSpot(NetworkObjectReference previous, NetworkObjectReference current)
+        {
+            double now = NetworkManager.ServerTime.Time;
+            if (current.Equals(NoOfficer)) NextHide = now + round.config.hideCooldown;
+            else ExitReady = now + ExitDelay;
+        }
+
+        internal bool HideReady(bool exiting) => NetworkManager.ServerTime.Time >= (exiting ? ExitReady : NextHide);
+
         internal void EnterSpot(HideSpot spot, double now)
         {
             hidingPlace.Value = spot.NetworkObject;
             Crouched.Value = spot.underDesk;
-            ExitReady = now + .25;
+            ExitReady = now + ExitDelay;
             Relocate(spot.hideAnchor.position);
         }
 

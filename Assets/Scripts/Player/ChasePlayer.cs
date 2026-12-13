@@ -81,6 +81,7 @@ namespace CatchMe
             standingHeight = motor.height;
             standingCenter = motor.center;
             modelScale = animator.transform.localScale;
+            if (IsOwner && !IsServer) hidingPlace.OnValueChanged += ObserveSpot;
             Crouched.OnValueChanged += ApplyCrouch;
             ApplyCrouch(false, Crouched.Value);
             Pose.OnValueChanged += Animate;
@@ -95,6 +96,7 @@ namespace CatchMe
         public override void OnNetworkDespawn()
         {
             if (IsServer && Spot) Spot.Forget(this);
+            hidingPlace.OnValueChanged -= ObserveSpot;
             Crouched.OnValueChanged -= ApplyCrouch;
             Pose.OnValueChanged -= Animate;
         }

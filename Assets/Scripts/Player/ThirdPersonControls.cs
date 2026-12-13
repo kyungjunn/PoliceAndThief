@@ -15,7 +15,7 @@ namespace CatchMe
         Camera view;
         float yaw, pitch = 18;
         HideSpot cameraSpot;
-        float hiddenYaw, hiddenPitch, normalNearClip, cameraFade;
+        float hiddenYaw, hiddenPitch, normalNearClip, cameraFade, chaseDistance = -1;
         Renderer[] hiddenBody;
         const float FadeSeconds = .12f;
         uint sequence, actionSequence, lastReleaseSequence;
@@ -48,8 +48,8 @@ namespace CatchMe
         }
 
         bool InRound => round && (round.State.Value == Phase.Preparing || round.State.Value == Phase.Playing);
-        bool CanPlay => InRound && Application.isFocused && !cursorReleased && !player.Dragged.Value;
-        bool CanInput => CanPlay && Cursor.lockState == CursorLockMode.Locked;
+        bool CanInput => InRound && Application.isFocused && !cursorReleased && !player.Dragged.Value &&
+            Cursor.lockState == CursorLockMode.Locked;
 
         public void ResumeInput()
         {
@@ -72,7 +72,9 @@ namespace CatchMe
             wasInteractSent = sendingRescue;
         }
 
-        void InteractCanceled(InputAction.CallbackContext context)
+        void InteractCanceled(InputAction.CallbackContext context) => ReleaseDevice();
+
+        void ReleaseDevice()
         {
             heldDevice = null;
             // An up/down pair can happen entirely between two network ticks.
@@ -90,7 +92,7 @@ namespace CatchMe
             return Vector3.Distance(transform.position + Vector3.up, point.position) <= round.config.rescueRange + .25f;
         }
 
-        bool WantsRescue() => heldDevice && CanPlay && interact.IsPressed() &&
+        bool WantsRescue() => heldDevice && CanInput && interact.IsPressed() &&
             NearDevice(out var point) && point == heldDevice;
 
         InteriorTarget Candidate()
@@ -119,16 +121,17 @@ namespace CatchMe
 
         void HidePressed(InputAction.CallbackContext context)
         {
-            if (!CanInput || Candidate() is not HideSpot spot || spot.HideAction(player) is not InteriorAction action) return;
+            if (!CanInput || Candidate() is not HideSpot spot || spot.HideAction(player) is not InteriorAction action ||
+                !player.HideReady(action == InteriorAction.ExitHideSpot)) return;
             player.RequestInteractRpc(round.RoundId.Value, ++actionSequence, spot.NetworkObject, action);
         }
 
         void InteractPressed(InputAction.CallbackContext context)
         {
-            if (!CanPlay || player.Captured.Value || round.State.Value != Phase.Playing) return;
+            if (!CanInput || player.Captured.Value || round.State.Value != Phase.Playing) return;
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             if (NearDevice(out var point)) { heldDevice = point; return; }
-            if (!CanInput || !arena) return;
+            if (!arena) return;
             if (player.IsCarrying && arena.CheckIntake(transform.position, player.Grounded,
                 round.config.jailIntakeRange) != ClassicArena.IntakeStatus.Outside)
             {
@@ -160,6 +163,7 @@ namespace CatchMe
             if (Keyboard.current?.escapeKey.wasPressedThisFrame == true)
             {
                 cursorReleased = Cursor.lockState == CursorLockMode.Locked;
+                if (cursorReleased) ReleaseDevice();
                 Cursor.lockState = cursorReleased ? CursorLockMode.None : CursorLockMode.Locked;
                 return;
             }
@@ -201,7 +205,9 @@ namespace CatchMe
 
         void OnApplicationFocus(bool focused)
         {
-            if (focused && IsSpawned && IsOwner && InRound && !cursorReleased)
+            if (!IsSpawned || !IsOwner) return;
+            if (!focused) ReleaseDevice();
+            else if (InRound && !cursorReleased)
                 Cursor.lockState = CursorLockMode.Locked;
         }
 
@@ -240,14 +246,13 @@ namespace CatchMe
                 if (cameraFade < 1) return;
                 RestoreBody();
                 cameraSpot = spot;
+                chaseDistance = -1;
                 view.nearClipPlane = spot ? Mathf.Min(.05f, normalNearClip) : normalNearClip;
                 if (spot)
                 {
                     hiddenYaw = 0;
                     hiddenPitch = 0;
-                    hiddenBody = System.Array.FindAll(GetComponentsInChildren<Renderer>(true),
-                        r => (r is MeshRenderer || r is SkinnedMeshRenderer) && !r.forceRenderingOff);
-                    foreach (var renderer in hiddenBody) renderer.forceRenderingOff = true;
+                    HideBody();
                 }
             }
             if (spot)
@@ -259,12 +264,39 @@ namespace CatchMe
 
             var pivot = transform.position + Vector3.up * 1.45f;
             bool inside = arena && arena.Inside(transform.position);
-            view.nearClipPlane = inside ? Mathf.Min(.09f, normalNearClip) : normalNearClip;
             float range = inside ? 2.65f : 4.5f;
             var rotation = Quaternion.Euler(pitch, yaw, 0);
             var back = rotation * Vector3.back;
-            float distance = Physics.SphereCast(pivot, Mathf.Max(.18f, view.nearClipPlane * 1.8f), back, out var hit, range, 1, QueryTriggerInteraction.Ignore) ? Mathf.Max(0, hit.distance - .08f) : range;
-            view.transform.SetPositionAndRotation(pivot + back * distance, rotation);
+            // Ease room transitions and recovery, but retract immediately for a new obstruction.
+            float reach = chaseDistance < 0 ? range : Mathf.MoveTowards(chaseDistance, range, 12 * dt);
+            float near = inside ? Mathf.Min(.09f, normalNearClip) : normalNearClip;
+            chaseDistance = ChaseDistance(pivot, back, reach, ref near);
+            view.nearClipPlane = near;
+            view.transform.SetPositionAndRotation(pivot + back * chaseDistance, rotation);
+            if (chaseDistance < .45f) HideBody();
+            else if (chaseDistance > .6f) RestoreBody();
+        }
+
+        public static float ChaseDistance(Vector3 pivot, Vector3 back, float reach, ref float near)
+        {
+            // SphereCast ignores a wall already intersecting the starting sphere.
+            float radius = Mathf.Max(.18f, near * 1.8f);
+            if (radius > .18f && Physics.CheckSphere(pivot, radius, 1, QueryTriggerInteraction.Ignore))
+            {
+                near = Mathf.Min(.09f, near);
+                radius = .18f;
+            }
+            if (Physics.SphereCast(pivot, radius, back, out var hit, reach, 1, QueryTriggerInteraction.Ignore))
+                reach = Mathf.Max(0, hit.distance - .08f);
+            return reach;
+        }
+
+        void HideBody()
+        {
+            if (hiddenBody != null) return;
+            hiddenBody = System.Array.FindAll(GetComponentsInChildren<Renderer>(true),
+                r => (r is MeshRenderer || r is SkinnedMeshRenderer) && !r.forceRenderingOff);
+            foreach (var renderer in hiddenBody) renderer.forceRenderingOff = true;
         }
 
         void OnGUI()
@@ -292,6 +324,7 @@ namespace CatchMe
             if (view) view.nearClipPlane = normalNearClip;
             RestoreBody();
             cameraSpot = null;
+            chaseDistance = -1;
             cameraFade = 0;
         }
 
