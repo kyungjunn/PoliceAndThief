@@ -4,7 +4,8 @@ from collections import defaultdict,Counter
 from statistics import median
 import csv, re, math, sys
 park=sys.argv[1:]==['park']
-out=Path('park-results' if park else 'results')
+tuning=sys.argv[1:]==['tuning']
+out=Path('tuning-results' if tuning else 'park-results' if park else 'results')
 out.mkdir(exist_ok=True)
 
 def dump(name,fields,data):
@@ -22,7 +23,8 @@ for line in Path('geometry.tsv').read_text().splitlines():
 gates.sort(key=lambda g:(g[1]<-15,g[0]))
 assert len(gates) in (2,4), gates
 games=[]; events=[]; records=[]; peer=[]; logs=[]
-folders=('park',) if park else ('league','spread','retry')
+rules=[]; attempts=[]
+folders=('tuning',) if tuning else ('park',) if park else ('league','spread','retry')
 for folder in folders:
     for host in Path(folder).glob('*-h.csv'):
         if not host.stat().st_size:continue
@@ -37,12 +39,27 @@ for folder in folders:
             _,_,result,time,hits,rescues=end
             assert duration=='300' and hz=='30'
             assert result in ('TimeExpired','AllThievesCaughtOrLeft')
+            profile=next((s[2:] for s in raw if s[:2]==['RULES',number]),None)
+            if tuning:
+                expected={'L':[6.2,7.5,2.5],'S':[5.8,6.6,2.5],'C':[6.2,7.5,4],'T':[5.8,6.6,4]}
+                assert list(map(float,profile))==expected[mode]
+            if profile:
+                rules.append([game,number,*profile])
+                last=None
+                for row in raw:
+                    if row[:2]!=['ATTEMPT',number]:continue
+                    ready=float(row[3])
+                    if last is not None:assert ready-last>=float(profile[2])-.002
+                    last=ready
+                    attempts.append([game,float(row[2]),ready,int(row[4])])
             results=[]
             for f in sorted(Path(folder).glob(lobby+'-*.csv')):
                 rows=list(csv.reader(f.open()))
                 owner=next(s for s in rows if s[0]=='START' and s[1]==number)
                 final=next(s for s in rows if s[0]=='END' and s[1]==number)
                 assert owner[2:5]==start[2:5] and final[2]==result and final[-2:]==end[-2:]
+                if profile:
+                    assert next(s[2:] for s in rows if s[:2]==['RULES',number])==profile
                 results.append(owner[5]);peer.append([game,owner[5],police,*final[2:]])
             assert sorted(results)==list('0123')
             filtered=[line.split(' ',2)[2] for line in lines if line.startswith('[Classic] round='+number+' ')]
@@ -103,9 +120,12 @@ dump('peers','game owner police result seconds arrests releases',peer)
 dump('tracks','game seconds owner x z y state seen gate windows arrests releases hold',records)
 (out/'server.txt').write_text(''.join(l+'\n' for l in logs))
 for g in sorted(games):print(*g)
-expected=4 if park else 12
+if rules:
+    dump('rules','game round walk sprint cooldown',rules)
+    dump('attempts','game seconds readyAt arrests',attempts)
+expected=16 if tuning else 4 if park else 12
 assert len(set(g[0] for g in games))==len(games)==expected and len(peer)==4*expected
-for m in (('D',) if park else ('A','B','C','')):
+for m in (('L','S','C','T') if tuning else ('D',) if park else ('A','B','C','')):
     subset=[g for g in games if g[0].startswith(m)]
     if not subset:continue
     print(m or 'all',len(subset),'medians',*[median([g[j] for g in subset if g[j]!=''] or [0]) for j in range(3,6)],'sums',*[sum(g[j] for g in subset) for j in range(6,13)])

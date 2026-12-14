@@ -27,7 +27,22 @@ public sealed partial class BalanceBot : MonoBehaviour
     Vector3[] gateCenters;
     NetworkDoor[] doors;
     StreamWriter log;
-    bool Park=>variant>=30 && variant<=33;
+    bool Tuning=>variant>=40 && variant<=43;
+    bool Park=>Tuning || (variant>=30 && variant<=33);
+    double previousReady;
+    string Profile()
+    {
+        previousReady=0;
+        // Four independent rooms. Rotate the four profiles across rounds and police turns.
+        int profile=Tuning?(route+round-1)%4:3;
+        if(Tuning){
+            r.config.policeSpeed=(profile&1)==0?6.2f:5.8f;
+            r.config.policeSprintSpeed=(profile&1)==0?7.5f:6.6f;
+            r.config.arrestCooldown=(profile&2)==0?2.5f:4f;
+        }
+        log.WriteLine($"RULES,{round},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.arrestCooldown}");
+        return Tuning?"LSCT"[profile].ToString():Park?"D":Sweep?"C":shortcuts?"B":"A";
+    }
     bool Sweep=>variant>=10;
     bool host, shortcuts, active;
     int count,variant,round,slot,tick,route,progress;
@@ -99,11 +114,11 @@ public sealed partial class BalanceBot : MonoBehaviour
             gateCenters=arena.GetComponentsInChildren<SlideGate>().Where(g=>g.transform.position.z> -15).OrderBy(g=>g.transform.position.x)
                 .Select(g=>P(g.transform.position.x,g.transform.position.z)).ToArray();
             shortcuts=((variant+round-1)%2)==1;
-            route=Park?variant-30:Sweep?(variant-10)%4:(variant/2+round-1)%4;
+            route=Park?variant%10:Sweep?(variant-10)%4:(variant/2+round-1)%4;
             progress=0;
             lastSeen=-100; until=nextUse=skillAt=nextSample=nextThink=-20;
             nextCheck=-8; previous=Here; goal=Here;quarry=null;
-            log.WriteLine($"START,{round},{cop.OwnerClientId},{(Park?"D":Sweep?"C":shortcuts?"B":"A")},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate}");
+            log.WriteLine($"START,{round},{cop.OwnerClientId},{Profile()},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate}");
             // Optional isolated fixture, compiled only when EscortTrials.cs is present.
             if(variant==20){yield return StartCoroutine("EscortTrials");yield break;}
             if(variant==21){yield return StartCoroutine("ReplayEast");yield break;}
@@ -140,6 +155,10 @@ public sealed partial class BalanceBot : MonoBehaviour
         if(!active||!me||!r||tick==r.NetworkManager.ServerTime.Tick)return;
         tick=r.NetworkManager.ServerTime.Tick;
         float t=T;
+        if(host && cop.SkillReady.Value>previousReady){
+            previousReady=cop.SkillReady.Value;
+            log.WriteLine($"ATTEMPT,{round},{t:F3},{previousReady:F3},{cop.Arrests.Value}");
+        }
         Sample(t);
         if(me.Dragged.Value||me.Captured.Value){progress=20;return;}
         dir=face=Vector3.zero;edge=0;interact=null;run=true;hold=false;
@@ -272,6 +291,17 @@ public sealed partial class BalanceBot : MonoBehaviour
     // D only. During preparation walk to the approach. The server still validates every action.
     bool ParkStart(float t,int job)
     {
+        if(Tuning && job==2 && (route==0||route==2)){
+            if(t>=13 || progress>=5)return false;
+            if(progress==0){
+                if(Cross(t,P(26,-25),Vector3.forward))progress++;
+                return true;
+            }
+            var dest=route==0 ? new[]{P(19,-23),P(19,-17.85f),P(16,-17.85f),P(16,-12)}
+                              : new[]{P(26.85f,-20),P(26.85f,-16),P(26.85f,-12),P(30,-10)};
+            if(D(Here,dest[progress-1])<.55f)progress++;else Walk(dest[progress-1],.15f);
+            return true;
+        }
         if(t>=13 || progress>=2)return false;
         int side=route%2==0?-1:1;
         if(job==0){
@@ -286,10 +316,11 @@ public sealed partial class BalanceBot : MonoBehaviour
         var normal=job==1?(route<2?Vector3.back:Vector3.forward):Vector3.left*side;
         var delta=Flat(centre-Here);
         float ahead=Vector3.Dot(delta,normal);
-        if(ahead<-.8f){progress=2;return false;}
+        if(ahead<-.8f && (!Tuning || progress==1)){progress=2;return false;}
         if(ahead>2.07f || (delta-normal*ahead).magnitude>.40f){
             Walk(centre-normal*1.88f,.07f);
         }else if(t>=0){
+            if(Tuning)progress=1;
             dir=face=normal;run=false;
             if(ahead>0 && me.Grounded)edge=ChasePlayer.Jump;
         }
