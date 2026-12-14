@@ -1,0 +1,47 @@
+D2 hold_start gate=Locked slot=1 player=3 at=33.87
+D2 gate=Opening until=37.67
+D2 gate=Open until=62.70
+D2 hold_start gate=Open slot=1 player=3 at=46.57
+D2 release=1 at=49.07 wait=27.87
+D2 hold_start gate=Open slot=0 player=1 at=51.07
+D2 release=0 at=53.57 wait=18.57
+D2 gate=Closing until=55.60
+D2 gate=Resetting until=60.63
+D2 gate=Locked until=0.00
+D2 recapture=1 after=13.07
+D2 hold_start gate=Locked slot=0 player=0 at=62.70
+D2 gate=Opening until=66.50
+D2 gate=Open until=91.53
+D2 recapture=0 after=22.90
+D2 unrescued=3 wait=24.97
+D2 unrescued=1 wait=13.17
+D2 unrescued=0 wait=0.00
+D4 hold_start gate=Locked slot=0 player=0 at=23.60
+D4 gate=Opening until=27.43
+D4 gate=Open until=52.47
+D4 hold_start gate=Open slot=0 player=0 at=34.30
+D4 release=2 at=36.80 wait=18.70
+D4 gate=Closing until=38.83
+D4 gate=Resetting until=43.87
+D4 gate=Locked until=0.00
+D4 recapture=2 after=14.70
+D4 hold_start gate=Locked slot=1 player=1 at=54.80
+D4 gate=Opening until=58.60
+D4 gate=Open until=83.63
+D4 unrescued=0 wait=35.83
+D4 unrescued=2 wait=13.97
+D4 unrescued=1 wait=0.00
+D3 hold_start gate=Locked slot=0 player=2 at=37.83
+D3 hold_cancel slot=0 player=2 reason=input/state
+D3 hold_start gate=Locked slot=0 player=2 at=43.20
+D3 gate=Opening until=47.00
+D3 gate=Open until=72.03
+D3 unrescued=0 wait=31.80
+D3 unrescued=3 wait=17.57
+D3 unrescued=2 wait=0.00
+D1 hold_start gate=Locked slot=1 player=2 at=31.70
+D1 gate=Opening until=35.50
+D1 gate=Open until=60.53
+D1 unrescued=1 wait=23.53
+D1 unrescued=0 wait=17.53
+D1 unrescued=2 wait=0.00

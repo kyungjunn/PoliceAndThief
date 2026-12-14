@@ -1,0 +1,25 @@
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.16 m / 5.5 m/s = 11.48 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 56.99 m, 12.14 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Market East Window/Sash	-18.170	-3.620	-18.050	-1.380	0.680	3.080
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Market East Window/Jamb	-18.265	-3.720	-17.955	-3.620	0.680	3.080
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Market East Window/Jamb	-18.265	-1.380	-17.955	-1.280	0.680	3.080
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Market East Window/Sill	-18.280	-3.720	-17.940	-1.280	0.580	0.680
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Market East Window/Upper rail	-18.260	-3.720	-17.960	-1.280	3.080	3.200
+Zone_Central_Park/Hedge/Plinth	-10.500	-9.620	-6.100	-8.380	0.000	0.640
+Zone_Central_Park/Hedge/Privet	-10.430	-9.560	-9.400	-8.440	0.590	2.090
+Zone_Central_Park/Hedge/Privet	-7.200	-9.560	-6.170	-8.440	0.590	2.090
+Zone_Central_Park/Hedge/Plinth	6.100	-9.620	10.500	-8.380	0.000	0.640
+Zone_Central_Park/Hedge/Privet	6.170	-9.560	7.200	-8.440	0.590	2.090
+Zone_Central_Park/Hedge/Privet	9.400	-9.560	10.430	-8.440	0.590	2.090
+Zone_East_Cafe/Roastery/Alley slide/Slide clearance	34.400	-2.670	37.300	-2.330	1.160	1.620
+Zone_East_Cafe/Roastery/Terrace slide/Slide clearance	16.550	-5.670	19.450	-5.330	1.160	1.620
+Zone_South_PoliceStation/SM_Barrier_01	-16.377	-23.659	-15.623	-22.341	0.075	0.835
+Zone_South_PoliceStation/SM_Barrier_01	15.623	-23.659	16.377	-22.341	0.075	0.835
+Zone_South_PoliceStation/Parking/Parking slide/Slide clearance	-25.450	-25.170	-22.550	-24.830	1.160	2.200
+Zone_South_PoliceStation/Parking/Parking slide/Slide clearance	24.550	-25.170	27.450	-24.830	1.160	2.200

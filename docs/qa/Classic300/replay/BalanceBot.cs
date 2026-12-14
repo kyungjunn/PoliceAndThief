@@ -23,9 +23,11 @@ public sealed partial class BalanceBot : MonoBehaviour
     ChasePlayer me,cop;
     ChasePlayer[] team;
     NetworkWindow[] windows;
+    NetworkWindow market;
     Vector3[] gateCenters;
     NetworkDoor[] doors;
     StreamWriter log;
+    bool Park=>variant>=30 && variant<=33;
     bool Sweep=>variant>=10;
     bool host, shortcuts, active;
     int count,variant,round,slot,tick,route,progress;
@@ -91,18 +93,21 @@ public sealed partial class BalanceBot : MonoBehaviour
             slot=System.Array.IndexOf(team.Where(x=>x!=cop).ToArray(),me);
             arena=FindFirstObjectByType<ClassicArena>();
             doors=arena.Targets.OfType<NetworkDoor>().ToArray();
-            windows=arena.Targets.OfType<NetworkWindow>().OrderBy(x=>x.transform.position.x).ToArray();
-            gateCenters=arena.GetComponentsInChildren<SlideGate>().OrderBy(g=>g.transform.position.x)
+            // Keep A/B/C assignments identical across maps. Observe the market separately.
+            market=arena.Targets.OfType<NetworkWindow>().SingleOrDefault(w=>w.transform.position.x<0);
+            windows=arena.Targets.OfType<NetworkWindow>().Where(w=>w!=market).OrderBy(x=>x.transform.position.x).ToArray();
+            gateCenters=arena.GetComponentsInChildren<SlideGate>().Where(g=>g.transform.position.z> -15).OrderBy(g=>g.transform.position.x)
                 .Select(g=>P(g.transform.position.x,g.transform.position.z)).ToArray();
             shortcuts=((variant+round-1)%2)==1;
-            route=Sweep?(variant-10)%4:(variant/2+round-1)%4;
+            route=Park?variant-30:Sweep?(variant-10)%4:(variant/2+round-1)%4;
             progress=0;
             lastSeen=-100; until=nextUse=skillAt=nextSample=nextThink=-20;
             nextCheck=-8; previous=Here; goal=Here;quarry=null;
-            log.WriteLine($"START,{round},{cop.OwnerClientId},{(Sweep?"C":shortcuts?"B":"A")},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate}");
+            log.WriteLine($"START,{round},{cop.OwnerClientId},{(Park?"D":Sweep?"C":shortcuts?"B":"A")},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate}");
             // Optional isolated fixture, compiled only when EscortTrials.cs is present.
             if(variant==20){yield return StartCoroutine("EscortTrials");yield break;}
             if(variant==21){yield return StartCoroutine("ReplayEast");yield break;}
+            if(variant==22){yield return StartCoroutine("ParkChecks");yield break;}
             active=true;
             while(r.State.Value==Phase.Playing || r.State.Value==Phase.Preparing)yield return null;
             active=false;
@@ -119,7 +124,7 @@ public sealed partial class BalanceBot : MonoBehaviour
     {
         if(!host||time<nextSample)return;
         nextSample=time+.18f;
-        var bits=0;
+        var bits=market&&market.Open.Value?4:0;
         for(int j=0;j<2;j++)if(windows[j].Open.Value)bits|=1<<j;
         foreach(var p in team)
         {
@@ -131,7 +136,7 @@ public sealed partial class BalanceBot : MonoBehaviour
 
     void Update()
     {
-        if(Time.realtimeSinceStartup>count*340+65){log?.WriteLine("TIMEOUT");Application.Quit();}
+        if(Time.realtimeSinceStartup>count*340+65){active=false;log?.WriteLine("TIMEOUT");Application.Quit();return;}
         if(!active||!me||!r||tick==r.NetworkManager.ServerTime.Tick)return;
         tick=r.NetworkManager.ServerTime.Tick;
         float t=T;
@@ -213,7 +218,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             Walk(memory,.1f);
             if(target&&!interact)face=Flat(memory-Here);
             if(target&&D(Here,memory)<4.6f&&me.Grounded){
-                foreach(var w in windows){
+                foreach(var w in Park?windows.Append(market):windows){
                     var v=Flat(w.transform.position-Here);
                     if(w.Open.Value&&v.magnitude<1.65f&&Vector3.Dot(v.normalized,face.normalized)>.85f&&D(memory,Here)>v.magnitude){
                         edge|=ChasePlayer.Jump;dir=v.normalized;
@@ -264,15 +269,43 @@ public sealed partial class BalanceBot : MonoBehaviour
         }
         return false;
     }
+    // D only. During preparation walk to the approach. The server still validates every action.
+    bool ParkStart(float t,int job)
+    {
+        if(t>=13 || progress>=2)return false;
+        int side=route%2==0?-1:1;
+        if(job==0){
+            if(Cross(t,market.transform.position,route<2?Vector3.right:Vector3.left,market))progress=2;
+            return true;
+        }
+        if(job==2 && progress==0){
+            if(Cross(t,P(side<0?-24:26,-25),Vector3.forward))progress++;
+            return true;
+        }
+        var centre=job==1?P(side*8.3f,-9):P(side*16,-23);
+        var normal=job==1?(route<2?Vector3.back:Vector3.forward):Vector3.left*side;
+        var delta=Flat(centre-Here);
+        float ahead=Vector3.Dot(delta,normal);
+        if(ahead<-.8f){progress=2;return false;}
+        if(ahead>2.07f || (delta-normal*ahead).magnitude>.40f){
+            Walk(centre-normal*1.88f,.07f);
+        }else if(t>=0){
+            dir=face=normal;run=false;
+            if(ahead>0 && me.Grounded)edge=ChasePlayer.Jump;
+        }
+        return true;
+    }
+
     void Thief(float t)
     {
         int job=(slot+route)%3;
+        if(Park && ParkStart(t,job))return;
         var gap=D(Here,Pos(cop));
         bool danger=gap<10&&ClassicArena.Visible(Here+Vector3.up,Pos(cop)+Vector3.up);
         bool east=route%2==0;
         int first=east?0:1;
         var v=east?Vector3.right:Vector3.left;
-        if(Sweep){
+        if(Sweep&&!Park){
             if(t<0){
                 Walk(job==0?P(0,18.6f):job==1?P(-20.5f,8.25f):P(22.5f,16.8f));
                 return;

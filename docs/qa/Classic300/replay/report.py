@@ -3,7 +3,8 @@ from pathlib import Path
 from collections import defaultdict,Counter
 from statistics import median
 import csv, re, math, sys
-out=Path('results')
+park=sys.argv[1:]==['park']
+out=Path('park-results' if park else 'results')
 out.mkdir(exist_ok=True)
 
 def dump(name,fields,data):
@@ -18,10 +19,11 @@ for line in Path('geometry.tsv').read_text().splitlines():
     if name.endswith('/Slide clearance'):
         x,z,u,v,*_=map(float,bounds)
         gates.append(((x+u)/2,(z+v)/2))
-gates.sort()
-assert len(gates)==2, gates
+gates.sort(key=lambda g:(g[1]<-15,g[0]))
+assert len(gates) in (2,4), gates
 games=[]; events=[]; records=[]; peer=[]; logs=[]
-for folder in ('league','spread'):
+folders=('park',) if park else ('league','spread','retry')
+for folder in folders:
     for host in Path(folder).glob('*-h.csv'):
         if not host.stat().st_size:continue
         lobby=host.name.split('-')[0]
@@ -47,11 +49,15 @@ for folder in ('league','spread'):
             logs.extend([game+' '+l for l in filtered])
             def num(prefix):return sum(l.startswith(prefix) for l in filtered)
             track=defaultdict(dict)
+            approaches={}
             for row in raw:
                 if row[:2]!=['S',number]:continue
                 _,_,ts,i,x,z,y,state,seen,gate,bits,*extra=row
                 ts=float(ts)
-                if ts<0:continue
+                # The first Q can cross the plane before the first sample of play.
+                if ts<0:
+                    if ts>=-.25:approaches[i]=(float(x),float(z),state,int(seen),float(y),int(bits))
+                    continue
                 track[ts][i]=(float(x),float(z),state,int(seen),float(y),int(bits))
                 records.append([game,ts,int(i),x,z,y,state,seen,gate,bits,*extra])
             times=list(track)
@@ -59,7 +65,7 @@ for folder in ('league','spread'):
             sight=[];cap=[];opens=[];stats=Counter();stuck=0
             for i in sorted(track[times[0]]):
                 if i==police:continue
-                prev=None; prevtime=None;recent=-20
+                prev=approaches.get(i) if track[times[0]][i][2]=='Q' else None
                 for j,t in enumerate(times):
                     x,z,state,seen,y,bits=track[t][i]
                     def event(key,ex=x,ez=z,detail=''):
@@ -77,12 +83,16 @@ for folder in ('league','spread'):
                     if prev and prev[2]=='J' and state in 'FQ':event('release')
                     if state=='Q' and (not prev or prev[2]!='Q'):event('slide')
                     if prev and state in 'FQ' and prev[2] in 'FQ':
-                        for k,(wx,wz) in enumerate([(16.11,5),(31.89,2.03)]):
+                        for k,(wx,wz) in enumerate([(16.11,5),(31.89,2.03),(-18.11,-2.5)]):
                             if (bits&(1<<k) and ((prev[0]<wx<=x) or (x<wx<=prev[0])) and
-                                abs(z-wz)<1.15 and max(y,prev[4])>.55):event('window',wx,wz,'WE'[k])
+                                abs(z-wz)<1.15 and max(y,prev[4])>.55):event('window',wx,wz,'WEM'[k])
                         for k,(sx,sz) in enumerate(gates):
                             if ((prev[1]<sz<=z) or (z<sz<=prev[1])) and abs(x-sx)<1.15 and 'Q' in (state,prev[2]):
-                                event('bar',sx,sz,['terrace','alley'][k])
+                                event('bar',sx,sz,['terrace','alley','westParking','eastParking'][k])
+                        for k,(cx,cz) in enumerate([(-8.3,-9),(8.3,-9),(-16,-23),(16,-23)]):
+                            a,b,side,width=(prev[1]-cz,z-cz,x-cx,1.1) if k<2 else (prev[0]-cx,x-cx,z-cz,.66)
+                            if (a<0<=b or b<0<=a) and abs(side)<width and max(y,prev[4])>.55:
+                                event('jump',cx,cz,'V'+str(k+1))
                     prev=track[t][i]
             assert len(cap)==int(hits) and stats['release']==int(rescues), (game,len(cap),hits,stats)
             assert num('release=')==int(rescues)
@@ -93,7 +103,9 @@ dump('peers','game owner police result seconds arrests releases',peer)
 dump('tracks','game seconds owner x z y state seen gate windows arrests releases hold',records)
 (out/'server.txt').write_text(''.join(l+'\n' for l in logs))
 for g in sorted(games):print(*g)
-for m in ('A','B','C',''):
+expected=4 if park else 12
+assert len(set(g[0] for g in games))==len(games)==expected and len(peer)==4*expected
+for m in (('D',) if park else ('A','B','C','')):
     subset=[g for g in games if g[0].startswith(m)]
     if not subset:continue
     print(m or 'all',len(subset),'medians',*[median([g[j] for g in subset if g[j]!=''] or [0]) for j in range(3,6)],'sums',*[sum(g[j] for g in subset) for j in range(6,13)])

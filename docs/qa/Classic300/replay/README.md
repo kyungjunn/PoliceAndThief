@@ -49,3 +49,22 @@ bash rooms.sh stuck 19600 1 21
 grep '^TRIAL' escort/20-h.csv
 grep '^REPLAY' stuck/21-h.csv
 ```
+
+## 20 버전의 공원·상점 검사
+
+A·B는 카페의 기존 두 창과 두 차단봉을 계속 목표로 사용한다. C는 기존 북쪽 분산 출발이다. 집계기는 상점 동창과 양쪽 주차장도 따로 인식한다. 22번 검사를 실행하려면 위 절차에서 빌드 전에 아래 파일을 임시 프로젝트로 복사한다.
+
+```bash
+cp "$src/../../ParkPhase2/ParkChecks.cs" Assets/
+```
+
+빌드 후 아래 순서로 실행한다. 검사 22번은 각 위치에서 이동 입력을 주기 전에 서버가 참가자를 배치한다. 30~33번은 실제 경기에서 도둑의 초반 목적지를 새 통로로 지정한다. 양쪽 모두 A·B·C 결과에서 제외한다.
+
+```bash
+bash rooms.sh passes 19790 1 22
+grep '^CHECK' passes/22-h.csv
+bash rooms.sh park 19830 1 30 31 32 33
+python3 report.py park
+```
+
+20 버전 최초 측정에서 B4의 종료 기록이 누락됐다. 이 경우에만 새 방에서 `bash rooms.sh retry 19800 1 7`로 B4를 다시 실행한 뒤 `python3 report.py`로 집계한다. 유효한 B4가 두 번 들어가거나 참가 결과가 하나라도 빠지면 집계를 통과하지 못한다.

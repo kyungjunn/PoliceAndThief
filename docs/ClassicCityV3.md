@@ -63,7 +63,7 @@
 
 ## 제작과 재사용
 
-Classic Arena의 MapSystems, 여섯 Zone 그룹과 WorldBoundary를 사용한다. 각 건물은 StaticGeometry, StaticFurniture, 문과 은신처로 나뉜다. Floor의 StepSurface에 지면음과 실내 높이를 설정한다. 건물 루트와 정적 가구에는 네트워크 컴포넌트와 Rigidbody를 추가하지 않았다. NGO 씬 배치 객체는 출입문 8개, 창문 2개, 책상 4개, 옷장 3개, 장치 1개와 기존 구출 장치 2개다. 기존 Bootstrap → InGame → 맵 Additive 순서와 라운드별 언로드를 유지한다. 도시 확장 때 호환 버전을 15로, 양방향 문 개정 때 16으로, 양문형 옷장과 은신 키 분리 때 17로, 카페 창문과 슬라이딩 추가 때 18로, 차단봉과 테이블 이동 때 19로 올렸다. 전원이 같은 빌드를 사용해야 한다.
+Classic Arena의 MapSystems, 여섯 Zone 그룹과 WorldBoundary를 사용한다. 각 건물은 StaticGeometry, StaticFurniture, 문과 은신처로 나뉜다. Floor의 StepSurface에 지면음과 실내 높이를 설정한다. 건물 루트와 정적 가구에는 네트워크 컴포넌트와 Rigidbody를 추가하지 않았다. NGO 씬 배치 객체는 출입문 8개, 창문 3개, 책상 4개, 옷장 3개, 장치 1개와 기존 구출 장치 2개다. 기존 Bootstrap → InGame → 맵 Additive 순서와 라운드별 언로드를 유지한다. 도시 확장 때 호환 버전을 15로, 양방향 문 개정 때 16으로, 양문형 옷장과 은신 키 분리 때 17로, 카페 창문과 슬라이딩 추가 때 18로, 차단봉과 테이블 이동 때 19로, 상점 창과 공원·경찰서 동선 추가 때 20으로 올렸다. 전원이 같은 빌드를 사용해야 한다.
 
 - Mini World Studio의 배경 건물과 수목, ZENRIN의 외곽 메시와 택시, Rozity URP의 가로등·벤치·차단봉, LowPolyInteriorsFree의 주방·침대·실내 가구를 사용했다. 감옥과 구출 장치는 원래 프리팹을 유지한다. 외부 팩은 README의 경로와 GUID를 유지해야 한다.
 - 나무에는 기존 CityAtlas를 적용했다. 택시는 프로젝트의 mat_Taxi_01과 높이 약 1.62m를 사용한다. 원본 에셋은 수정하지 않았다. 새 가구의 원본 Collider는 인스턴스에서 끄고 필요한 물체에 단순 박스만 뒀다. 움직이는 문과 수동 옷장은 문짝마다 전용 충돌체를 쓴다.
@@ -162,7 +162,7 @@ Apple M5 CPU·GPU, 통합 메모리 24GB, macOS, Metal, 1920 × 1080 창 모드,
 
 ## 후속 조작·밸런스 검증
 
-[5분 규칙 4인 자동 경기 12회](qa/Classic300/README.md)와 [도시 파쿠르 배치안](ClassicParkourV31.md)에서 체포 위치, 호송 경로, 구출 후 재체포 및 차기 후보지를 확인할 수 있다. [1차 카페 개선과 재검증](qa/CafePhase1/README.md)까지 적용했다. 2·3차 통로는 설계 단계다.
+[5분 규칙 4인 자동 경기 12회](qa/Classic300/README.md)와 [도시 파쿠르 배치안](ClassicParkourV31.md)에서 체포 위치, 호송 경로, 구출 후 재체포 및 차기 후보지를 확인할 수 있다. [1차 카페 개선](qa/CafePhase1/README.md)과 [2차 공원·상점 동선](qa/ParkPhase2/README.md)을 적용했다. 3차 북쪽 분산로는 설계 단계다.
 
 [조작 안정화와 4인 자동 경기 8회](qa/ClassicControlsBalance.md)에 카메라 수정 전후, 창 모드 입력·음향, 출입문 양방향 호송, 순찰 시간, 경기별 결과와 측정 한계를 기록했다.
 

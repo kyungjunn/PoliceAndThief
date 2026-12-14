@@ -1,0 +1,110 @@
+A3 hold_start gate=Locked slot=1 player=1 at=23.13
+A3 hold_start gate=Locked slot=0 player=0 at=26.03
+A3 gate=Opening until=26.93
+A3 gate=Open until=51.97
+A3 hold_start gate=Open slot=0 player=0 at=34.87
+A3 release=3 at=37.37 wait=16.40
+A3 gate=Closing until=39.40
+A3 gate=Resetting until=44.43
+A3 gate=Locked until=0.00
+A3 recapture=3 after=11.57
+A3 unrescued=1 wait=24.10
+A3 unrescued=3 wait=12.77
+A3 unrescued=0 wait=0.00
+A1 hold_start gate=Locked slot=1 player=0 at=23.20
+A1 gate=Opening until=27.00
+A1 gate=Open until=52.03
+A1 unrescued=1 wait=32.83
+A1 unrescued=3 wait=14.87
+A1 unrescued=0 wait=0.00
+B2 hold_start gate=Locked slot=1 player=2 at=86.83
+B2 gate=Opening until=90.63
+B2 gate=Open until=115.67
+B2 unrescued=0 wait=36.20
+B2 unrescued=1 wait=18.13
+B2 unrescued=2 wait=0.00
+B3 hold_start gate=Locked slot=0 player=0 at=31.63
+B3 hold_cancel slot=0 player=0 reason=input/state
+B3 hold_start gate=Locked slot=1 player=1 at=33.30
+B3 gate=Opening until=37.10
+B3 gate=Open until=62.13
+B3 unrescued=2 wait=24.37
+B3 unrescued=0 wait=9.27
+B3 unrescued=1 wait=0.00
+A4 hold_start gate=Locked slot=1 player=2 at=73.10
+A4 gate=Opening until=76.90
+A4 gate=Open until=101.93
+A4 hold_start gate=Open slot=1 player=2 at=85.47
+A4 hold_cancel slot=1 player=2 reason=input/state
+A4 hold_start gate=Open slot=1 player=2 at=93.80
+A4 hold_cancel slot=1 player=2 reason=input/state
+A4 gate=Closing until=102.73
+A4 unrescued=1 wait=32.33
+A4 unrescued=3 wait=10.57
+A4 unrescued=2 wait=0.00
+B1 hold_start gate=Locked slot=1 player=0 at=23.73
+B1 gate=Opening until=27.53
+B1 gate=Open until=52.57
+B1 unrescued=2 wait=33.03
+B1 unrescued=3 wait=14.83
+B1 unrescued=0 wait=0.00
+A2 hold_start gate=Locked slot=1 player=1 at=81.47
+A2 gate=Opening until=85.27
+A2 gate=Open until=110.30
+A2 hold_start gate=Open slot=1 player=0 at=96.80
+A2 hold_cancel slot=1 player=0 reason=input/state
+A2 unrescued=3 wait=27.87
+A2 unrescued=1 wait=8.33
+A2 unrescued=0 wait=0.00
+C4 hold_start gate=Locked slot=1 player=0 at=29.53
+C4 gate=Opening until=33.33
+C4 gate=Open until=58.37
+C4 hold_start gate=Open slot=1 player=0 at=42.50
+C4 release=1 at=45.00 wait=23.07
+C4 gate=Closing until=47.03
+C4 gate=Resetting until=52.07
+C4 gate=Locked until=0.00
+C4 hold_start gate=Locked slot=1 player=0 at=54.63
+C4 recapture=1 after=12.10
+C4 gate=Opening until=58.43
+C4 gate=Open until=83.47
+C4 unrescued=3 wait=23.27
+C4 unrescued=1 wait=15.87
+C4 unrescued=0 wait=0.00
+C2 hold_start gate=Locked slot=1 player=1 at=35.43
+C2 gate=Opening until=39.23
+C2 gate=Open until=64.27
+C2 hold_start gate=Open slot=1 player=1 at=47.93
+C2 hold_cancel slot=1 player=1 reason=input/state
+C2 unrescued=3 wait=23.57
+C2 unrescued=2 wait=13.30
+C2 unrescued=1 wait=0.00
+C1 hold_start gate=Locked slot=0 player=1 at=23.47
+C1 gate=Opening until=27.27
+C1 gate=Open until=52.30
+C1 unrescued=2 wait=20.13
+C1 unrescued=1 wait=4.97
+C1 unrescued=3 wait=0.00
+C3 hold_start gate=Locked slot=0 player=3 at=31.70
+C3 gate=Opening until=35.50
+C3 gate=Open until=60.53
+C3 hold_start gate=Open slot=1 player=2 at=48.50
+C3 release=0 at=51.00 wait=22.43
+C3 hold_start gate=Open slot=1 player=2 at=53.00
+C3 recapture=0 after=2.63
+C3 release=3 at=55.50 wait=4.60
+C3 gate=Closing until=61.33
+C3 recapture=3 after=5.23
+C3 gate=Resetting until=66.37
+C3 gate=Locked until=0.00
+C3 unrescued=0 wait=24.63
+C3 unrescued=3 wait=15.90
+C3 unrescued=2 wait=0.00
+B4 hold_start gate=Locked slot=1 player=0 at=44.20
+B4 gate=Opening until=48.00
+B4 gate=Open until=73.03
+B4 hold_start gate=Open slot=1 player=0 at=62.03
+B4 hold_cancel slot=1 player=0 reason=input/state
+B4 unrescued=1 wait=30.27
+B4 unrescued=3 wait=19.03
+B4 unrescued=0 wait=0.00
