@@ -10,16 +10,16 @@ namespace CatchMe
     {
         public MapData[] maps = System.Array.Empty<MapData>();
         public int capacity = 4, preparationSeconds = 10, matchSeconds = 300;
-        public float policeSpeed = 6.2f, thiefSpeed = 5.5f, sprintSpeed = 7.5f;
+        public float policeSpeed = 5.8f, thiefSpeed = 5.5f, sprintSpeed = 7.5f;
         [Header("Movement and footsteps")]
         [Range(.05f, 1)] public float stealthWalkMultiplier = .5f;
-        public float policeSprintSpeed = 7.5f;
+        public float policeSprintSpeed = 6.6f;
         [Min(.05f)] public float walkFootstepInterval = .5f, sprintFootstepInterval = .3f;
         [Min(1.5f)] public float walkFootstepDistance = 12, sprintFootstepDistance = 22;
         public float staminaMax = 100, staminaDrain = 25, staminaRegen = 20, regenDelay = 1;
         [Header("Thief slide")]
         [Min(.1f)] public float slideDistance = 3, slideSeconds = .35f, slideCooldown = 12;
-        public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 2.5f;
+        public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 4f;
         public float prisonerSpeed = 3, helpCooldown = 10, boostSeconds = 3, escapeMultiplier = 1.15f;
         [Header("Escort")]
         [Min(2)] public int escortPenaltyStartCount = 2, escapeRequiredCapturedCount = 2;

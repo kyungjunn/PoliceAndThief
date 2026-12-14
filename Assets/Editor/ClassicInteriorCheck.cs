@@ -46,6 +46,7 @@ public static class ClassicInteriorCheck
             Require(gates.Length == 4 && windows.Length == 3 && jumps.Length == 4, "city shortcuts");
             foreach (var lane in jumps) CheckJumpLane(lane);
             foreach (var gate in gates) CheckSlide(gate);
+            CheckEastParking();
             CheckCafeEscortLane(windows.OrderBy(w => w.transform.position.x).Last());
             foreach (var target in targets)
             {
@@ -130,6 +131,29 @@ public static class ClassicInteriorCheck
             Require(!Physics.CapsuleCast(start + Vector3.up * 1.3f, start + Vector3.up * 2.4f, .35f,
                 axis, 4, 1, QueryTriggerInteraction.Ignore), lane.name + " jump clearance");
         }
+    }
+
+    static void CheckEastParking()
+    {
+        // From S4, keep a clear approach to V4, a turn between the hedges and an outside exit.
+        void Clear(Vector3 from, Vector3 to)
+        {
+            var delta = to - from;
+            Require(!Physics.CapsuleCast(from + Vector3.up * .52f, from + Vector3.up * 1.5f, .4f,
+                delta.normalized, delta.magnitude, 1, QueryTriggerInteraction.Ignore),
+                $"East parking clearance {from} to {to}");
+        }
+
+        Clear(new Vector3(26, 0, -23.5f), new Vector3(17.7f, 0, -23));
+        foreach (float x in new[] { 18f, 19f, 20f })
+            Clear(new Vector3(x, 0, -23), new Vector3(x, 0, -17.8f));
+        Clear(new Vector3(19, 0, -17.8f), new Vector3(16, 0, -17.8f));
+        Clear(new Vector3(16, 0, -17.8f), new Vector3(16, 0, -13));
+        Clear(new Vector3(26, 0, -23.5f), new Vector3(27, 0, -13));
+        Require(!ClassicArena.Visible(new Vector3(6, 1, -17), new Vector3(14.5f, 1, -23)),
+            "East landing exposed from the police approach");
+        Require(ClassicArena.Visible(new Vector3(19, 1, -18), new Vector3(19, 1, -23)),
+            "East parking fork sightline");
     }
 
     static void CheckSlide(SlideGate gate)

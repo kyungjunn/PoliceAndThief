@@ -17,11 +17,11 @@ MonoBehaviour:
   capacity: 4
   preparationSeconds: 10
   matchSeconds: 300
-  policeSpeed: 6.2
+  policeSpeed: 5.8
   thiefSpeed: 5.5
   sprintSpeed: 7.5
   stealthWalkMultiplier: 0.5
-  policeSprintSpeed: 7.5
+  policeSprintSpeed: 6.6
   walkFootstepInterval: 0.5
   sprintFootstepInterval: 0.3
   walkFootstepDistance: 12
@@ -35,7 +35,7 @@ MonoBehaviour:
   slideCooldown: 12
   arrestRange: 1.6
   arrestHalfAngle: 50
-  arrestCooldown: 2.5
+  arrestCooldown: 4
   prisonerSpeed: 3
   helpCooldown: 10
   boostSeconds: 3
