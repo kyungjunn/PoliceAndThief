@@ -43,6 +43,7 @@ public static class ClassicInteriorCheck
             var gates = arena.GetComponentsInChildren<SlideGate>();
             Require(gates.Length == 2 && targets.OfType<NetworkWindow>().Count() == 2, "cafe shortcuts");
             foreach (var gate in gates) CheckSlide(gate);
+            CheckCafeEscortLane(targets.OfType<NetworkWindow>().OrderBy(w => w.transform.position.x).Last());
             foreach (var target in targets)
             {
                 var net = target.GetComponent<NetworkObject>();
@@ -115,11 +116,29 @@ public static class ClassicInteriorCheck
             3, 1, QueryTriggerInteraction.Ignore) && hit.collider == bar, t.parent.name + " standing clearance");
         Require(!Physics.CapsuleCast(low, from + Vector3.up * .53f, .34f, t.forward, 3,
             1, QueryTriggerInteraction.Ignore), t.parent.name + " slide clearance");
+        // Include a slide started with the standing capsule already touching the crossbar.
         foreach (int side in new[] { -1, 1 })
+        foreach (float start in new[] { .60f, .85f, 1.25f, 1.50f, 2f, 2.25f })
         {
-            var feet = from + t.forward * (side > 0 ? 3 : 0);
-            Require(!Physics.CheckCapsule(feet + Vector3.up * .37f, feet + Vector3.up * 1.45f, .34f,
-                1, QueryTriggerInteraction.Ignore), t.parent.name + " slide recovery");
+            var feet = t.position + t.forward * (side * (3 - start));
+            feet.y = .08f;
+            Require(!Physics.CheckCapsule(feet + Vector3.up * .38f, feet + Vector3.up * 1.45f, .33f,
+                1, QueryTriggerInteraction.Ignore) && Physics.Raycast(feet + Vector3.up * .38f,
+                Vector3.down, .72f, 1, QueryTriggerInteraction.Ignore),
+                $"{t.parent.name} slide recovery from {start}m, direction {side}");
+        }
+    }
+
+    static void CheckCafeEscortLane(NetworkWindow eastWindow)
+    {
+        // Keep the route south of the east doorway clear for an officer and two followers.
+        var wall = eastWindow.transform.position;
+        foreach (float offset in new[] { .65f, 1.21f, 1.77f })
+        {
+            var start = wall + Vector3.right * offset + Vector3.forward * 1.9f;
+            start.y = .08f;
+            Require(!Physics.CapsuleCast(start + Vector3.up * .42f, start + Vector3.up * 1.42f,
+                .40f, Vector3.back, 7, 1, QueryTriggerInteraction.Ignore), $"Cafe escort lane at {offset}m");
         }
     }
 
@@ -137,10 +156,14 @@ public static class ClassicInteriorCheck
             t.forward, 3, 1, QueryTriggerInteraction.Ignore);
         Require(hits.All(h => h.collider == window.sash), t.name + " jump clearance");
         foreach (int side in new[] { -1, 1 })
+        foreach (float offset in new[] { -.45f, 0, .45f })
         {
-            var feet = t.position + t.forward * (1.5f * side);
-            Require(!Physics.CheckCapsule(feet + Vector3.up * .45f, feet + Vector3.up * 1.55f, .35f,
-                1, QueryTriggerInteraction.Ignore), t.name + " landing");
+            var feet = t.position + t.forward * (1.5f * side) + t.right * offset;
+            feet.y = .08f;
+            Require(!Physics.CheckCapsule(feet + Vector3.up * .42f, feet + Vector3.up * 1.42f, .4f,
+                1, QueryTriggerInteraction.Ignore) && Physics.Raycast(feet + Vector3.up * .35f,
+                Vector3.down, .62f, 1, QueryTriggerInteraction.Ignore),
+                $"{t.name} landing side {side}, offset {offset}m");
         }
     }
 
