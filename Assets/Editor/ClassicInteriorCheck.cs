@@ -41,9 +41,12 @@ public static class ClassicInteriorCheck
             var hashes = new System.Collections.Generic.HashSet<long>();
             Physics.SyncTransforms();
             var gates = arena.GetComponentsInChildren<SlideGate>();
-            Require(gates.Length == 2 && targets.OfType<NetworkWindow>().Count() == 2, "cafe shortcuts");
+            var windows = targets.OfType<NetworkWindow>().ToArray();
+            var jumps = arena.GetComponentsInChildren<JumpLane>();
+            Require(gates.Length == 4 && windows.Length == 3 && jumps.Length == 4, "city shortcuts");
+            foreach (var lane in jumps) CheckJumpLane(lane);
             foreach (var gate in gates) CheckSlide(gate);
-            CheckCafeEscortLane(targets.OfType<NetworkWindow>().OrderBy(w => w.transform.position.x).Last());
+            CheckCafeEscortLane(windows.OrderBy(w => w.transform.position.x).Last());
             foreach (var target in targets)
             {
                 var net = target.GetComponent<NetworkObject>();
@@ -105,6 +108,30 @@ public static class ClassicInteriorCheck
         Debug.Log("Classic interior scene ownership, references, capsules and sightlines passed.");
     }
 
+    static void CheckJumpLane(JumpLane lane)
+    {
+        var trim = lane.trim;
+        var solid = lane.GetComponent<Collider>();
+        Require(trim && solid && solid.bounds.max.y > .5f && solid.bounds.max.y < .9f,
+            lane.name + " jump height");
+        foreach (int sign in new[] { -1, 1 })
+        foreach (float offset in new[] { -.35f, 0, .35f })
+        {
+            var axis = trim.forward * sign;
+            var centre = trim.position + trim.right * offset;
+            centre.y = .08f;
+            var start = centre - axis * 2;
+            var knee = start + Vector3.up * .42f;
+            Require(Physics.Raycast(knee, axis, out var hit, 2.35f, 1, QueryTriggerInteraction.Ignore) &&
+                hit.collider == solid && lane.Approaching(knee, axis), lane.name + " approach");
+            Require(Physics.Raycast(start + Vector3.up * .35f, Vector3.down, .62f, 1,
+                QueryTriggerInteraction.Ignore) && !Physics.CheckCapsule(start + Vector3.up * .42f,
+                start + Vector3.up * 1.42f, .4f, 1, QueryTriggerInteraction.Ignore), lane.name + " landing");
+            Require(!Physics.CapsuleCast(start + Vector3.up * 1.3f, start + Vector3.up * 2.4f, .35f,
+                axis, 4, 1, QueryTriggerInteraction.Ignore), lane.name + " jump clearance");
+        }
+    }
+
     static void CheckSlide(SlideGate gate)
     {
         var t = gate.transform;
@@ -114,6 +141,9 @@ public static class ClassicInteriorCheck
         var low = from + Vector3.up * .37f;
         Require(Physics.CapsuleCast(low, from + Vector3.up * 1.45f, .34f, t.forward, out var hit,
             3, 1, QueryTriggerInteraction.Ignore) && hit.collider == bar, t.parent.name + " standing clearance");
+        // BeginSlide checks the entire standing capsule and exempts only the marked bar.
+        Require(Physics.CapsuleCastAll(low, from + Vector3.up * 1.45f, .34f, t.forward, 3,
+            1, QueryTriggerInteraction.Ignore).All(h => h.collider == bar), t.parent.name + " slide entry");
         Require(!Physics.CapsuleCast(low, from + Vector3.up * .53f, .34f, t.forward, 3,
             1, QueryTriggerInteraction.Ignore), t.parent.name + " slide clearance");
         // Include a slide started with the standing capsule already touching the crossbar.

@@ -117,8 +117,13 @@ namespace CatchMe
             if (Time.unscaledTime < player.NoticeUntil) return player.InteriorNotice;
             var target = Candidate();
             if (target) return target.Prompt(player, roster);
-            if (player.Police.Value || player.Captured.Value || player.Sliding || !player.Grounded ||
-                player.SkillReady.Value > NetworkManager.ServerTime.Time) return null;
+            if (round.State.Value != Phase.Playing || player.Captured.Value || player.Dragged.Value ||
+                player.IsCarrying || player.Sliding || !player.Grounded || NearDevice(out _)) return null;
+            var knee = transform.position + Vector3.up * .42f;
+            if (Physics.Raycast(knee, AimForward, out var obstacle, 2.35f, 1, QueryTriggerInteraction.Ignore) &&
+                obstacle.collider.TryGetComponent<JumpLane>(out var lane) && lane.Approaching(knee, AimForward))
+                return "이동 + Space 넘기";
+            if (player.Police.Value || player.SkillReady.Value > NetworkManager.ServerTime.Time) return null;
             // Aim at a marked crossbar within the slide's reach, leaving room to stand beyond it.
             var origin = transform.position + Vector3.up * 1.32f;
             return Physics.Raycast(origin, AimForward, out var hit, round.config.slideDistance - .85f,
