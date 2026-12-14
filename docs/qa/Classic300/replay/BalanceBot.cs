@@ -28,7 +28,8 @@ public sealed partial class BalanceBot : MonoBehaviour
     NetworkDoor[] doors;
     StreamWriter log;
     bool Tuning=>variant>=40 && variant<=43;
-    bool Park=>Tuning || (variant>=30 && variant<=33);
+    bool East=>Tuning || (variant>=50 && variant<=53);
+    bool Park=>East || (variant>=30 && variant<=33);
     double previousReady;
     string Profile()
     {
@@ -41,7 +42,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             r.config.arrestCooldown=(profile&2)==0?2.5f:4f;
         }
         log.WriteLine($"RULES,{round},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.arrestCooldown}");
-        return Tuning?"LSCT"[profile].ToString():Park?"D":Sweep?"C":shortcuts?"B":"A";
+        return Tuning?"LSCT"[profile].ToString():East?"T":Park?"D":Sweep?"C":shortcuts?"B":"A";
     }
     bool Sweep=>variant>=10;
     bool host, shortcuts, active;
@@ -123,6 +124,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             if(variant==20){yield return StartCoroutine("EscortTrials");yield break;}
             if(variant==21){yield return StartCoroutine("ReplayEast");yield break;}
             if(variant==22){yield return StartCoroutine("ParkChecks");yield break;}
+            if(variant==23){yield return StartCoroutine("StaminaTrial");yield break;}
             active=true;
             while(r.State.Value==Phase.Playing || r.State.Value==Phase.Preparing)yield return null;
             active=false;
@@ -139,6 +141,7 @@ public sealed partial class BalanceBot : MonoBehaviour
     {
         if(!host||time<nextSample)return;
         nextSample=time+.18f;
+        log.WriteLine($"ENERGY,{round},{time:F2},{cop.Stamina.Value:F2},{cop.Gait.Value},{cop.IsCarrying}");
         var bits=market&&market.Open.Value?4:0;
         for(int j=0;j<2;j++)if(windows[j].Open.Value)bits|=1<<j;
         foreach(var p in team)
@@ -291,7 +294,7 @@ public sealed partial class BalanceBot : MonoBehaviour
     // D only. During preparation walk to the approach. The server still validates every action.
     bool ParkStart(float t,int job)
     {
-        if(Tuning && job==2 && (route==0||route==2)){
+        if(East && job==2 && (route==0||route==2)){
             if(t>=13 || progress>=5)return false;
             if(progress==0){
                 if(Cross(t,P(26,-25),Vector3.forward))progress++;
@@ -316,11 +319,11 @@ public sealed partial class BalanceBot : MonoBehaviour
         var normal=job==1?(route<2?Vector3.back:Vector3.forward):Vector3.left*side;
         var delta=Flat(centre-Here);
         float ahead=Vector3.Dot(delta,normal);
-        if(ahead<-.8f && (!Tuning || progress==1)){progress=2;return false;}
+        if(ahead<-.8f && (!East || progress==1)){progress=2;return false;}
         if(ahead>2.07f || (delta-normal*ahead).magnitude>.40f){
             Walk(centre-normal*1.88f,.07f);
         }else if(t>=0){
-            if(Tuning)progress=1;
+            if(East)progress=1;
             dir=face=normal;run=false;
             if(ahead>0 && me.Grounded)edge=ChasePlayer.Jump;
         }

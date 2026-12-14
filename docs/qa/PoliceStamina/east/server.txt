@@ -1,0 +1,60 @@
+T1 unrescued=1 wait=32.87
+T1 unrescued=2 wait=12.30
+T1 unrescued=0 wait=0.00
+T3 hold_start gate=Locked slot=0 player=0 at=37.97
+T3 gate=Opening until=41.77
+T3 gate=Open until=66.80
+T3 hold_start gate=Open slot=0 player=0 at=48.20
+T3 release=1 at=50.70 wait=15.10
+T3 gate=Closing until=52.73
+T3 gate=Resetting until=57.77
+T3 gate=Locked until=0.00
+T3 hold_start gate=Locked slot=1 player=1 at=61.73
+T3 gate=Opening until=65.53
+T3 gate=Open until=90.57
+T3 hold_start gate=Open slot=1 player=1 at=76.40
+T3 release=2 at=78.90 wait=19.20
+T3 gate=Closing until=80.93
+T3 gate=Resetting until=85.97
+T3 gate=Locked until=0.00
+T3 hold_start gate=Locked slot=1 player=2 at=90.00
+T3 gate=Opening until=93.80
+T3 gate=Open until=118.83
+T3 hold_start gate=Open slot=1 player=1 at=106.83
+T3 hold_cancel slot=1 player=1 reason=input/state
+T3 hold_start gate=Open slot=1 player=2 at=107.73
+T3 hold_cancel slot=1 player=2 reason=input/state
+T3 recapture=1 after=62.97
+T3 gate=Closing until=119.63
+T3 gate=Resetting until=124.67
+T3 gate=Locked until=0.00
+T3 recapture=2 after=57.80
+T3 unrescued=0 wait=62.30
+T3 unrescued=1 wait=27.20
+T3 unrescued=2 wait=0.00
+T4 hold_start gate=Locked slot=1 player=1 at=35.93
+T4 hold_start gate=Locked slot=0 player=2 at=37.53
+T4 gate=Opening until=39.73
+T4 gate=Open until=64.77
+T4 hold_start gate=Open slot=1 player=1 at=50.57
+T4 hold_cancel slot=1 player=1 reason=input/state
+T4 unrescued=3 wait=32.03
+T4 unrescued=2 wait=13.10
+T4 unrescued=1 wait=0.00
+T2 hold_start gate=Locked slot=1 player=2 at=25.67
+T2 gate=Opening until=29.47
+T2 gate=Open until=54.50
+T2 hold_start gate=Open slot=1 player=2 at=49.40
+T2 release=0 at=51.90 wait=31.63
+T2 gate=Closing until=55.30
+T2 gate=Resetting until=60.33
+T2 gate=Locked until=0.00
+T2 hold_start gate=Locked slot=0 player=0 at=64.87
+T2 gate=Opening until=68.67
+T2 gate=Open until=93.70
+T2 hold_start gate=Open slot=0 player=0 at=76.33
+T2 hold_cancel slot=0 player=0 reason=input/state
+T2 recapture=0 after=30.80
+T2 unrescued=3 wait=37.30
+T2 unrescued=2 wait=15.27
+T2 unrescued=0 wait=0.00

@@ -3,9 +3,10 @@ from pathlib import Path
 from collections import defaultdict,Counter
 from statistics import median
 import csv, re, math, sys
+east=sys.argv[1:]==['east']
 park=sys.argv[1:]==['park']
 tuning=sys.argv[1:]==['tuning']
-out=Path('tuning-results' if tuning else 'park-results' if park else 'results')
+out=Path('east-results' if east else 'tuning-results' if tuning else 'park-results' if park else 'results')
 out.mkdir(exist_ok=True)
 
 def dump(name,fields,data):
@@ -23,8 +24,8 @@ for line in Path('geometry.tsv').read_text().splitlines():
 gates.sort(key=lambda g:(g[1]<-15,g[0]))
 assert len(gates) in (2,4), gates
 games=[]; events=[]; records=[]; peer=[]; logs=[]
-rules=[]; attempts=[]
-folders=('tuning',) if tuning else ('park',) if park else ('league','spread','retry')
+rules=[]; attempts=[]; energy=[]
+folders=('east',) if east else ('tuning',) if tuning else ('park',) if park else ('league','spread','retry')
 for folder in folders:
     for host in Path(folder).glob('*-h.csv'):
         if not host.stat().st_size:continue
@@ -65,6 +66,9 @@ for folder in folders:
             filtered=[line.split(' ',2)[2] for line in lines if line.startswith('[Classic] round='+number+' ')]
             logs.extend([game+' '+l for l in filtered])
             def num(prefix):return sum(l.startswith(prefix) for l in filtered)
+            for row in raw:
+                if row[:2]==['ENERGY',number] and float(row[2])>=0:
+                    energy.append([game,float(row[2]),float(row[3]),*row[4:]])
             track=defaultdict(dict)
             approaches={}
             for row in raw:
@@ -123,9 +127,11 @@ for g in sorted(games):print(*g)
 if rules:
     dump('rules','game round walk sprint cooldown',rules)
     dump('attempts','game seconds readyAt arrests',attempts)
-expected=16 if tuning else 4 if park else 12
+if energy:
+    dump('energy','game seconds stamina gait carrying',energy)
+expected=16 if tuning else 4 if park or east else 12
 assert len(set(g[0] for g in games))==len(games)==expected and len(peer)==4*expected
-for m in (('L','S','C','T') if tuning else ('D',) if park else ('A','B','C','')):
+for m in (('T',) if east else ('L','S','C','T') if tuning else ('D',) if park else ('A','B','C','')):
     subset=[g for g in games if g[0].startswith(m)]
     if not subset:continue
     print(m or 'all',len(subset),'medians',*[median([g[j] for g in subset if g[j]!=''] or [0]) for j in range(3,6)],'sums',*[sum(g[j] for g in subset) for j in range(6,13)])

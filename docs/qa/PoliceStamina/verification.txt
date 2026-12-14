@@ -1,0 +1,8 @@
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.16 m / 5.5 m/s = 11.48 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 57.59 m, 12.03 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
