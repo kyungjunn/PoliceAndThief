@@ -132,9 +132,13 @@ namespace CatchMe
                 thiefNames[row].text = "";
                 thiefStates[row].text = "";
             }
-            skill.text = p.Police.Value ? "좌클릭  체포" : p.Captured.Value
-                ? (p.HelpReadyAt.Value > now ? $"구조 요청 대기 {Math.Ceiling(p.HelpReadyAt.Value-now)}초" : "G  구조 요청")
-                : $"체력 {p.Stamina.Value:0} · Q 슬라이딩";
+            if (p.Police.Value)
+                skill.text = p.Winded.Value
+                    ? $"회복 {Mathf.FloorToInt(p.Stamina.Value)}/{round.config.PoliceSprintResume:0} · 좌클릭 체포"
+                    : $"체력 {p.Stamina.Value:0} · 좌클릭 체포";
+            else if (p.Captured.Value)
+                skill.text = p.HelpReadyAt.Value > now ? $"구조 요청 대기 {Math.Ceiling(p.HelpReadyAt.Value-now)}초" : "G  구조 요청";
+            else skill.text = $"체력 {p.Stamina.Value:0} · Q 슬라이딩";
             if (!p.Captured.Value && p.SkillReady.Value > now) skill.text += $"   {Math.Ceiling(p.SkillReady.Value-now)}초";
             if (!arena) arena = FindFirstObjectByType<ClassicArena>();
             string message = "";

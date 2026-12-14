@@ -17,6 +17,7 @@ namespace CatchMe
         [Min(.05f)] public float walkFootstepInterval = .5f, sprintFootstepInterval = .3f;
         [Min(1.5f)] public float walkFootstepDistance = 12, sprintFootstepDistance = 22;
         public float staminaMax = 100, staminaDrain = 25, staminaRegen = 20, regenDelay = 1;
+        public float PoliceSprintResume => Mathf.Min(staminaMax, staminaDrain);
         [Header("Thief slide")]
         [Min(.1f)] public float slideDistance = 3, slideSeconds = .35f, slideCooldown = 12;
         public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 4f;

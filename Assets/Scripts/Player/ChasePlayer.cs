@@ -13,6 +13,7 @@ namespace CatchMe
         public bool IsCarrying => EscortedCount.Value > 0;
         public NetworkVariable<double> BoostUntil = new(), SkillReady = new();
         public NetworkVariable<float> Stamina = new();
+        public NetworkVariable<bool> Winded = new(readPerm: NetworkVariableReadPermission.Owner);
         public NetworkVariable<int> Arrests = new(), Rescues = new();
         public NetworkVariable<Motion> Pose = new();
         public NetworkVariable<RescueTerminal.Status> RescueStatus =
@@ -154,6 +155,7 @@ namespace CatchMe
             EscortedCount.Value = 0;
             BoostUntil.Value = HelpReadyAt.Value = HelpNoticeUntil.Value = ActionEndsAt.Value = SkillReady.Value = regenAt = 0;
             Stamina.Value = config.staminaMax;
+            Winded.Value = false;
             Arrests.Value = Rescues.Value = 0;
             lastState = lastAction = 0;
             rescueInput = default;
@@ -243,11 +245,16 @@ namespace CatchMe
             return false;
         }
 
-        void UpdateGait(Vector3 before, bool running, float dt)
+        bool MovedHorizontally(Vector3 before, float dt)
         {
             var moved = transform.position - before;
             moved.y = 0;
-            bool walking = motor.isGrounded && move.sqrMagnitude > .001f && moved.sqrMagnitude > .01f * dt * dt;
+            return move.sqrMagnitude > .001f && moved.sqrMagnitude > .01f * dt * dt;
+        }
+
+        void UpdateGait(Vector3 before, bool running, float dt)
+        {
+            bool walking = motor.isGrounded && MovedHorizontally(before, dt);
             Gait.Value = !walking ? GroundMotion.Idle : stealth ? GroundMotion.StealthWalk :
                 running ? GroundMotion.Sprint : GroundMotion.Walk;
         }
@@ -297,13 +304,10 @@ namespace CatchMe
                 actions = 0;
             }
 
-            bool running = sprint && move.sqrMagnitude > 0 && (Police.Value || Stamina.Value >= c.staminaDrain * dt);
-            if (running && !Police.Value)
-            {
-                Stamina.Value -= dt * c.staminaDrain;
-                regenAt = now + c.regenDelay;
-            }
-            else if (now >= regenAt) Stamina.Value = Mathf.Min(c.staminaMax, Stamina.Value + dt * c.staminaRegen);
+            float cost = c.staminaDrain * dt;
+            // After exhaustion, buffer one second of police sprint to avoid single-tick bursts.
+            if (Winded.Value && Stamina.Value >= c.PoliceSprintResume) Winded.Value = false;
+            bool running = sprint && move.sqrMagnitude > 0 && !Winded.Value && Stamina.Value >= cost;
             if (motor.isGrounded) vertical = (actions & Jump) != 0 ? 6 : -1;
             vertical -= 17 * dt;
             float speed = Police.Value ? (running ? c.policeSprintSpeed : c.policeSpeed) : (running ? c.sprintSpeed : c.thiefSpeed);
@@ -318,9 +322,17 @@ namespace CatchMe
             }
             var before = transform.position;
             motor.Move(delta + Vector3.up * (vertical * dt));
+            // The preparation boundary and solid obstacles can cancel a requested police sprint.
+            if (running && (!Police.Value || MovedHorizontally(before, dt)))
+            {
+                Stamina.Value = Mathf.Max(0, Stamina.Value - cost);
+                regenAt = now + c.regenDelay;
+                Winded.Value = Police.Value && Stamina.Value < cost;
+            }
+            else if (now >= regenAt) Stamina.Value = Mathf.Min(c.staminaMax, Stamina.Value + dt * c.staminaRegen);
             UpdateGait(before, running, dt);
             Pose.Value = !motor.isGrounded ? (vertical > 0 ? Motion.Jump : Motion.Fall) :
-                Gait.Value == GroundMotion.Idle ? Motion.Idle : running || (Police.Value && !stealth) ? Motion.Run : Motion.Walk;
+                Gait.Value == GroundMotion.Idle ? Motion.Idle : running ? Motion.Run : Motion.Walk;
             if (!playing || !Police.Value) return 0;
             byte allowed = IsCarrying ? Deposit : (byte)0;
             if (now >= SkillReady.Value) allowed |= Arrest;
