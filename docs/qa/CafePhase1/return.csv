@@ -1,0 +1,5 @@
+fixture,index,followers,opening,opened,escapeSeconds,intakeSeconds,countMismatches,endX,endZ
+REPLAY,1,1,1,True,0.40,6.15,0,0.49,-23.06
+REPLAY,2,1,-1,True,0.38,6.18,0,0.55,-23.01
+REPLAY,3,2,1,True,0.42,7.16,0,0.78,-22.80
+REPLAY,4,2,-1,True,0.39,7.12,0,0.78,-22.80

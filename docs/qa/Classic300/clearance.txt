@@ -1,0 +1,27 @@
+PROBE Home (-7.89, 0.08, 28.00) approach 6/6  walk unreachable
+PROBE Market (-18.11, 0.08, -2.50) approach 6/6  walk unreachable
+PROBE Garage (15.11, 0.08, 28.00) approach 6/6  walk unreachable
+PROBE ParkWest (-8.30, 0.08, -9.00) approach 6/6  walk 7.65 (-8.3,-7.0) (-10.6,-7.8) (-11.1,-8.3) (-11.1,-9.5)
+PROBE ParkEast (8.30, 0.08, -9.00) approach 6/6  walk 7.65 (8.3,-7.0) (10.6,-7.8) (11.1,-8.3) (11.1,-9.5)
+PROBE SouthWest (-16.00, 0.08, -23.00) approach 6/6  walk 4.86 (-14.0,-23.0) (-15.5,-21.8) (-16.5,-21.8) (-18.0,-23.0)
+PROBE SouthEast (16.00, 0.08, -23.00) approach 6/6  walk 4.86 (18.0,-23.0) (16.5,-21.8) (15.5,-21.8) (14.0,-23.0)
+PROBE ParkingWest (-24.00, 0.08, -25.00) approach 6/6  walk 7.56 (-24.0,-23.5) (-26.7,-24.2) (-27.2,-24.7) (-27.2,-25.3)
+PROBE ParkingEast (26.00, 0.08, -25.00) approach 6/6  walk 7.52 (26.0,-23.5) (28.7,-24.2) (29.2,-24.7) (29.2,-25.3)
+PROBE CafeWest (16.11, 0.08, 5.00) approach 6/6  walk unreachable
+PROBE CafeEast (31.89, 0.08, 2.03) approach 5/6 Table_Coffee_01 walk unreachable
+PROBE Terrace (18.00, 0.08, -3.50) approach 6/6  walk 5.55 (18.0,-2.0) (16.4,-2.7) (15.9,-3.2) (15.8,-3.8)
+PROBE Alley (34.80, 0.08, 1.00) approach 6/6  walk 5.62 (34.8,2.5) (36.4,1.8) (37.0,1.3) (37.0,0.7)
+PROBE Terrace north exit XOOOOO
+PROBE moved=False leaf=0 (31.89, 1.26, 5.99) return 45.16 (32.7,4.3) (32.6,5.0) (32.1,5.4) (31.7,5.4)
+PROBE DoorsHome (-7.89, 0.08, 28.00) approach 6/6  walk 29.08 (-6.4,28.0) (-6.8,24.7) (-6.8,23.5) (-6.3,23.0)
+PROBE DoorsMarket (-18.11, 0.08, -2.50) approach 6/6  walk 22.40 (-16.6,-2.5) (-17.5,7.2) (-17.8,7.6) (-19.7,7.6)
+PROBE DoorsGarage (15.11, 0.08, 28.00) approach 6/6  walk 30.11 (16.6,28.0) (22.2,18.4) (22.2,17.8) (21.8,17.4)
+PROBE moved=False leaf=90 (33.08, 1.26, 4.80) return 49.47 (32.7,4.1) (34.6,4.2) (34.8,4.6) (34.8,5.0)
+PROBE moved=False leaf=-90 (30.70, 1.26, 4.80) return 45.90 (32.7,4.3) (32.6,5.0) (32.1,5.4) (29.3,5.4)
+PROBE moved=True leaf=0 (31.89, 1.26, 5.99) return 46.16 (32.7,4.3) (32.6,-1.2) (32.1,-1.6) (25.7,-1.9)
+PROBE CafeEastShift (31.89, 0.08, 2.03) approach 6/6  walk 7.79 (33.4,2.0) (32.6,5.0) (32.1,5.4) (31.7,5.4)
+PROBE ProposedTerrace (18.00, 0.08, -5.50) approach 6/6  walk 5.57 (18.0,-4.0) (16.3,-4.8) (15.8,-5.2) (15.8,-5.8)
+PROBE ProposedAlley (35.50, 0.08, -2.50) approach 6/6  walk 5.72 (35.5,-1.0) (37.3,-1.7) (37.7,-2.2) (37.7,-2.8)
+PROBE ProposedTerrace north exit OOOOOO
+PROBE moved=True leaf=90 (33.08, 1.26, 4.80) return 45.99 (32.7,4.1) (32.6,-1.2) (32.1,-1.6) (25.7,-1.9)
+PROBE moved=True leaf=-90 (30.70, 1.26, 4.80) return 46.16 (32.7,4.3) (32.6,-1.2) (32.1,-1.6) (25.7,-1.9)

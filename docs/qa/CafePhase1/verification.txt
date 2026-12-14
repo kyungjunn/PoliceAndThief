@@ -1,0 +1,11 @@
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.16 m / 5.5 m/s = 11.48 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 56.99 m, 12.14 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+Zone_East_Cafe/Roastery/StaticFurniture/Table_Coffee_01	27.800	0.750	28.900	1.350	0.040	0.460
+Zone_East_Cafe/Roastery/Alley slide/Slide clearance	34.400	-2.670	37.300	-2.330	1.160	1.620
+Zone_East_Cafe/Roastery/Terrace slide/Slide clearance	16.550	-5.670	19.450	-5.330	1.160	1.620

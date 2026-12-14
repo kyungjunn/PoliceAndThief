@@ -1,0 +1,351 @@
+MapSystems/Central plaza	-45.000	-48.000	45.000	48.000	-0.600	0.000
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	-12.110	-38.510	-11.890	-38.290	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	11.890	-38.510	12.110	-38.290	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	-35.510	11.890	-35.290	12.110	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	-35.510	-12.110	-35.290	-11.890	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	11.890	38.290	12.110	38.510	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	-12.110	38.290	-11.890	38.510	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	35.290	-12.110	35.510	-11.890	0.000	3.500
+MapSystems/Ring road/Avenue/SM_StreetLight_Modern_01	35.290	11.890	35.510	12.110	0.000	3.500
+Zone_North_Residential/Residence/StaticGeometry/Exterior/South/Facade	-8.000	20.000	-0.940	20.220	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/South/Facade	0.940	20.000	8.000	20.220	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/South/Lintel	-0.940	20.006	0.940	20.214	2.520	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/North/Facade	0.940	37.780	8.000	38.000	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/North/Facade	-8.000	37.780	-0.940	38.000	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/North/Lintel	-0.940	37.786	0.940	37.994	2.520	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Facade	-8.000	20.000	-7.780	38.000	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Exterior/East/Facade	7.780	20.000	8.000	38.000	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	-1.750	31.600	-1.550	37.800	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	-7.800	30.000	-4.700	30.200	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	-1.750	23.250	-1.550	26.750	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	1.550	31.600	1.750	37.800	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	4.700	30.000	7.800	30.200	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/InteriorWalls/Partition	1.550	23.250	1.750	26.750	0.000	4.200
+Zone_North_Residential/Residence/StaticGeometry/Floor	-8.000	20.000	8.000	38.000	0.000	0.040
+Zone_North_Residential/Residence/StaticGeometry/Ceiling	-8.160	19.840	8.160	38.160	4.200	4.420
+Zone_North_Residential/Residence/StaticFurniture/Bed_Double_01	-7.150	35.366	-5.650	37.474	0.040	1.060
+Zone_North_Residential/Residence/StaticFurniture/Bed_Nightstand_01	-5.445	36.457	-4.955	36.943	0.040	0.600
+Zone_North_Residential/Residence/StaticFurniture/Storage_Bookcase_02	7.247	32.527	7.593	33.473	0.040	2.120
+Zone_North_Residential/Residence/StaticFurniture/Seat_Sofa_02	-6.200	23.640	-4.000	24.560	0.040	0.872
+Zone_North_Residential/Residence/StaticFurniture/Table_Coffee_01	-5.650	25.250	-4.550	25.850	0.040	0.460
+Zone_North_Residential/Residence/StaticFurniture/Plant_FiddleLeaf_01	-7.395	20.807	-6.805	21.393	0.040	1.522
+Zone_North_Residential/Residence/StaticFurniture/Kitchen_SinkBase_01	4.592	20.421	5.408	21.060	0.040	1.268
+Zone_North_Residential/Residence/StaticFurniture/Appl_Fridge_01	5.550	20.386	6.150	21.094	0.040	1.820
+Zone_North_Residential/Residence/StaticFurniture/Kitchen_Tall_01	3.850	20.421	4.450	21.059	0.040	2.090
+Zone_North_Residential/Residence/StaticFurniture/Kitchen_Island_01	3.880	24.221	5.720	25.180	0.040	0.940
+Zone_North_Residential/Residence/StaticFurniture/Plant_Monstera_01	6.553	36.285	7.547	37.215	0.040	0.833
+Zone_North_Residential/Residence/Door_Front/Hinge/LeafCollider	-0.900	20.060	0.880	20.160	0.040	2.480
+Zone_North_Residential/Residence/Door_Front/Frame/Left jamb	-0.955	20.000	-0.895	20.220	0.020	2.520
+Zone_North_Residential/Residence/Door_Front/Frame/Right jamb	0.895	20.000	0.955	20.220	0.020	2.520
+Zone_North_Residential/Residence/Door_Front/Frame/Head	-0.960	20.000	0.960	20.220	2.485	2.555
+Zone_North_Residential/Residence/Door_Back/Hinge/LeafCollider	-0.880	37.840	0.900	37.940	0.040	2.480
+Zone_North_Residential/Residence/Door_Back/Frame/Left jamb	0.895	37.780	0.955	38.000	0.020	2.520
+Zone_North_Residential/Residence/Door_Back/Frame/Right jamb	-0.955	37.780	-0.895	38.000	0.020	2.520
+Zone_North_Residential/Residence/Door_Back/Frame/Head	-0.960	37.780	0.960	38.000	2.485	2.555
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Side	-4.580	36.050	-4.480	37.390	0.045	2.325
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Side	-2.820	36.050	-2.720	37.390	0.045	2.325
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Back	-4.575	37.295	-2.725	37.385	0.045	2.325
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Top	-4.575	36.050	-2.725	37.390	2.275	2.355
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Hinge/Front panel	-4.520	36.035	-3.649	36.125	0.045	2.305
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Floor	-4.575	36.050	-2.725	37.390	0.018	0.068
+Zone_North_Residential/Residence/HideSpot_Wardrobe/Right hinge/Right panel	-3.651	36.035	-2.780	36.125	0.045	2.305
+Zone_North_Residential/Residence/HideSpot_Desk/Top	3.605	36.070	5.915	37.370	1.118	1.173
+Zone_North_Residential/Residence/HideSpot_Desk/Side leg	3.620	36.120	3.720	37.320	0.045	1.125
+Zone_North_Residential/Residence/HideSpot_Desk/Side leg	5.800	36.120	5.900	37.320	0.045	1.125
+Zone_North_Residential/Residence/HideSpot_Desk/Modesty panel	3.710	37.238	5.810	37.283	0.575	1.035
+Zone_West_Shopping/Service screen/Wall	-24.160	7.160	-23.840	13.800	0.000	2.440
+Zone_West_Shopping/Taxi	-32.167	-18.858	-27.833	-17.142	0.020	1.640
+Zone_West_Shopping/Market/StaticGeometry/Exterior/South/Facade	-34.000	-13.000	-26.940	-12.780	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/South/Facade	-25.060	-13.000	-18.000	-12.780	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/South/Lintel	-26.940	-12.994	-25.060	-12.786	2.520	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/North/Facade	-19.560	6.780	-18.000	7.000	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/North/Facade	-34.000	6.780	-21.440	7.000	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/North/Lintel	-21.440	6.786	-19.560	6.994	2.520	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/West/Facade	-34.000	-13.000	-33.780	7.000	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Exterior/East/Facade	-18.220	-13.000	-18.000	7.000	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/InteriorWalls/Partition	-33.780	-0.110	-30.780	0.110	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/InteriorWalls/Partition	-27.700	-0.110	-21.000	0.110	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/InteriorWalls/Partition	-26.110	0.050	-25.890	6.650	0.000	4.200
+Zone_West_Shopping/Market/StaticGeometry/Floor	-34.000	-13.000	-18.000	7.000	0.000	0.040
+Zone_West_Shopping/Market/StaticGeometry/Ceiling	-34.160	-13.160	-17.840	7.160	4.200	4.420
+Zone_West_Shopping/Market/StaticFurniture/Seat_Sofa_01	-19.350	2.600	-18.450	4.600	0.040	0.872
+Zone_West_Shopping/Market/StaticFurniture/Util_ShelfRack_01	-33.560	1.548	-33.160	2.452	0.040	1.845
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_02	-29.823	-7.453	-29.477	-6.507	0.040	2.120
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_02	-29.823	-6.473	-29.477	-5.527	0.040	2.120
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_02	-29.823	-5.493	-29.477	-4.547	0.040	2.120
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_04	-22.510	-7.440	-22.190	-6.520	0.040	1.140
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_04	-22.510	-6.460	-22.190	-5.540	0.040	1.140
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_04	-22.510	-5.480	-22.190	-4.560	0.040	1.140
+Zone_West_Shopping/Market/StaticFurniture/Counter	-33.100	-11.475	-29.200	-10.525	0.050	1.050
+Zone_West_Shopping/Market/StaticFurniture/Countertop	-33.140	-11.520	-29.160	-10.480	1.030	1.130
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_05	-26.170	-6.140	-25.830	-5.040	0.040	1.180
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_05	-26.170	-5.000	-25.830	-3.900	0.040	1.180
+Zone_West_Shopping/Market/StaticFurniture/Storage_Bookcase_05	-26.170	-3.860	-25.830	-2.760	0.040	1.180
+Zone_West_Shopping/Market/StaticFurniture/Plant_FiddleLeaf_01	-19.395	-12.193	-18.805	-11.607	0.040	1.522
+Zone_West_Shopping/Market/StaticFurniture/Security radio/Call box	-33.555	-3.900	-33.025	-2.900	0.040	1.680
+Zone_West_Shopping/Market/Door_Front/Hinge/LeafCollider	-26.900	-12.940	-25.120	-12.840	0.040	2.480
+Zone_West_Shopping/Market/Door_Front/Frame/Left jamb	-26.955	-13.000	-26.895	-12.780	0.020	2.520
+Zone_West_Shopping/Market/Door_Front/Frame/Right jamb	-25.105	-13.000	-25.045	-12.780	0.020	2.520
+Zone_West_Shopping/Market/Door_Front/Frame/Head	-26.960	-13.000	-25.040	-12.780	2.485	2.555
+Zone_West_Shopping/Market/Door_Back/Hinge/LeafCollider	-21.380	6.840	-19.600	6.940	0.040	2.480
+Zone_West_Shopping/Market/Door_Back/Frame/Left jamb	-19.605	6.780	-19.545	7.000	0.020	2.520
+Zone_West_Shopping/Market/Door_Back/Frame/Right jamb	-21.455	6.780	-21.395	7.000	0.020	2.520
+Zone_West_Shopping/Market/Door_Back/Frame/Head	-21.460	6.780	-19.540	7.000	2.485	2.555
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Side	-24.330	5.080	-24.230	6.420	0.045	2.325
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Side	-22.570	5.080	-22.470	6.420	0.045	2.325
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Back	-24.325	6.325	-22.475	6.415	0.045	2.325
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Top	-24.325	5.080	-22.475	6.420	2.275	2.355
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Hinge/Front panel	-24.270	5.065	-23.399	5.155	0.045	2.305
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Floor	-24.325	5.080	-22.475	6.420	0.018	0.068
+Zone_West_Shopping/Market/HideSpot_Wardrobe/Right hinge/Right panel	-23.401	5.065	-22.530	5.155	0.045	2.305
+Zone_West_Shopping/Market/HideSpot_Desk/Top	-31.955	5.100	-29.645	6.400	1.118	1.173
+Zone_West_Shopping/Market/HideSpot_Desk/Side leg	-31.940	5.150	-31.840	6.350	0.045	1.125
+Zone_West_Shopping/Market/HideSpot_Desk/Side leg	-29.760	5.150	-29.660	6.350	0.045	1.125
+Zone_West_Shopping/Market/HideSpot_Desk/Modesty panel	-31.850	6.268	-29.750	6.313	0.575	1.035
+Zone_Central_Park/Fountain plinth	-2.900	3.100	2.900	8.900	0.075	0.405
+Zone_Central_Park/SM_StreetLight_Modern_01	-5.727	-14.344	-4.273	-13.656	0.075	4.275
+Zone_Central_Park/SM_StreetLight_Modern_01	4.273	-14.344	5.727	-13.656	0.075	4.275
+Zone_Central_Park/SM_StreetLight_Modern_01	-9.727	12.656	-8.273	13.344	0.075	4.275
+Zone_Central_Park/SM_StreetLight_Modern_01	8.273	12.656	9.727	13.344	0.075	4.275
+Zone_Central_Park/SM_TrashCan_01	-9.580	9.130	-8.420	10.270	0.075	1.105
+Zone_Central_Park/Promenade/Common	-15.000	-18.000	15.000	18.000	0.000	0.024
+Zone_Central_Park/Promenade/Northwest grove	-35.500	13.500	-10.500	38.500	0.000	0.024
+Zone_Central_Park/Promenade/South gardens	-35.500	-38.900	-14.500	-34.300	0.000	0.024
+Zone_Central_Park/Promenade/South gardens	14.500	-38.900	35.500	-34.300	0.000	0.024
+Zone_Central_Park/Promenade/Walk	-3.000	-20.000	3.000	-2.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-17.500	-2.000	17.500	2.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-17.500	10.000	17.500	14.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-3.000	14.000	3.000	20.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-25.000	12.000	-21.000	18.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-25.000	22.000	-21.000	38.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-35.500	18.000	-8.500	22.000	0.000	0.042
+Zone_Central_Park/Promenade/Walk	-7.000	2.000	7.000	10.000	0.000	0.042
+Zone_Central_Park/Promenade/Big tree 1 lite	-13.350	-15.350	-12.650	-14.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-14.250	-16.250	-11.750	-13.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-14.150	-16.150	-11.850	-13.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	12.650	-15.350	13.350	-14.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	11.750	-16.250	14.250	-13.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	11.850	-16.150	14.150	-13.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-12.350	-5.350	-11.650	-4.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-13.250	-6.250	-10.750	-3.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-13.150	-6.150	-10.850	-3.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	11.650	-5.350	12.350	-4.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	10.750	-6.250	13.250	-3.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	10.850	-6.150	13.150	-3.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-12.350	8.650	-11.650	9.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-13.250	7.750	-10.750	10.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-13.150	7.850	-10.850	10.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	11.650	8.650	12.350	9.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	10.750	7.750	13.250	10.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	10.850	7.850	13.150	10.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-11.350	15.650	-10.650	16.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-12.250	14.750	-9.750	17.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-12.150	14.850	-9.850	17.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	10.650	15.650	11.350	16.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	9.750	14.750	12.250	17.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	9.850	14.850	12.150	17.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-32.350	15.650	-31.650	16.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-33.250	14.750	-30.750	17.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-33.150	14.850	-30.850	17.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-30.350	24.650	-29.650	25.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-31.250	23.750	-28.750	26.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-31.150	23.850	-28.850	26.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-16.350	23.650	-15.650	24.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-17.250	22.750	-14.750	25.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-17.150	22.850	-14.850	25.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-31.350	34.650	-30.650	35.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-32.250	33.750	-29.750	36.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-32.150	33.850	-29.850	36.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-13.350	33.650	-12.650	34.350	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-14.250	32.750	-11.750	35.250	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-14.150	32.850	-11.850	35.150	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	31.650	-33.350	32.350	-32.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	30.750	-34.250	33.250	-31.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	30.850	-34.150	33.150	-31.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-33.350	-34.350	-32.650	-33.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-34.250	-35.250	-31.750	-32.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-34.150	-35.150	-31.850	-32.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	-17.350	-34.350	-16.650	-33.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	-18.250	-35.250	-15.750	-32.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	-18.150	-35.150	-15.850	-32.850	0.440	0.720
+Zone_Central_Park/Promenade/Big tree 1 lite	16.650	-34.350	17.350	-33.650	0.035	3.535
+Zone_Central_Park/Promenade/Garden bed	15.750	-35.250	18.250	-32.750	0.010	0.450
+Zone_Central_Park/Promenade/Azaleas	15.850	-35.150	18.150	-32.850	0.440	0.720
+Zone_Central_Park/Promenade/SM_Park_Bench_01	-9.403	5.045	-8.597	6.955	0.040	1.192
+Zone_Central_Park/Promenade/SM_Park_Bench_01	8.597	5.045	9.403	6.955	0.040	1.192
+Zone_Central_Park/Promenade/SM_Park_Bench_01	-20.403	25.045	-19.597	26.955	0.040	1.192
+Zone_Central_Park/Promenade/SM_Park_Bench_01	-26.403	25.045	-25.597	26.955	0.040	1.192
+Zone_Central_Park/Promenade/SM_Park_Bench_01	-13.403	-8.955	-12.597	-7.045	0.040	1.192
+Zone_Central_Park/Promenade/SM_Park_Bench_01	12.597	-8.955	13.403	-7.045	0.040	1.192
+Zone_Central_Park/Fountain drum	-0.550	5.450	0.550	6.550	0.020	1.220
+Zone_Central_Park/Garden shelter/Shade	-21.500	29.000	-14.500	33.000	2.995	3.245
+Zone_Central_Park/Garden shelter/Column	-20.990	30.810	-20.610	31.190	0.050	3.050
+Zone_Central_Park/Garden shelter/SM_Park_Bench_01	-20.175	30.597	-18.265	31.403	0.040	1.192
+Zone_Central_Park/Garden shelter/Column	-15.390	30.810	-15.010	31.190	0.050	3.050
+Zone_Central_Park/Garden shelter/SM_Park_Bench_01	-17.735	30.597	-15.825	31.403	0.040	1.192
+Zone_Central_Park/Hedge/Plinth	-10.500	-9.620	-6.100	-8.380	0.000	0.640
+Zone_Central_Park/Hedge/Privet	-10.430	-9.560	-6.170	-8.440	0.590	2.090
+Zone_Central_Park/Hedge/Plinth	6.100	-9.620	10.500	-8.380	0.000	0.640
+Zone_Central_Park/Hedge/Privet	6.170	-9.560	10.430	-8.440	0.590	2.090
+Zone_East_Cafe/Service screen/Wall	23.840	11.590	24.160	17.850	0.000	2.440
+Zone_East_Cafe/Arcade/Kiosk	18.100	-16.300	21.900	-13.700	0.000	2.300
+Zone_East_Cafe/Arcade/Kiosk top	17.775	-16.650	22.225	-13.350	2.290	2.550
+Zone_East_Cafe/Arcade/SM_Park_Bench_01	19.045	-13.003	20.955	-12.197	0.040	1.192
+Zone_East_Cafe/Arcade/Kiosk	28.100	-16.300	31.900	-13.700	0.000	2.300
+Zone_East_Cafe/Arcade/Kiosk top	27.775	-16.650	32.225	-13.350	2.290	2.550
+Zone_East_Cafe/Arcade/SM_Park_Bench_01	29.045	-13.003	30.955	-12.197	0.040	1.192
+Zone_East_Cafe/Arcade/Taxi	24.142	-17.167	25.858	-12.833	0.020	1.640
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/South/Facade	16.000	-1.000	20.560	-0.780	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/South/Facade	22.440	-1.000	32.000	-0.780	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/South/Lintel	20.560	-0.994	22.440	-0.786	2.520	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/North/Facade	16.000	10.780	32.000	11.000	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/Facade	16.000	6.220	16.220	11.000	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/Facade	16.000	-1.000	16.220	3.780	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/Facade	16.000	3.780	16.220	6.220	0.000	0.580
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/Facade	16.000	3.780	16.220	6.220	3.200	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/West Window/Sash	16.050	3.880	16.170	6.120	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/West Window/Jamb	15.955	6.120	16.265	6.220	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/West Window/Jamb	15.955	3.780	16.265	3.880	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/West Window/Sill	15.940	3.780	16.280	6.220	0.580	0.680
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/West/West Window/Upper rail	15.960	3.780	16.260	6.220	3.080	3.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Facade	31.780	7.240	32.000	11.000	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Lintel	31.785	4.760	31.995	7.240	2.520	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Facade	31.780	-1.000	32.000	0.810	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Facade	31.780	3.250	32.000	4.760	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Facade	31.780	0.810	32.000	3.250	0.000	0.580
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/Facade	31.780	0.810	32.000	3.250	3.200	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/East Window/Sash	31.830	0.910	31.950	3.150	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/East Window/Jamb	31.735	0.810	32.045	0.910	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/East Window/Jamb	31.735	3.150	32.045	3.250	0.680	3.080
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/East Window/Sill	31.720	0.810	32.060	3.250	0.580	0.680
+Zone_East_Cafe/Roastery/StaticGeometry/Exterior/East/East Window/Upper rail	31.740	0.810	32.040	3.250	3.080	3.200
+Zone_East_Cafe/Roastery/StaticGeometry/InteriorWalls/Partition	25.190	7.000	25.410	10.800	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/InteriorWalls/Partition	25.190	6.860	26.850	7.080	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/InteriorWalls/Partition	16.210	6.250	19.290	6.450	0.000	4.200
+Zone_East_Cafe/Roastery/StaticGeometry/Floor	16.000	-1.000	32.000	11.000	0.000	0.040
+Zone_East_Cafe/Roastery/StaticGeometry/Ceiling	15.840	-1.160	32.160	11.160	4.200	4.420
+Zone_East_Cafe/Roastery/StaticFurniture/Kitchen_SinkBase_01	22.842	9.881	23.658	10.520	0.040	1.268
+Zone_East_Cafe/Roastery/StaticFurniture/Appl_Fridge_01	23.800	9.846	24.400	10.554	0.040	1.820
+Zone_East_Cafe/Roastery/StaticFurniture/Kitchen_Tall_01	22.100	9.881	22.700	10.519	0.040	2.090
+Zone_East_Cafe/Roastery/StaticFurniture/Counter	23.250	3.105	27.390	4.055	0.050	1.050
+Zone_East_Cafe/Roastery/StaticFurniture/Countertop	23.210	3.060	27.430	4.100	1.030	1.130
+Zone_East_Cafe/Roastery/StaticFurniture/Plant_FiddleLeaf_01	30.775	-0.093	31.365	0.493	0.040	1.522
+Zone_East_Cafe/Roastery/StaticFurniture/Plant_Monstera_01	16.503	-0.465	17.497	0.465	0.040	0.833
+Zone_East_Cafe/Roastery/StaticFurniture/Table_Dining_01	17.220	2.370	18.820	3.270	0.040	0.790
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	17.795	1.714	18.245	2.246	0.040	0.960
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	17.795	3.394	18.245	3.926	0.040	0.960
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Sofa_01	28.650	-0.510	30.650	0.390	0.040	0.872
+Zone_East_Cafe/Roastery/StaticFurniture/Table_Coffee_01	29.100	0.750	30.200	1.350	0.040	0.460
+Zone_East_Cafe/Roastery/StaticFurniture/Table_Dining_01	25.200	-4.030	26.800	-3.130	0.040	0.790
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	25.775	-4.686	26.225	-4.154	0.040	0.960
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	25.775	-3.006	26.225	-2.474	0.040	0.960
+Zone_East_Cafe/Roastery/StaticFurniture/Table_Dining_01	29.020	-4.030	30.620	-3.130	0.040	0.790
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	29.595	-4.686	30.045	-4.154	0.040	0.960
+Zone_East_Cafe/Roastery/StaticFurniture/Seat_Chair_01	29.595	-3.006	30.045	-2.474	0.040	0.960
+Zone_East_Cafe/Roastery/Door_Front/Hinge/LeafCollider	20.600	-0.940	22.380	-0.840	0.040	2.480
+Zone_East_Cafe/Roastery/Door_Front/Frame/Left jamb	20.545	-1.000	20.605	-0.780	0.020	2.520
+Zone_East_Cafe/Roastery/Door_Front/Frame/Right jamb	22.395	-1.000	22.455	-0.780	0.020	2.520
+Zone_East_Cafe/Roastery/Door_Front/Frame/Head	20.540	-1.000	22.460	-0.780	2.485	2.555
+Zone_East_Cafe/Roastery/Door_Back/Hinge/LeafCollider	31.840	4.800	31.940	7.180	0.040	2.480
+Zone_East_Cafe/Roastery/Door_Back/Frame/Left jamb	31.780	4.745	32.000	4.805	0.020	2.520
+Zone_East_Cafe/Roastery/Door_Back/Frame/Right jamb	31.780	7.195	32.000	7.255	0.020	2.520
+Zone_East_Cafe/Roastery/Door_Back/Frame/Head	31.780	4.740	32.000	7.260	2.485	2.555
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Side	17.220	9.110	17.320	10.450	0.045	2.325
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Side	18.980	9.110	19.080	10.450	0.045	2.325
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Back	17.225	10.355	19.075	10.445	0.045	2.325
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Top	17.225	9.110	19.075	10.450	2.275	2.355
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Hinge/Front panel	17.280	9.095	18.151	9.185	0.045	2.305
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Floor	17.225	9.110	19.075	10.450	0.018	0.068
+Zone_East_Cafe/Roastery/HideSpot_Wardrobe/Right hinge/Right panel	18.149	9.095	19.020	9.185	0.045	2.305
+Zone_East_Cafe/Roastery/HideSpot_Desk/Top	27.165	9.150	29.475	10.450	1.118	1.173
+Zone_East_Cafe/Roastery/HideSpot_Desk/Side leg	27.180	9.200	27.280	10.400	0.045	1.125
+Zone_East_Cafe/Roastery/HideSpot_Desk/Side leg	29.360	9.200	29.460	10.400	0.045	1.125
+Zone_East_Cafe/Roastery/HideSpot_Desk/Modesty panel	27.270	10.318	29.370	10.363	0.575	1.035
+Zone_East_Cafe/Roastery/Alley slide/Support	33.190	0.840	33.350	1.160	0.000	1.640
+Zone_East_Cafe/Roastery/Alley slide/Foot	33.140	0.740	33.400	1.260	0.000	0.180
+Zone_East_Cafe/Roastery/Alley slide/Support	36.250	0.840	36.410	1.160	0.000	1.640
+Zone_East_Cafe/Roastery/Alley slide/Foot	36.200	0.740	36.460	1.260	0.000	0.180
+Zone_East_Cafe/Roastery/Alley slide/Slide clearance	33.350	0.830	36.250	1.170	1.160	1.620
+Zone_East_Cafe/Roastery/Terrace slide/Support	16.390	-3.660	16.550	-3.340	0.000	1.640
+Zone_East_Cafe/Roastery/Terrace slide/Foot	16.340	-3.760	16.600	-3.240	0.000	0.180
+Zone_East_Cafe/Roastery/Terrace slide/Support	19.450	-3.660	19.610	-3.340	0.000	1.640
+Zone_East_Cafe/Roastery/Terrace slide/Foot	19.400	-3.760	19.660	-3.240	0.000	0.180
+Zone_East_Cafe/Roastery/Terrace slide/Slide clearance	16.550	-3.670	19.450	-3.330	1.160	1.620
+Zone_South_PoliceStation/PoliceStation/Slate floor	-3.250	-32.800	3.250	-27.200	-0.020	0.050
+Zone_South_PoliceStation/PoliceStation/Rear concrete wall	-3.300	-32.900	3.300	-32.500	0.000	3.900
+Zone_South_PoliceStation/PoliceStation/Cell side wall	-3.400	-32.750	-3.000	-27.250	0.000	3.900
+Zone_South_PoliceStation/PoliceStation/Door jamb	-3.260	-27.650	-2.400	-26.950	0.000	3.600
+Zone_South_PoliceStation/PoliceStation/Station wing	-10.700	-33.800	-3.300	-28.100	0.000	4.100
+Zone_South_PoliceStation/PoliceStation/Approach screen	-6.280	-25.750	-5.720	-21.250	0.000	2.400
+Zone_South_PoliceStation/PoliceStation/Cell side wall	3.000	-32.750	3.400	-27.250	0.000	3.900
+Zone_South_PoliceStation/PoliceStation/Door jamb	2.400	-27.650	3.260	-26.950	0.000	3.600
+Zone_South_PoliceStation/PoliceStation/Station wing	3.300	-33.800	10.700	-28.100	0.000	4.100
+Zone_South_PoliceStation/PoliceStation/Approach screen	5.720	-25.750	6.280	-21.250	0.000	2.400
+Zone_South_PoliceStation/PoliceStation/Cell ceiling	-3.400	-32.950	3.400	-27.050	3.760	4.000
+Zone_South_PoliceStation/PoliceStation/Raised parapet	-3.725	-27.505	3.725	-26.955	3.470	5.870
+Zone_South_PoliceStation/PoliceStation/Outer shutter/Black steel leaf	-2.400	-27.080	2.400	-26.900	0.000	3.180
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-2.270	-27.530	-2.170	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-1.900	-27.530	-1.800	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-1.530	-27.530	-1.430	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-1.160	-27.530	-1.060	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-0.790	-27.530	-0.690	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-0.420	-27.530	-0.320	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	-0.050	-27.530	0.050	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	0.320	-27.530	0.420	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	0.690	-27.530	0.790	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	1.060	-27.530	1.160	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	1.430	-27.530	1.530	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	1.800	-27.530	1.900	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/JailBar	2.170	-27.530	2.270	-27.430	0.000	3.100
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/Top rail	-2.375	-27.565	2.375	-27.395	2.965	3.095
+Zone_South_PoliceStation/PoliceStation/Inner sliding grille/Bottom rail	-2.375	-27.565	2.375	-27.395	0.065	0.195
+Zone_South_PoliceStation/PoliceStation/Table.003	-2.625	-32.135	-0.875	-31.225	0.055	0.895
+Zone_South_PoliceStation/PoliceStation/Chair_Small.001	-0.756	-32.061	-0.044	-31.339	0.055	0.955
+Zone_South_PoliceStation/PoliceStation/Control pillar	-12.770	-28.430	-11.870	-27.910	0.000	1.980
+Zone_South_PoliceStation/PoliceStation/Control pillar	11.870	-28.430	12.770	-27.910	0.000	1.980
+Zone_South_PoliceStation/SM_Barrier_01	-16.377	-23.659	-15.623	-22.341	0.075	0.835
+Zone_South_PoliceStation/SM_Barrier_01	15.623	-23.659	16.377	-22.341	0.075	0.835
+Zone_South_PoliceStation/Parking/Taxi	-27.363	-33.181	-25.637	-28.819	0.040	1.670
+Zone_South_PoliceStation/Parking/Taxi	-21.363	-33.181	-19.637	-28.819	0.040	1.670
+Zone_South_PoliceStation/Parking/Screen	-26.600	-25.175	-21.400	-24.825	0.000	2.200
+Zone_South_PoliceStation/Parking/Taxi	25.637	-33.181	27.363	-28.819	0.040	1.670
+Zone_South_PoliceStation/Parking/Taxi	19.637	-33.181	21.363	-28.819	0.040	1.670
+Zone_South_PoliceStation/Parking/Screen	23.400	-25.175	28.600	-24.825	0.000	2.200
+Zone_Northeast_Garage/Taxi	9.142	23.633	10.858	27.967	0.015	1.635
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/South/Facade	15.000	18.000	21.560	18.220	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/South/Facade	23.440	18.000	35.000	18.220	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/South/Lintel	21.560	18.006	23.440	18.214	2.520	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/North/Facade	15.000	37.780	35.000	38.000	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/Facade	15.000	18.000	15.220	38.000	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/East/Facade	34.780	18.000	35.000	30.060	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/East/Facade	34.780	31.940	35.000	38.000	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/East/Lintel	34.786	30.060	34.994	31.940	2.520	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/InteriorWalls/Partition	21.660	31.620	21.900	37.820	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/InteriorWalls/Partition	15.190	31.480	18.170	31.720	0.000	4.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Floor	15.000	18.000	35.000	38.000	0.000	0.040
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Ceiling	14.840	17.840	35.160	38.160	4.200	4.420
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Taxi	27.292	23.733	29.008	28.067	0.040	1.660
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Util_ShelfRack_01	23.548	37.180	24.452	37.580	0.040	1.845
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Util_ShelfRack_01	24.548	37.180	25.452	37.580	0.040	1.845
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Util_ShelfRack_01	25.548	37.180	26.452	37.580	0.040	1.845
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Util_ShelfRack_01	26.548	37.180	27.452	37.580	0.040	1.845
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Counter	16.000	19.775	20.000	20.725	0.050	1.050
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Countertop	15.960	19.730	20.040	20.770	1.030	1.130
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Lift post	26.140	25.605	26.540	26.195	0.040	2.480
+Zone_Northeast_Garage/MotorWorks/StaticFurniture/Lift post	29.760	25.605	30.160	26.195	0.040	2.480
+Zone_Northeast_Garage/MotorWorks/Door_Front/Hinge/LeafCollider	21.600	18.060	23.380	18.160	0.040	2.480
+Zone_Northeast_Garage/MotorWorks/Door_Front/Frame/Left jamb	21.545	18.000	21.605	18.220	0.020	2.520
+Zone_Northeast_Garage/MotorWorks/Door_Front/Frame/Right jamb	23.395	18.000	23.455	18.220	0.020	2.520
+Zone_Northeast_Garage/MotorWorks/Door_Front/Frame/Head	21.540	18.000	23.460	18.220	2.485	2.555
+Zone_Northeast_Garage/MotorWorks/Door_Back/Hinge/LeafCollider	34.840	30.100	34.940	31.880	0.040	2.480
+Zone_Northeast_Garage/MotorWorks/Door_Back/Frame/Left jamb	34.780	30.045	35.000	30.105	0.020	2.520
+Zone_Northeast_Garage/MotorWorks/Door_Back/Frame/Right jamb	34.780	31.895	35.000	31.955	0.020	2.520
+Zone_Northeast_Garage/MotorWorks/Door_Back/Frame/Head	34.780	30.040	35.000	31.960	2.485	2.555
+Zone_Northeast_Garage/MotorWorks/HideSpot_Desk/Top	17.295	36.090	19.605	37.390	1.118	1.173
+Zone_Northeast_Garage/MotorWorks/HideSpot_Desk/Side leg	17.310	36.140	17.410	37.340	0.045	1.125
+Zone_Northeast_Garage/MotorWorks/HideSpot_Desk/Side leg	19.490	36.140	19.590	37.340	0.045	1.125
+Zone_Northeast_Garage/MotorWorks/HideSpot_Desk/Modesty panel	17.400	37.258	19.500	37.303	0.575	1.035
+WorldBoundary/Boundary	-45.500	-48.000	-44.500	48.000	0.000	4.000
+WorldBoundary/Boundary	-45.000	-48.500	45.000	-47.500	0.000	4.000
+WorldBoundary/Boundary	44.500	-48.000	45.500	48.000	0.000	4.000
+WorldBoundary/Boundary	-45.000	47.500	45.000	48.500	0.000	4.000
