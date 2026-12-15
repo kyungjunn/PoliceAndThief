@@ -19,7 +19,8 @@ namespace CatchMe
         public MapData Map(string id) => System.Array.Find(config.maps, m => m && m.mapId == id);
         public string ArenaName => Map(ResolvedMapId.Value.ToString())?.sceneName ?? "";
         bool Eligible(MapData m) => m && m.Supports(config.capacity);
-        bool ValidSelection(string id) => id == RandomMap ? config.maps.Any(Eligible) : Eligible(Map(id));
+        bool InRandomPool(MapData m) => Eligible(m) && !m.manualSelectionOnly;
+        bool ValidSelection(string id) => id == RandomMap ? config.maps.Any(InRandomPool) : Eligible(Map(id));
 
         void InitLobby()
         {
@@ -85,7 +86,7 @@ namespace CatchMe
             var chosen = Map(id);
             if (id == RandomMap)
             {
-                var candidates = config.maps.Where(Eligible).ToArray();
+                var candidates = config.maps.Where(InRandomPool).ToArray();
                 chosen = candidates[Random.Range(0, candidates.Length)];
             }
             ResolvedMapId.Value = new FixedString64Bytes(chosen.mapId);

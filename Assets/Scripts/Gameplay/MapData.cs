@@ -9,6 +9,7 @@ namespace CatchMe
         public Sprite thumbnail;
         public int minPlayers = 4, maxPlayers = 4;
         public bool isEnabled = true;
+        public bool manualSelectionOnly;
 
         public bool Supports(int players) => isEnabled && !string.IsNullOrWhiteSpace(mapId) &&
             mapId != RoundController.RandomMap && System.Text.Encoding.UTF8.GetByteCount(mapId) <= 61 &&
