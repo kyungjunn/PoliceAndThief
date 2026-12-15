@@ -10,9 +10,15 @@ using UnityEngine.SceneManagement;
 public static class ClassicInteriorCheck
 {
     [MenuItem("Tools/ThiefTag/Check classic interior")]
-    public static void Verify()
+    public static void Verify() => Verify("Classic_Blockout");
+
+    internal static void Verify(string sceneName)
     {
+        bool expanded = sceneName == ExpandedCityCheck.SceneName;
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play mode first.");
+        string other = expanded ? "Classic_Blockout" : ExpandedCityCheck.SceneName;
+        if (SceneManager.GetSceneByName(other).isLoaded)
+            throw new InvalidOperationException($"Close {other} first so its colliders are excluded.");
         float cameraNear = 0;
         CheckScene("InGame", scene =>
         {
@@ -21,14 +27,14 @@ public static class ClassicInteriorCheck
             cameraNear = game.chaseCamera.nearClipPlane;
             Require(game.GetComponentsInChildren<Collider>().Length == 0, "geometry in InGame");
         });
-        CheckScene("Classic_Blockout", scene =>
+        CheckScene(sceneName, scene =>
         {
             var arena = scene.GetRootGameObjects().Single().GetComponent<ClassicArena>();
             Require(arena && arena.interiorBounds && !arena.GetComponentInChildren<Camera>() &&
                 !arena.GetComponentInChildren<Canvas>(), "map ownership");
             var targets = arena.Targets;
             var floors = arena.GetComponentsInChildren<StepSurface>().Where(s => s.roomHeight > 0).ToArray();
-            Require(floors.Length == 4 && targets.OfType<NoiseBeacon>().Count() == 1, "building and beacon count");
+            Require(floors.Length == (expanded ? 8 : 4) && targets.OfType<NoiseBeacon>().Count() == 1, "building and beacon count");
             foreach (var floor in floors)
             {
                 var building = floor.transform.parent.parent;
@@ -36,25 +42,34 @@ public static class ClassicInteriorCheck
                 Require(floor.step && arena.Inside(floor.transform.position) &&
                     building.GetComponentsInChildren<NetworkDoor>().Length == 2 &&
                     spots.Count(s => s.underDesk) == 1 &&
-                    spots.Count(s => !s.underDesk) == (building.name == "MotorWorks" ? 0 : 1), building.name);
+                    spots.Count(s => !s.underDesk) == (building.name is "MotorWorks" or "Warehouse" ? 0 : 1), building.name);
             }
             var hashes = new System.Collections.Generic.HashSet<long>();
+            foreach (var net in arena.GetComponentsInChildren<NetworkObject>())
+            {
+                Require(net.GetComponent<InteriorTarget>() || net.GetComponent<RescueTerminal>(),
+                    net.name + " unexpected network object");
+                var hash = new SerializedObject(net).FindProperty("GlobalObjectIdHash").longValue;
+                Require(hash != 0 && hashes.Add(hash), net.name + " duplicate scene ID");
+            }
+            Require(hashes.Count == targets.Length + arena.terminals.Length, "network object count");
             Physics.SyncTransforms();
             var gates = arena.GetComponentsInChildren<SlideGate>();
             var windows = targets.OfType<NetworkWindow>().ToArray();
             var jumps = arena.GetComponentsInChildren<JumpLane>();
-            Require(gates.Length == 4 && windows.Length == 5 && jumps.Length == 4, "city shortcuts");
+            Require(gates.Length == (expanded ? 6 : 4) && windows.Length == (expanded ? 10 : 5) && jumps.Length == 4, "city shortcuts");
             foreach (var lane in jumps) CheckJumpLane(lane);
             foreach (var gate in gates) CheckSlide(gate);
-            CheckEastParking();
-            CheckNorthWindows(windows);
-            CheckCafeEscortLane(windows.OrderBy(w => w.transform.position.x).Last());
+            if (!expanded)
+            {
+                CheckEastParking();
+                CheckNorthWindows(windows);
+                CheckCafeEscortLane(windows.OrderBy(w => w.transform.position.x).Last());
+            }
             foreach (var target in targets)
             {
                 var net = target.GetComponent<NetworkObject>();
                 Require(net && target.interactPoint && target.mechanism && target.mechanism.clip, target.name);
-                var hash = new SerializedObject(net).FindProperty("GlobalObjectIdHash").longValue;
-                Require(hash != 0 && hashes.Add(hash), target.name + " duplicate scene ID");
                 if (target is NetworkDoor door)
                 {
                     Require(door.hinge && door.leaf && door.leaf.transform.IsChildOf(door.hinge), door.name + " leaf");
@@ -107,7 +122,7 @@ public static class ClassicInteriorCheck
                 Require(ClassicArena.Visible(eye, body) == spot.underDesk, spot.name + " arrest sightline");
             }
         });
-        Debug.Log("Classic interior scene ownership, references, capsules and sightlines passed.");
+        Debug.Log($"{sceneName} interior scene ownership, references, capsules and sightlines passed.");
     }
 
     static void CheckJumpLane(JumpLane lane)

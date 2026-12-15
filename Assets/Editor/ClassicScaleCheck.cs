@@ -15,7 +15,7 @@ public static class ClassicScaleCheck
     [MenuItem("Tools/ThiefTag/Check classic map scale")]
     public static void CheckMap() => Debug.Log(MeasureRoutes());
 
-    static NavMeshData BuildWalkSurface(ClassicArena arena)
+    internal static NavMeshData BuildWalkSurface(ClassicArena arena)
     {
         var capsule = AssetDatabase.LoadAssetAtPath<GameObject>("Assets/Prefabs/Players/BasePlayer.prefab").GetComponent<CharacterController>();
         var settings = NavMesh.GetSettingsByIndex(0);
@@ -23,6 +23,7 @@ public static class ClassicScaleCheck
         settings.agentHeight = capsule.height;
         settings.agentClimb = capsule.stepOffset;
         settings.agentSlope = capsule.slopeLimit;
+        Physics.SyncTransforms();
         var sources = new List<NavMeshBuildSource>();
         NavMeshBuilder.CollectSources(arena.transform, 1, NavMeshCollectGeometry.PhysicsColliders, 0,
             new List<NavMeshBuildMarkup>(), sources);
@@ -34,12 +35,17 @@ public static class ClassicScaleCheck
 
 
     [MenuItem("Tools/ThiefTag/Bake classic release routes")]
-    public static void BakeReleaseRoutes()
+    public static void BakeReleaseRoutes() => Bake(ArenaPath, "Assets/Data/CityPark/ClassicWalkRoutes.asset");
+
+    [MenuItem("Tools/ThiefTag/Bake expanded release routes")]
+    public static void BakeExpandedRoutes() => Bake(ExpandedCityCheck.ScenePath, ExpandedCityCheck.RoutePath);
+
+    static void Bake(string scenePath, string path)
     {
         if (EditorApplication.isPlayingOrWillChangePlaymode) throw new InvalidOperationException("Stop Play mode first.");
-        var scene = SceneManager.GetSceneByPath(ArenaPath);
+        var scene = SceneManager.GetSceneByPath(scenePath);
         bool opened = !scene.isLoaded;
-        if (opened) scene = EditorSceneManager.OpenScene(ArenaPath, OpenSceneMode.Additive);
+        if (opened) scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Additive);
         try
         {
             ClassicArena arena = null;
@@ -48,7 +54,6 @@ public static class ClassicScaleCheck
             if (!arena) throw new InvalidOperationException("Missing ClassicArena.");
             var data = BuildWalkSurface(arena);
             if (!data) throw new InvalidOperationException("Navigation bake failed.");
-            const string path = "Assets/Data/CityPark/ClassicWalkRoutes.asset";
             var saved = AssetDatabase.LoadAssetAtPath<NavMeshData>(path);
             if (saved)
             {
@@ -61,7 +66,7 @@ public static class ClassicScaleCheck
                 saved = data;
                 AssetDatabase.CreateAsset(saved, path);
             }
-            AssetDatabase.SaveAssets();
+            AssetDatabase.SaveAssetIfDirty(saved);
             if (arena.walkData != saved)
             {
                 arena.walkData = saved;
