@@ -73,6 +73,8 @@ namespace CatchMe
             return jail.position;
         }
 
+        [Tooltip("Skip InGame's shared occlusion bake when this arena was not included in it.")]
+        public bool disableBakedOcclusion;
         public NavMeshData walkData;
         NavMeshDataInstance walkSurface;
 

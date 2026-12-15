@@ -22,6 +22,11 @@ namespace CatchMe
         void ShowActiveScene(Scene previous, Scene active)
         {
             bool visible = active == gameObject.scene;
+            if (visible)
+            {
+                var arena = FindFirstObjectByType<ClassicArena>();
+                if (arena && arena.disableBakedOcclusion) chaseCamera.useOcclusionCulling = false;
+            }
             chaseCamera.gameObject.SetActive(visible);
             mainCanvas.SetActive(visible);
         }
