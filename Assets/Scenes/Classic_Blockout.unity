@@ -5674,6 +5674,18 @@ PrefabInstance:
       propertyPath: GlobalObjectIdHash
       value: 2917385485
       objectReference: {fileID: 0}
+    - target: {fileID: 3179987282770714883, guid: 73cebae661f4347f4bba461dea04c0e3, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179987282770714883, guid: 73cebae661f4347f4bba461dea04c0e3, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 323089688
+      objectReference: {fileID: 0}
+    - target: {fileID: 3179987282770714883, guid: 73cebae661f4347f4bba461dea04c0e3, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 4624087402087788105, guid: 73cebae661f4347f4bba461dea04c0e3, type: 3}
       propertyPath: m_InScenePlaced
       value: 1
@@ -21309,6 +21321,18 @@ PrefabInstance:
     - target: {fileID: 3665406387906685628, guid: 2b6bd9322d3c64ec9a2c0dd60effec26, type: 3}
       propertyPath: GlobalObjectIdHash
       value: 2097237044
+      objectReference: {fileID: 0}
+    - target: {fileID: 8200791040757756206, guid: 2b6bd9322d3c64ec9a2c0dd60effec26, type: 3}
+      propertyPath: m_InScenePlaced
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 8200791040757756206, guid: 2b6bd9322d3c64ec9a2c0dd60effec26, type: 3}
+      propertyPath: GlobalObjectIdHash
+      value: 2760168203
+      objectReference: {fileID: 0}
+    - target: {fileID: 8200791040757756206, guid: 2b6bd9322d3c64ec9a2c0dd60effec26, type: 3}
+      propertyPath: SceneMigrationSynchronization
+      value: 0
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

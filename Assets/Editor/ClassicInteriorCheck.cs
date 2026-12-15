@@ -43,10 +43,11 @@ public static class ClassicInteriorCheck
             var gates = arena.GetComponentsInChildren<SlideGate>();
             var windows = targets.OfType<NetworkWindow>().ToArray();
             var jumps = arena.GetComponentsInChildren<JumpLane>();
-            Require(gates.Length == 4 && windows.Length == 3 && jumps.Length == 4, "city shortcuts");
+            Require(gates.Length == 4 && windows.Length == 5 && jumps.Length == 4, "city shortcuts");
             foreach (var lane in jumps) CheckJumpLane(lane);
             foreach (var gate in gates) CheckSlide(gate);
             CheckEastParking();
+            CheckNorthWindows(windows);
             CheckCafeEscortLane(windows.OrderBy(w => w.transform.position.x).Last());
             foreach (var target in targets)
             {
@@ -193,6 +194,40 @@ public static class ClassicInteriorCheck
             start.y = .08f;
             Require(!Physics.CapsuleCast(start + Vector3.up * .42f, start + Vector3.up * 1.42f,
                 .40f, Vector3.back, 7, 1, QueryTriggerInteraction.Ignore), $"Cafe escort lane at {offset}m");
+        }
+    }
+
+    static void CheckNorthWindows(NetworkWindow[] windows)
+    {
+        foreach (float x in new[] { -7.89f, 15.11f })
+        {
+            var centre = new Vector3(x, 0, 28);
+            var window = windows.Single(w => Vector3.Distance(w.transform.position, centre) < .02f);
+            Require(Vector3.Dot(window.transform.forward, Vector3.right) > .99f, window.name + " west wall");
+
+            void Clear(Vector3 from, Vector3 to)
+            {
+                var path = to - from;
+                Require(!Physics.CapsuleCast(from + Vector3.up * .52f, from + Vector3.up * 1.5f,
+                    .4f, path.normalized, path.magnitude, 1, QueryTriggerInteraction.Ignore),
+                    window.name + " approach or exit");
+            }
+
+            var inside = centre + Vector3.right * 1.5f;
+            var outside = centre - Vector3.right * 1.5f;
+            if (x < 0)
+            {
+                Clear(inside, new Vector3(0, 0, 28));
+                Clear(outside, new Vector3(-12, 0, 28));
+            }
+            else
+            {
+                Clear(inside, new Vector3(24, 0, 28));
+                // Turn north on landing, then pass the taxi on its north side.
+                var turn = outside + Vector3.forward * 2;
+                Clear(outside, turn);
+                Clear(turn, new Vector3(9, 0, 30));
+            }
         }
     }
 
