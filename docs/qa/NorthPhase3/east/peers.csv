@@ -1,0 +1,17 @@
+﻿game,owner,police,result,seconds,arrests,releases
+T1,0,0,AllThievesCaughtOrLeft,84.46,5,2
+T1,1,0,AllThievesCaughtOrLeft,84.46,5,2
+T1,2,0,AllThievesCaughtOrLeft,84.46,5,2
+T1,3,0,AllThievesCaughtOrLeft,84.47,5,2
+T2,0,2,AllThievesCaughtOrLeft,66.21,3,0
+T2,1,2,AllThievesCaughtOrLeft,66.21,3,0
+T2,2,2,AllThievesCaughtOrLeft,66.22,3,0
+T2,3,2,AllThievesCaughtOrLeft,66.21,3,0
+T3,0,2,AllThievesCaughtOrLeft,90.09,4,1
+T3,1,2,AllThievesCaughtOrLeft,90.09,4,1
+T3,2,2,AllThievesCaughtOrLeft,90.10,4,1
+T3,3,2,AllThievesCaughtOrLeft,90.08,4,1
+T4,0,0,AllThievesCaughtOrLeft,118.41,4,1
+T4,1,0,AllThievesCaughtOrLeft,118.41,4,1
+T4,2,0,AllThievesCaughtOrLeft,118.43,4,1
+T4,3,0,AllThievesCaughtOrLeft,118.41,4,1

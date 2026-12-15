@@ -1,0 +1,25 @@
+NORTH Residence West Window (-7.890, 0.000, 28.000) 323089688
+NORTH MotorWorks West Window (15.110, 0.000, 28.000) 2760168203
+POINT Residence West Window (-7.89, 1.12, 28.00) (1.00, 0.00, 0.00)
+POINT Market East Window (-18.11, 1.12, -2.50) (-1.00, 0.00, 0.00)
+POINT West Window (16.11, 1.12, 5.00) (1.00, 0.00, 0.00)
+POINT East Window (31.89, 1.12, 2.03) (-1.00, 0.00, 0.00)
+POINT MotorWorks West Window (15.11, 1.12, 28.00) (1.00, 0.00, 0.00)
+Classic interior scene ownership, references, capsules and sightlines passed.
+Park terminal: 50.14 m / 5.5 m/s = 9.12 s (PASS)
+Alley terminal: 63.16 m / 5.5 m/s = 11.48 s (PASS)
+Park terminal to direct rescue: 48.99 m, 13.59 s spare including hold
+Alley terminal to direct rescue: 57.59 m, 12.03 s spare including hold
+Between rescue points: 25.28 m (PASS)
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Residence West Window/Sash	-7.950	26.880	-7.830	29.120	0.680	3.080
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Residence West Window/Jamb	-8.045	29.120	-7.735	29.220	0.680	3.080
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Residence West Window/Jamb	-8.045	26.780	-7.735	26.880	0.680	3.080
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Residence West Window/Sill	-8.060	26.780	-7.720	29.220	0.580	0.680
+Zone_North_Residential/Residence/StaticGeometry/Exterior/West/Residence West Window/Upper rail	-8.040	26.780	-7.740	29.220	3.080	3.200
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/MotorWorks West Window/Sash	15.050	26.880	15.170	29.120	0.680	3.080
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/MotorWorks West Window/Jamb	14.955	29.120	15.265	29.220	0.680	3.080
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/MotorWorks West Window/Jamb	14.955	26.780	15.265	26.880	0.680	3.080
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/MotorWorks West Window/Sill	14.940	26.780	15.280	29.220	0.580	0.680
+Zone_Northeast_Garage/MotorWorks/StaticGeometry/Exterior/West/MotorWorks West Window/Upper rail	14.960	26.780	15.260	29.220	3.080	3.200

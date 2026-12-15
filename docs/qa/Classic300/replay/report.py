@@ -3,10 +3,11 @@ from pathlib import Path
 from collections import defaultdict,Counter
 from statistics import median
 import csv, re, math, sys
+north=sys.argv[1:]==['north']
 east=sys.argv[1:]==['east']
 park=sys.argv[1:]==['park']
 tuning=sys.argv[1:]==['tuning']
-out=Path('east-results' if east else 'tuning-results' if tuning else 'park-results' if park else 'results')
+out=Path('north-results' if north else 'east-results' if east else 'tuning-results' if tuning else 'park-results' if park else 'results')
 out.mkdir(exist_ok=True)
 
 def dump(name,fields,data):
@@ -25,7 +26,7 @@ gates.sort(key=lambda g:(g[1]<-15,g[0]))
 assert len(gates) in (2,4), gates
 games=[]; events=[]; records=[]; peer=[]; logs=[]
 rules=[]; attempts=[]; energy=[]
-folders=('east',) if east else ('tuning',) if tuning else ('park',) if park else ('league','spread','retry')
+folders=('north',) if north else ('east',) if east else ('tuning',) if tuning else ('park',) if park else ('league','spread','retry')
 for folder in folders:
     for host in Path(folder).glob('*-h.csv'):
         if not host.stat().st_size:continue
@@ -104,9 +105,9 @@ for folder in folders:
                     if prev and prev[2]=='J' and state in 'FQ':event('release')
                     if state=='Q' and (not prev or prev[2]!='Q'):event('slide')
                     if prev and state in 'FQ' and prev[2] in 'FQ':
-                        for k,(wx,wz) in enumerate([(16.11,5),(31.89,2.03),(-18.11,-2.5)]):
+                        for k,(wx,wz) in enumerate([(16.11,5),(31.89,2.03),(-18.11,-2.5),(-7.89,28),(15.11,28)]):
                             if (bits&(1<<k) and ((prev[0]<wx<=x) or (x<wx<=prev[0])) and
-                                abs(z-wz)<1.15 and max(y,prev[4])>.55):event('window',wx,wz,'WEM'[k])
+                                abs(z-wz)<1.15 and max(y,prev[4])>.55):event('window',wx,wz,('W','E','M','W4','W5')[k])
                         for k,(sx,sz) in enumerate(gates):
                             if ((prev[1]<sz<=z) or (z<sz<=prev[1])) and abs(x-sx)<1.15 and 'Q' in (state,prev[2]):
                                 event('bar',sx,sz,['terrace','alley','westParking','eastParking'][k])
@@ -129,9 +130,9 @@ if rules:
     dump('attempts','game seconds readyAt arrests',attempts)
 if energy:
     dump('energy','game seconds stamina gait carrying',energy)
-expected=16 if tuning else 4 if park or east else 12
+expected=16 if tuning else 4 if park or east or north else 12
 assert len(set(g[0] for g in games))==len(games)==expected and len(peer)==4*expected
-for m in (('T',) if east else ('L','S','C','T') if tuning else ('D',) if park else ('A','B','C','')):
+for m in (('N',) if north else ('T',) if east else ('L','S','C','T') if tuning else ('D',) if park else ('A','B','C','')):
     subset=[g for g in games if g[0].startswith(m)]
     if not subset:continue
     print(m or 'all',len(subset),'medians',*[median([g[j] for g in subset if g[j]!=''] or [0]) for j in range(3,6)],'sums',*[sum(g[j] for g in subset) for j in range(6,13)])

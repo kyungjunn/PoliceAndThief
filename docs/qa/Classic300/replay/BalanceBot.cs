@@ -24,6 +24,8 @@ public sealed partial class BalanceBot : MonoBehaviour
     ChasePlayer[] team;
     NetworkWindow[] windows;
     NetworkWindow market;
+    NetworkWindow[] northWindows;
+    bool North=>variant>=60 && variant<=63;
     Vector3[] gateCenters;
     NetworkDoor[] doors;
     StreamWriter log;
@@ -42,6 +44,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             r.config.arrestCooldown=(profile&2)==0?2.5f:4f;
         }
         log.WriteLine($"RULES,{round},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.arrestCooldown}");
+        if(North)return "N";
         return Tuning?"LSCT"[profile].ToString():East?"T":Park?"D":Sweep?"C":shortcuts?"B":"A";
     }
     bool Sweep=>variant>=10;
@@ -109,13 +112,15 @@ public sealed partial class BalanceBot : MonoBehaviour
             slot=System.Array.IndexOf(team.Where(x=>x!=cop).ToArray(),me);
             arena=FindFirstObjectByType<ClassicArena>();
             doors=arena.Targets.OfType<NetworkDoor>().ToArray();
-            // Keep A/B/C assignments identical across maps. Observe the market separately.
-            market=arena.Targets.OfType<NetworkWindow>().SingleOrDefault(w=>w.transform.position.x<0);
-            windows=arena.Targets.OfType<NetworkWindow>().Where(w=>w!=market).OrderBy(x=>x.transform.position.x).ToArray();
+            // Keep the original cafe assignments and telemetry bit order across revisions.
+            var allWindows=arena.Targets.OfType<NetworkWindow>().OrderBy(w=>w.transform.position.x).ToArray();
+            market=allWindows.SingleOrDefault(w=>w.transform.position.z<20 && w.transform.position.x<0);
+            windows=allWindows.Where(w=>w.transform.position.z<20 && w!=market).ToArray();
+            northWindows=allWindows.Where(w=>w.transform.position.z>=20).ToArray();
             gateCenters=arena.GetComponentsInChildren<SlideGate>().Where(g=>g.transform.position.z> -15).OrderBy(g=>g.transform.position.x)
                 .Select(g=>P(g.transform.position.x,g.transform.position.z)).ToArray();
             shortcuts=((variant+round-1)%2)==1;
-            route=Park?variant%10:Sweep?(variant-10)%4:(variant/2+round-1)%4;
+            route=(Park||North)?variant%10:Sweep?(variant-10)%4:(variant/2+round-1)%4;
             progress=0;
             lastSeen=-100; until=nextUse=skillAt=nextSample=nextThink=-20;
             nextCheck=-8; previous=Here; goal=Here;quarry=null;
@@ -125,6 +130,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             if(variant==21){yield return StartCoroutine("ReplayEast");yield break;}
             if(variant==22){yield return StartCoroutine("ParkChecks");yield break;}
             if(variant==23){yield return StartCoroutine("StaminaTrial");yield break;}
+            if(variant==24){yield return StartCoroutine("NorthChecks");yield break;}
             active=true;
             while(r.State.Value==Phase.Playing || r.State.Value==Phase.Preparing)yield return null;
             active=false;
@@ -144,6 +150,7 @@ public sealed partial class BalanceBot : MonoBehaviour
         log.WriteLine($"ENERGY,{round},{time:F2},{cop.Stamina.Value:F2},{cop.Gait.Value},{cop.IsCarrying}");
         var bits=market&&market.Open.Value?4:0;
         for(int j=0;j<2;j++)if(windows[j].Open.Value)bits|=1<<j;
+        for(int j=0;j<northWindows.Length;j++)if(northWindows[j].Open.Value)bits|=1<<(3+j);
         foreach(var p in team)
         {
             var pos=Pos(p);
@@ -240,7 +247,7 @@ public sealed partial class BalanceBot : MonoBehaviour
             Walk(memory,.1f);
             if(target&&!interact)face=Flat(memory-Here);
             if(target&&D(Here,memory)<4.6f&&me.Grounded){
-                foreach(var w in Park?windows.Append(market):windows){
+                foreach(var w in North?windows.Concat(northWindows):Park?windows.Append(market):windows){
                     var v=Flat(w.transform.position-Here);
                     if(w.Open.Value&&v.magnitude<1.65f&&Vector3.Dot(v.normalized,face.normalized)>.85f&&D(memory,Here)>v.magnitude){
                         edge|=ChasePlayer.Jump;dir=v.normalized;
@@ -330,16 +337,44 @@ public sealed partial class BalanceBot : MonoBehaviour
         return true;
     }
 
+    // N1..N4 alternate both west windows between entry and exit, with the third thief on the market route.
+    bool NorthStart(float t,int job)
+    {
+        if(t>=15 || progress>=4)return false;
+        var w=northWindows[job];
+        bool exiting=(route & (1<<job))==0;
+        var axis=exiting?Vector3.left:Vector3.right;
+        var origin=w.transform.position;
+        if(progress>=2){
+            if(job!=1 || !exiting)return false;
+            var turn=progress==2?P(13.5f,30):P(9.5f,30);
+            if(D(Here,turn)<.5f)progress++;else Walk(turn,.2f);
+            return true;
+        }
+        if(progress==0){
+            var approach=origin-axis*1.42f;
+            if(D(Here,approach)>.17f){
+                Walk(approach,.08f);
+                return true;
+            }
+            progress=1;
+        }
+        if(Cross(t,origin,axis,w))progress=2;
+        return true;
+    }
+
     void Thief(float t)
     {
         int job=(slot+route)%3;
+        if(North && job<2 && NorthStart(t,job))return;
         if(Park && ParkStart(t,job))return;
         var gap=D(Here,Pos(cop));
         bool danger=gap<10&&ClassicArena.Visible(Here+Vector3.up,Pos(cop)+Vector3.up);
         bool east=route%2==0;
         int first=east?0:1;
         var v=east?Vector3.right:Vector3.left;
-        if(Sweep&&!Park){
+        if(Sweep&&!Park && (!North || job==2)){
+            if(North)job=1; // Third thief follows the market route.
             if(t<0){
                 Walk(job==0?P(0,18.6f):job==1?P(-20.5f,8.25f):P(22.5f,16.8f));
                 return;

@@ -11,6 +11,9 @@ testdir=$(mktemp -d /private/tmp/TTBalance.XXXXXX)
 cp -cR Assets Packages ProjectSettings "$testdir/"
 cd "$testdir"
 cp "$src/BalanceBot.cs" Assets/
+if grep -q 'ProtocolVersion = 23;' Assets/Scripts/Networking/SessionConnector.cs; then
+    cp "$src/../../ParkPhase2/ParkChecks.cs" "$src/../../NorthPhase3/NorthChecks.cs" Assets/
+fi
 cp "$src/BalanceBuild.cs" "$src/Probe.cs" Assets/Editor/
 cp "$src/rooms.sh" "$src/report.py" .
 unity=/Applications/Unity/Hub/Editor/6000.3.10f1/Unity.app/Contents/MacOS/Unity
@@ -105,3 +108,27 @@ python3 probe.py probe remote owner
 ```
 
 23번 전용 검사에서만 시작할 때 경찰 한 명을 서쪽 끝 직선 구간에 배치한다. 첫 경찰은 게임에서 임의로 배정하므로 폴더 이름과 경찰의 호스트 여부는 무관하다. 게임 설정을 변경하지 않고 키 입력에 해당하는 이동 요청을 보낸다. 이 방 세 개는 승패 집계에 포함하지 않는다. `energy.csv`는 호스트가 약 0.2초 간격으로 기록한 본경기 경찰의 잔량, 지면 이동 상태와 호송 여부다.
+
+## 23 버전 북쪽 주택·정비소
+
+기본 절차는 버전 23에서 창 통과 검사에 쓰는 두 파일도 임시 프로젝트로 복사한다. 기본 12경기와 다음 세 묶음을 같은 빌드로 실행한다. 장시간 실행할 때 Mac이 잠자기에 들어가지 않도록 한다.
+
+```bash
+bash rooms.sh east 22300 1 50 51 52 53
+python3 report.py east
+bash rooms.sh north 22400 1 60 61 62 63
+python3 report.py north
+bash rooms.sh checks 22500 1 24
+python3 "$src/../../NorthPhase3/collect.py"
+```
+
+- 50~53번은 버전 22의 주차장 출발 조건이다. 60~63번은 도둑 둘에게 각각 주택과 정비소 서창을 첫 목표로 지정한다. 나머지 한 명은 상점으로 간다. 15초가 지나거나 목표를 마치면 일반 행동을 따른다. N1은 두 곳 모두 퇴장, N2는 주택 진입, N3은 정비소 진입, N4는 두 곳 모두 진입이다. 위치 기록의 창 열림 값에 주택 8, 정비소 16을 추가했다.
+- 24번은 통과와 점유 검사 전용이다. 매 조건의 시작 위치와 점유자를 서버가 배치한다. 검사 결과는 `checks/passes.csv`와 `checks/occupancy.csv`에서 확인한다. 승패 집계에서 제외한다.
+- `results`, `east-results`, `north-results`는 각각 기본 경기, 주차장, 북쪽 결과다. [보관된 기록](../../NorthPhase3/README.md)은 프로젝트 루트에서 `python3 docs/qa/NorthPhase3/compare.py`로 재검사할 수 있다.
+
+주택 북문 앞 호송을 추가 확인하려면 같은 임시 프로젝트에서 아래 순서로 실행한다. 방 11의 분산 출발 두 판을 추가로 진행한다. 기존 C2와 결과를 합치지 않는다.
+
+```bash
+bash rooms.sh c2repeat 23700 2 11
+python3 "$src/../../NorthPhase3/escort.py"
+```
