@@ -1,0 +1,147 @@
+[gray]
+LOT (Residence A, -39.25, 36.5, 0, 16, 18)
+LOT (Residence B, -13.25, 40, 90, 18, 16)
+LOT (Residence C, 10.5, 36.5, 180, 16, 18)
+LOT (MotorWorks, 38, 37, 0, 20, 20)
+LOT (Market, -39, -4, 0, 16, 20)
+LOT (Roastery, 37, -2, 0, 16, 12)
+LOT (Diner, -37, -37, 180, 16, 12)
+LOT (Warehouse, 37, -38, 180, 20, 20)
+ROUTE (-47.00, 0.00, 20.00) intake 52.56 (9.56s) rescue 42.07 spare 14.85s
+ROUTE (47.00, 0.00, -20.00) intake 54.32 (9.88s) rescue 41.11 spare 15.03s
+SIGHT free 11208.75 west 1479 east 1535.25 both 0
+RING 440
+
+[seeds2]
+COMPARE Classic_Blockout between terminals 86.13458 spawn visible 2
+COMPARE Classic_Blockout open=False free=7375.69 connected=6475.81 exposed=2301.88 both=0.00
+COMPARE Classic_Blockout open=True free=7382.19 connected=7360.31 exposed=2349.31 both=0.00
+COMPARE ExpandedCity_Test between terminals 111.0137 spawn visible 0
+COMPARE ExpandedCity_Test open=False free=12601.69 connected=10877.38 exposed=1802.13 both=0.00
+COMPARE ExpandedCity_Test open=True free=12614.69 connected=12591.13 exposed=1813.50 both=0.00
+SEED passed 0
+SEED passed 1
+SEED passed 7
+SEED passed 28
+SEED passed 96
+SEED passed 421
+SEED passed 2026
+SEED passed 4132
+SEED passed 10123
+SEED passed 4321
+
+[optimized]
+ROOM Residence A (-39.25, 0.02, 35.75)
+ROOM Residence B (-13.25, 0.02, 40.00)
+ROOM Residence C (10.50, 0.02, 37.75)
+ROOM Market (-39.00, 0.02, -4.00)
+ROOM Roastery (37.00, 0.02, -2.00)
+ROOM MotorWorks (38.00, 0.02, 37.00)
+ROOM Warehouse (37.00, 0.02, -38.00)
+ROOM Diner (-37.00, 0.02, -37.00)
+STATS renderers 2538 static 1927 gpu 0 LOD 8 lights 10 colliders BoxCollider 677, MeshCollider 3
+MESH Fountain plinth Center: (0.00, 0.24, -26.00), Extents: (2.90, 0.17, 2.90)
+MESH Table.003 Center: (-1.75, 0.48, -5.68), Extents: (0.88, 0.42, 0.45)
+MESH Chair_Small.001 Center: (-0.40, 0.51, -5.70), Extents: (0.36, 0.45, 0.36)
+
+[peer0]
+PROBE PASS additive 43 spawned
+PLACED 0 at (39.97, 0.10, -27.01)
+PLACED 2 at (39.05, 0.10, -27.01)
+REQUEST door 0
+PROBE PASS concurrent open
+PLACED 0 at (44.03, 0.10, -45.26)
+PLACED 2 at (43.07, 0.10, -45.26)
+REQUEST desk 0
+PROBE PASS exclusive desk
+PROBE PASS desk exit
+PLACED 1 at (0.00, 0.20, 2.50)
+PLACED 3 at (0.00, 0.20, 3.66)
+PROBE PASS escort
+PROBE PASS deposit
+PLACED 0 at (-47.00, 0.08, 19.00)
+PLACED 2 at (47.00, 0.08, -21.00)
+[Classic] round=1 hold_start gate=Locked slot=0 player=0 at=18.03
+[Classic] round=1 hold_start gate=Locked slot=1 player=2 at=18.07
+PROBE PASS parallel terminals
+[Classic] round=1 gate=Opening until=21.83
+[Classic] round=1 gate=Open until=46.87
+PROBE PASS open gate
+PLACED 0 at (-12.62, 0.09, -0.10)
+PLACED 2 at (12.62, 0.09, -0.10)
+[Classic] round=1 hold_start gate=Open slot=0 player=0 at=22.83
+PROBE PASS inner active
+PROBE PASS exclusive rescue
+[Classic] round=1 release=3 at=25.33 wait=8.47
+PROBE PASS single release
+PROBE PASS skip stale bake
+[Classic] round=1 gate=Closing until=27.37
+[Classic] round=1 gate=Resetting until=32.40
+[Classic] Round 1 ended: TimeExpired.
+PROBE PASS rematch reset
+PROBE END 13 passed 0 failed
+
+[peer1]
+PROBE PASS additive 43 spawned
+REQUEST door 2
+PROBE PASS concurrent open
+REQUEST desk 2
+PROBE PASS exclusive desk
+PROBE PASS desk exit
+PROBE PASS escort
+PROBE PASS deposit
+PROBE PASS parallel terminals
+PROBE PASS open gate
+PROBE PASS inner active
+PROBE PASS single release
+PROBE PASS skip stale bake
+PROBE PASS rematch reset
+PROBE END 12 passed 0 failed
+
+[peer2]
+PROBE PASS additive 43 spawned
+PROBE PASS concurrent open
+PROBE PASS exclusive desk
+PROBE PASS desk exit
+PROBE PASS escort
+PROBE PASS deposit
+PROBE PASS open gate
+PROBE PASS inner active
+PROBE PASS single release
+PROBE PASS skip stale bake
+PROBE PASS rematch reset
+PROBE END 11 passed 0 failed
+
+[peer3]
+PROBE PASS additive 43 spawned
+PROBE PASS concurrent open
+PROBE PASS exclusive desk
+PROBE PASS desk exit
+PROBE PASS escort
+PROBE PASS deposit
+PROBE PASS open gate
+PROBE PASS inner active
+PROBE PASS single release
+PROBE PASS skip stale bake
+PROBE PASS rematch reset
+PROBE END 11 passed 0 failed
+
+[finalcheck]
+Classic_Blockout interior scene ownership, references, capsules and sightlines passed.
+ExpandedCity_Test interior scene ownership, references, capsules and sightlines passed.
+Between terminals 111.01m
+Park terminal patrol 54.39m, rescue 43.47m, margin 14.60s
+Alley terminal patrol 54.16m, rescue 40.96m, margin 15.05s
+Area samples (m²) free 12601.69, visible from police start 1802.13, west 1067.69, east 1309.81, both 0.00
+Residence A doorway route 20.38m
+Residence B doorway route 20.38m
+Residence C doorway route 20.38m
+Market doorway route 23.47m
+Roastery doorway route 17.17m
+MotorWorks doorway route 20.31m
+Warehouse doorway route 21.36m
+Diner doorway route 17.15m
+Expanded city passed. 43 scene IDs, 16 doors, 8 starts.
+Rescue input ordering checks passed.
+Build Finished, Result: Success.
+Exiting batchmode successfully now!
