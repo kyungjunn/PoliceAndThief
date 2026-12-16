@@ -21,13 +21,16 @@ namespace CatchMe
         Text jailMarker;
         LobbySeat[] lobbySeats;
         Camera lobbyCamera;
+        RoomSettingsPanel settings;
+        bool? expanded;
         ChasePlayer Local => session?.manager.LocalClient?.PlayerObject?.GetComponent<ChasePlayer>();
         IEnumerator Start()
         {
             if (heading)
             {
+                settings = GetComponent<RoomSettingsPanel>();
                 lobbyCamera = Array.Find(FindObjectsByType<Camera>(FindObjectsSortMode.None), c => c.gameObject.scene == gameObject.scene);
-                lobbySeats = Array.ConvertAll(seats, label => label.GetComponentInParent<LobbySeat>());
+                lobbySeats = Array.ConvertAll(seats, label => label.GetComponentInParent<LobbySeat>(true));
             }
             session = FindFirstObjectByType<SessionConnector>();
             if (!session && address)
@@ -40,24 +43,15 @@ namespace CatchMe
         public void Join() { if (session) session.Connect(false, address.text.Trim()); }
         public void Leave() => session.Leave();
         public void Ready() { var p = Local; if (p) p.ReadyRpc(!p.Ready.Value, session.round.LobbyRevision.Value); }
-        public void StartGame() => session.round.StartGameRpc(session.round.LobbyRevision.Value);
-        public void NextMap()
+        public void StartGame()
         {
-            var round = session.round;
-            var maps = round.config.maps;
-            int index = Array.FindIndex(maps, m => m && m.mapId == round.SelectedMapId);
-            for (int i = index + 1; i < maps.Length; i++)
-                if (maps[i] && round.ValidSelection(maps[i].mapId, round.Roster().Length))
-                {
-                    round.ApplyRoomSettingsRpc(maps[i].mapId, round.PoliceCount, round.LobbyRevision.Value);
-                    return;
-                }
-            round.ApplyRoomSettingsRpc(RoundController.RandomMap, round.PoliceCount, round.LobbyRevision.Value);
+            if (!settings.IsOpen) session.round.StartGameRpc(session.round.LobbyRevision.Value);
         }
+        public void OpenSettings() => settings.Open();
         public void Costume(int index)
         {
             var player = Local;
-            if (!player || player.Ready.Value) return;
+            if (settings.IsOpen || !player || player.Ready.Value) return;
             var w = player.GetComponent<PlayerWardrobe>();
             if (index == 0 || index <= w.choices.Length) w.SelectRpc(index == 0 ? 0 : w.choices[index - 1].id);
         }
@@ -77,13 +71,20 @@ namespace CatchMe
             {
                 bool leader = p.OwnerClientId == round.RoomLeader.Value;
                 bool waiting = round.State.Value == Phase.Waiting;
+                settings.Refresh(round, roster.Length);
+                bool twoRows = roster.Length > 4;
+                if (expanded != twoRows)
+                {
+                    expanded = twoRows;
+                    for (int i = 0; i < lobbySeats.Length; i++)
+                        lobbySeats[i].Layout(i, twoRows);
+                }
                 readyButton.gameObject.SetActive(!leader);
                 readyButton.interactable = waiting;
                 startButton.gameObject.SetActive(leader);
-                startButton.interactable = round.CanStart(p.OwnerClientId, roster);
-                mapButton.interactable = leader && waiting;
-                var mapId = waiting ? round.SelectedMapId : round.ResolvedMapId.Value.ToString();
-                mapLabel.text = "맵 · " + (round.Map(mapId.ToString())?.displayName ?? "랜덤");
+                startButton.interactable = !settings.IsOpen && round.CanStart(p.OwnerClientId, roster);
+                mapButton.gameObject.SetActive(leader);
+                mapButton.interactable = waiting && !settings.IsOpen;
                 int readyMembers = 0;
                 for (int i = 0; i < seats.Length; i++)
                     lobbySeats[i].VacateIfChanged(i < roster.Length ? roster[i] : null);
@@ -100,7 +101,7 @@ namespace CatchMe
                 readyLabel.text = p.Ready.Value ? "준비 취소" : "준비하기";
                 var w = p.GetComponent<PlayerWardrobe>();
                 for (int i = 0; i < costumes.Length; i++)
-                    costumes[i].interactable = !p.Ready.Value && (i == 0 || i <= w.choices.Length) &&
+                    costumes[i].interactable = waiting && !settings.IsOpen && !p.Ready.Value && (i == 0 || i <= w.choices.Length) &&
                         w.Selection.Value != (i == 0 ? 0 : w.choices[i-1].id);
                 return;
             }
@@ -118,17 +119,28 @@ namespace CatchMe
             var controls = p.GetComponent<ThirdPersonControls>();
             int sec = Mathf.Max(0, Mathf.CeilToInt((float)(round.Deadline.Value - now)));
             timer.text = $"{(round.State.Value == Phase.Preparing ? "준비 " : "")}{sec/60:00}:{sec%60:00}";
-            role.text = (p.Police.Value ? "경찰" : "도둑") + (p.IsCarrying || p.Dragged.Value ? " · 호송 중" : p.Captured.Value ? " · 수감 중" : "");
+            role.text = (p.Police.Value ? "경찰" : "도둑") + (p.IsCarrying ? $" · 호송 {p.EscortedCount.Value}명" : p.Dragged.Value ? " · 호송 중" : p.Captured.Value ? " · 수감 중" : "");
             int row = 0;
             foreach (var thief in roster)
             {
                 if (thief.Police.Value || row >= thiefNames.Length) continue;
+                thiefNames[row].transform.parent.gameObject.SetActive(true);
                 thiefNames[row].text = $"도둑 {thief.OwnerClientId + 1}";
                 thiefStates[row].text = thief.Captured.Value ? "수감" : thief.Dragged.Value ? "호송 중" : "자유";
                 row++;
             }
+            var team = (RectTransform)thiefNames[0].transform.parent.parent;
+            team.gameObject.SetActive(row > 0);
+            team.anchorMin = new Vector2(team.anchorMin.x, team.anchorMax.y - row * (.155f / 3));
+            for (int i = 0; i < row; i++)
+            {
+                var line = (RectTransform)thiefNames[i].transform.parent;
+                line.anchorMin = new Vector2(0, 1 - (i + 1f) / row);
+                line.anchorMax = new Vector2(1, 1 - (float)i / row);
+            }
             for (; row < thiefNames.Length; row++)
             {
+                thiefNames[row].transform.parent.gameObject.SetActive(false);
                 thiefNames[row].text = "";
                 thiefStates[row].text = "";
             }

@@ -13,7 +13,7 @@ namespace CatchMe
 
         bool CanTransfer(ChasePlayer member)
         {
-            if (!member || !member.IsSpawned) return false;
+            if (!member || !member.IsSpawned || GetComponent<RoomSettingsPanel>().IsOpen) return false;
             var round = member.Round;
             return round && round.IsSpawned && round.State.Value == Phase.Waiting &&
                 round.RoomLeader.Value == round.NetworkManager.LocalClientId &&
