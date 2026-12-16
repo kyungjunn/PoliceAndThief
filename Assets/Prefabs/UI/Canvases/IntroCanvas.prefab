@@ -157,7 +157,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "\uD074\uB798\uC2DD  \xB7  4\uC778"
+  m_Text: "\uD074\uB798\uC2DD  \xB7  4~8\uC778"
 --- !u!1 &1297239942677174984
 GameObject:
   m_ObjectHideFlags: 0

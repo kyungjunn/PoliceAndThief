@@ -7,7 +7,7 @@ namespace CatchMe
     {
         public string mapId, displayName, sceneName;
         public Sprite thumbnail;
-        public int minPlayers = 4, maxPlayers = 4;
+        public int minPlayers = ClassicRules.Minimum, maxPlayers = ClassicRules.Maximum;
         public bool isEnabled = true;
         public bool manualSelectionOnly;
 

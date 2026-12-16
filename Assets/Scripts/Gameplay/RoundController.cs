@@ -31,6 +31,7 @@ namespace CatchMe
 
         public override void OnNetworkSpawn()
         {
+            noticeUntil = 0;
             if (!IsServer) return;
             State.Value = Phase.Waiting;
             Result.Value = Outcome.None;
@@ -91,6 +92,7 @@ namespace CatchMe
             switch (State.Value)
             {
                 case Phase.Waiting:
+                    Joining.Value = !connector.FullyJoined(joinOrder.Count) || players.Length != joinOrder.Count;
                     for (int i = 0; i < players.Length; i++)
                     {
                         var slot = LobbyPosition((ulong)i);

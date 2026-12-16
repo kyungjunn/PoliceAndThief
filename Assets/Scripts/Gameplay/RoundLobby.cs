@@ -14,7 +14,10 @@ namespace CatchMe
         public NetworkVariable<RoomSettings> Settings = new();
         public string SelectedMapId => Settings.Value.MapId.ToString();
         public int PoliceCount => Settings.Value.PoliceCount;
-        public string LobbyNotice { get; private set; }
+        string notice;
+        float noticeUntil;
+        public string LobbyNotice => Time.unscaledTime < noticeUntil ? notice : "";
+        public NetworkVariable<bool> Joining = new();
         public event System.Action<string> SettingsReply;
         SessionConnector connector;
         readonly HashSet<ulong> starters = new();
@@ -42,7 +45,11 @@ namespace CatchMe
                 client.PlayerObject == p.NetworkObject));
 
         [Rpc(SendTo.Everyone, InvokePermission = RpcInvokePermission.Server)]
-        void NoticeRpc(string reason) => LobbyNotice = reason;
+        void NoticeRpc(string reason)
+        {
+            notice = reason;
+            noticeUntil = Time.unscaledTime + 6;
+        }
 
         [Rpc(SendTo.SpecifiedInParams, InvokePermission = RpcInvokePermission.Server)]
         void ReplyRpc(string error, RpcParams rpc = default) => SettingsReply?.Invoke(error);
@@ -75,7 +82,7 @@ namespace CatchMe
             connector = FindFirstObjectByType<SessionConnector>();
             joinOrder.Clear();
             starters.Clear();
-            LobbyNotice = "";
+            Joining.Value = false;
             Settings.Value = new RoomSettings(Application.isEditor || Debug.isDebugBuild ? "expanded_city" : RandomMap, 1);
             RoomLeader.Value = ulong.MaxValue;
             foreach (ulong id in NetworkManager.ConnectedClientsIds) Joined(id);
@@ -89,7 +96,11 @@ namespace CatchMe
             if (joinOrder.Contains(id)) return;
             joinOrder.Add(id);
             LobbyRevision.Value++;
-            if (State.Value == Phase.Waiting) RecheckRoom(false);
+            if (State.Value == Phase.Waiting)
+            {
+                Joining.Value = !connector.FullyJoined(joinOrder.Count);
+                RecheckRoom(false);
+            }
             if (RoomLeader.Value == ulong.MaxValue) AssignLeader(id);
         }
 
@@ -114,14 +125,14 @@ namespace CatchMe
         {
             if (State.Value != Phase.Waiting || revision != LobbyRevision.Value ||
                 rpc.Receive.SenderClientId != RoomLeader.Value || targetId == RoomLeader.Value) return;
-            if (!NetworkManager.ConnectedClients.TryGetValue(targetId, out var member) ||
+            if (!joinOrder.Contains(targetId) || !NetworkManager.ConnectedClients.TryGetValue(targetId, out var member) ||
                 !member.PlayerObject || !member.PlayerObject.IsSpawned) return;
             AssignLeader(targetId);
         }
 
         public bool CanStart(ulong requester, ChasePlayer[] players) =>
             State.Value == Phase.Waiting && RoomLeader.Value == requester && ClassicRules.Valid(players.Length, PoliceCount) &&
-            players.Length >= config.minPlayers && players.Length <= config.maxPlayers && RosterComplete(players) &&
+            players.Length >= config.minPlayers && players.Length <= config.maxPlayers && !Joining.Value && RosterComplete(players) &&
             players.Any(p => p.OwnerClientId == requester) && players.All(p => p.OwnerClientId == requester || p.Ready.Value) &&
             ValidSelection(SelectedMapId, players.Length);
 

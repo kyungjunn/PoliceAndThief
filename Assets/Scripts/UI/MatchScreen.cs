@@ -41,7 +41,7 @@ namespace CatchMe
         }
         public void Host() { if (session) session.Connect(true, "127.0.0.1"); }
         public void Join() { if (session) session.Connect(false, address.text.Trim()); }
-        public void Leave() => session.Leave();
+        public void Leave() { if (!settings || !settings.IsOpen) session.Leave(); }
         public void Ready() { var p = Local; if (p) p.ReadyRpc(!p.Ready.Value, session.round.LobbyRevision.Value); }
         public void StartGame()
         {
