@@ -5,7 +5,7 @@ import subprocess
 import time
 
 parser = argparse.ArgumentParser()
-parser.add_argument('scenario', choices=('edges', 'conflicts'))
+parser.add_argument('scenario', choices=('edges', 'conflicts', 'failures'))
 parser.add_argument('output', type=Path)
 parser.add_argument('--port', type=int, default=28712)
 args = parser.parse_args()
@@ -46,6 +46,10 @@ try:
         add(4)
         wait_for('FULL')
         add(1, 'full')
+    elif args.scenario == 'failures':
+        add(4)
+        wait_for('LATE')
+        add(1, 'late')
     else:
         add(7)
     wait_for('PASS')
@@ -54,8 +58,9 @@ try:
     for log in args.output.glob('*.log'):
         text = log.read_text(errors='replace')
         assert 'Exception:' not in text and '[RoomQA] FAIL' not in text, log
-    if args.scenario == 'edges':
-        assert '[RoomQA] FULL PASS' in (args.output/'8.log').read_text(errors='replace')
+    if args.scenario != 'conflicts':
+        last = '8.log' if args.scenario == 'edges' else '5.log'
+        assert '[RoomQA] REJECTION PASS' in (args.output/last).read_text(errors='replace')
 finally:
     for peer in peers:
         if peer.poll() is None:

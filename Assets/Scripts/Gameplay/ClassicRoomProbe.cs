@@ -66,14 +66,12 @@ namespace CatchMe
             session = FindFirstObjectByType<SessionConnector>();
             round = session.round;
             session.manager.GetComponent<UnityTransport>().SetConnectionData("127.0.0.1", (ushort)port);
-            // Stage new maps in memory before the public capacity is changed.
-            foreach (var data in round.config.maps) data.maxPlayers = 8;
             session.Connect(host, "127.0.0.1");
-            if (plan == "full")
+            if (plan == "full" || plan == "late")
             {
                 yield return new WaitForSecondsRealtime(2);
-                Require(!session.manager.IsConnectedClient && session.Notice.Contains("가득"), "full " + session.Notice);
-                Debug.Log("[RoomQA] FULL PASS");
+                Require(!session.manager.IsConnectedClient && session.Notice.Contains(plan == "full" ? "가득" : "진행"), "rejected " + session.Notice);
+                Debug.Log("[RoomQA] REJECTION PASS");
                 Application.Quit();
                 yield break;
             }
@@ -103,6 +101,7 @@ namespace CatchMe
             }
 
             if (plan == "edges") yield return Edges();
+            else if (plan == "failures") yield return Failures();
             else if (plan == "conflicts") yield return Conflicts();
             else
             {

@@ -2,6 +2,7 @@
 using System.Collections;
 using System.Linq;
 using UnityEngine;
+using UnityEngine.SceneManagement;
 
 namespace CatchMe
 {
@@ -12,6 +13,11 @@ namespace CatchMe
             yaw = 90;
             rescueInput.Apply(++lastState, 0, true, NetworkManager.ServerTime.Tick);
         }
+    }
+
+    public partial class RoundController
+    {
+        internal int ProbeTurns => policeTurns.Values.Sum();
     }
 
     public partial class ClassicRoomProbe
@@ -81,6 +87,38 @@ namespace CatchMe
             Require(round.PoliceCount == 1, "rematch cap");
             yield return RunRound(1);
             Debug.Log("[RoomQA] CHURN PASS");
+        }
+
+        IEnumerator Failures()
+        {
+            yield return ReadyCount(5);
+            void LoseMarker(Scene scene, LoadSceneMode mode)
+            {
+                if (scene.name == round.ArenaName)
+                    FindFirstObjectByType<ClassicArena>().policeSpawns[0] = null;
+            }
+            SceneManager.sceneLoaded += LoseMarker;
+            round.StartGameRpc(round.LobbyRevision.Value);
+            yield return ReadyCount(5);
+            SceneManager.sceneLoaded -= LoseMarker;
+            Require(round.LobbyNotice.Contains("누락") && round.ProbeTurns == 0 &&
+                !SceneManager.GetSceneByName(InGame.SceneName).isLoaded, "missing marker rollback");
+            Debug.Log("[RoomQA] MARKER PASS");
+            round.ApplyRoomSettingsRpc(RoundController.RandomMap, 2, round.LobbyRevision.Value);
+            yield return ReadyCount(5);
+            round.StartGameRpc(round.LobbyRevision.Value);
+            yield return new WaitUntil(() => round.State.Value == Phase.Preparing);
+            Require(round.Map(round.ResolvedMapId.Value.ToString()) is MapData mapData && !mapData.manualSelectionOnly,
+                "random pool");
+            Debug.Log("[RoomQA] LATE");
+            yield return new WaitForSeconds(4);
+            yield return Remove(round.Roster().Last().OwnerClientId);
+            yield return ReadyCount(4);
+            Require(round.PoliceCount == 1 && round.SelectedMapId == RoundController.RandomMap &&
+                round.ProbeTurns == 0, "preparation rollback");
+            yield return RunRound(1);
+            Require(round.ProbeTurns == 1, "one turn");
+            Debug.Log("[RoomQA] PREPARATION PASS");
         }
 
         IEnumerator Conflicts()
