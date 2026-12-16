@@ -17,5 +17,5 @@ MonoBehaviour:
   sceneName: Classic_Blockout
   thumbnail: {fileID: 0}
   minPlayers: 4
-  maxPlayers: 4
+  maxPlayers: 8
   isEnabled: 1

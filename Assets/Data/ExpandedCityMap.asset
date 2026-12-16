@@ -17,6 +17,6 @@ MonoBehaviour:
   sceneName: ExpandedCity_Test
   thumbnail: {fileID: 0}
   minPlayers: 4
-  maxPlayers: 4
+  maxPlayers: 8
   isEnabled: 1
-  manualSelectionOnly: 1
+  manualSelectionOnly: 0

@@ -18,7 +18,7 @@ namespace CatchMe
             var p = interiorBounds.InverseTransformPoint(position);
             return Mathf.Abs(p.x) < 5 && Mathf.Abs(p.z) < 4 && p.y >= -.1f && p.y < 3.3f;
         }
-        public Transform policeSpawn, jail, jailIntake, fallbackExit;
+        public Transform jail, jailIntake, fallbackExit;
         public Transform[] policeSpawns, thiefSpawns, exits, terminals;
 
         public string SpawnError(int police, int thieves)

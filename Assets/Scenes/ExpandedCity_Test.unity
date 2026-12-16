@@ -47385,7 +47385,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::CatchMe.ClassicArena
   interiorBounds: {fileID: 692869234}
-  policeSpawn: {fileID: 572287364}
   jail: {fileID: 1791280152}
   jailIntake: {fileID: 1791280151}
   fallbackExit: {fileID: 1791280150}

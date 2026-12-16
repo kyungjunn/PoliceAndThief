@@ -52,7 +52,7 @@ public static class ExpandedCityCheck
                 Physics.Raycast(p + Vector3.up * .3f, Vector3.down, .6f, 1), start.name);
         }
         foreach (var thief in arena.thiefSpawns.Take(3))
-            Require(!ClassicArena.Visible(arena.policeSpawn.position + Vector3.up * 1.45f,
+            Require(!ClassicArena.Visible(arena.policeSpawns[0].position + Vector3.up * 1.45f,
                 thief.position + Vector3.up), "exposed spawn " + thief.name);
         foreach (var direction in new[] { Vector3.left, Vector3.right, Vector3.forward, Vector3.back })
         {
@@ -104,7 +104,7 @@ public static class ExpandedCityCheck
                 "keypad exposed to north approach");
 
         int free = 0, west = 0, east = 0, both = 0, exposed = 0;
-        var spawn = arena.policeSpawn.position + Vector3.up * 1.45f;
+        var spawn = arena.policeSpawns[0].position + Vector3.up * 1.45f;
         for (float x = -59.875f; x < 60; x += .25f)
         for (float z = -59.875f; z < 60; z += .25f)
         {
@@ -135,7 +135,7 @@ public static class ExpandedCityCheck
         }
         try
         {
-            var police = arena.policeSpawn.position;
+            var police = arena.policeSpawns[0].position;
             if (open)
             {
                 foreach (var floor in arena.GetComponentsInChildren<StepSurface>().Where(f => f.roomHeight > 0))
