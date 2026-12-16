@@ -8,6 +8,7 @@ out=Path('results')
 out.mkdir(exist_ok=True)
 matches=[]; peers=[]; events=[]; sections=[]; logs=[]; frames=[]; fps=[]; traces=[]
 stalls=[]
+completed_escort={}
 
 def find_stalls(name,track,duration):
     # Flag local oscillation as well as idling. Keep interaction and chase samples.
@@ -128,6 +129,12 @@ for folder in sys.argv[1:]:
         deposits.append(duration)
         events.append([name,duration,last[0],'jailAtEnd','',''])
     assert len(deposits)-releases==jail
+    # Time can expire in transit. Keep every carrying sample in matches.csv
+    # but exclude that last partial trip from the mean per completed delivery.
+    completed_escort[name]=round(escort,2)
+    if result=='TimeExpired' and len(deposits)<len(caught):
+        assert len(caught)==len(deposits)+1 and any(e[2]=='D' for e in prev.values())
+        completed_escort[name]=round(max(0,escort-(duration-caught[-1])),2)
     find_stalls(name,track,duration)
     assert result!='AllThievesCaughtOrLeft' or (jail==3 and arrests-releases==3)
     first=round(captures[0],2) if captures else ''
@@ -187,7 +194,8 @@ for scenario in ['rescue','survival','cover']:
         balance.append([scenario,city,len(subset),sum(r['outcome']=='AllThievesCaughtOrLeft' for r in subset),
                         mid('seconds'),mid('firstSeen'),mid('firstArrest'),count('arrests'),
                         count('opened'),count('rescueStarts'),count('released'),mid('visiblePct'),
-                        round(total('carryingSeconds')/count('deposits'),2) if count('deposits') else ''])
+                        round(sum(completed_escort[r['id']] for r in subset)/count('deposits'),2)
+                        if count('deposits') else ''])
         names={r['id'] for r in subset if r['mode']=='render'}
         for window in ['full','first30']:
             values=[float(ms) for name,t,ms in frames if name in names and (window=='full' or float(t)<30)]
