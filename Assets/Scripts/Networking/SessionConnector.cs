@@ -76,7 +76,11 @@ namespace CatchMe
             if (host) seats.Add(NetworkManager.ServerClientId);
             manager.NetworkConfig.ConnectionData = new byte[] { ProtocolVersion };
             var transport = manager.GetComponent<UnityTransport>();
+#if CLASSIC_ROOM_QA
+            transport.SetConnectionData(ip.ToString(), transport.ConnectionData.Port, "127.0.0.1");
+#else
             transport.SetConnectionData(ip.ToString(), transport.ConnectionData.Port, "0.0.0.0");
+#endif
             Notice = host ? "Opening room..." : "Connecting...";
             if (!(host ? manager.StartHost() : manager.StartClient())) Notice = "Could not start transport.";
         }

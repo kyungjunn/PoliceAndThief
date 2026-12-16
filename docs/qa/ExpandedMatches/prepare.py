@@ -9,8 +9,6 @@ def patch(name,old,new):
     assert s.count(old)==1
     p.write_text(s.replace(old,new))
 patch('Networking/SessionConnector.cs','transport.ConnectionData.Port, "0.0.0.0"','transport.ConnectionData.Port, "127.0.0.1"')
-# The same client renders the police camera on both maps. Change only the initial draw.
-patch('Gameplay/RoundController.cs','players[Random.Range(0, players.Length)]','players.Single(p => p.OwnerClientId == 0)')
 patch('Player/ThirdPersonControls.cs','NetworkManager.NetworkTickSystem.Tick += SendInput;', 'controls.Disable();')
 patch('Player/ThirdPersonControls.cs','if (engaged != InRound)','if (BalanceBot.Automatic) { yaw = BalanceBot.Look; return; }\n            if (engaged != InRound)')
 build=(replay/'BalanceBuild.cs').read_text()
@@ -62,6 +60,7 @@ section('    bool Tuning=>', '    float yaw,', '''    double previousReady;
 ''')
 section('        Application.targetFrameRate=50;', '        s.manager.GetComponent', '''        expanded=args[i+6]=="expanded_city";
         string map=args[i+6];
+        int players=int.Parse(args[i+7]), police=int.Parse(args[i+8]);
         QualitySettings.vSyncCount=0;
         Application.targetFrameRate=host&&!Application.isBatchMode?-1:60;
         if(host)UnityEngine.Rendering.RenderPipelineManager.endCameraRendering+=Rendered;
@@ -71,7 +70,23 @@ section('        Application.targetFrameRate=50;', '        s.manager.GetCompone
         var data=Resources.Load<NavMeshData>("BotWalk_"+(expanded?"ExpandedCity_Test":"Classic_Blockout"));
         NavMesh.AddNavMeshData(data,offset,Quaternion.identity);
 ''')
-bot=bot.replace('if(host&&r.CanStart(0,rt))','if(host&&r.SelectedMapId.Value.ToString()!=map)r.SelectMapRpc(map);\n                else if(host&&r.CanStart(0,rt))')
+bot=bot.replace('if(host&&r.CanStart(0,rt))', """if(host&&rt.Length==players&&(r.SelectedMapId!=map||r.PoliceCount!=police))
+                    r.ApplyRoomSettingsRpc(map,police,r.LobbyRevision.Value);
+                else if(host&&rt.Length==players&&r.CanStart(0,rt))""")
+bot=bot.replace("team.Single(x=>x.Police.Value)", "me.Police.Value?me:team.First(x=>x.Police.Value)")
+bot=bot.replace("x!=cop", "!x.Police.Value").replace("p==cop?", "p.Police.Value?")
+bot=bot.replace("p!=cop&&See(cop,p)", "!p.Police.Value&&team.Any(c=>c.Police.Value&&See(c,p))")
+bot=bot.replace("double previousReady;", "readonly System.Collections.Generic.Dictionary<ulong,double> attempts=new();")
+section("        if(host && cop.SkillReady", "        Sample(t);", """        if(!me.Police.Value)cop=team.Where(p=>p.Police.Value).OrderBy(p=>D(Here,Pos(p))).First();
+        if(host)foreach(var officer in team.Where(p=>p.Police.Value)){
+            attempts.TryGetValue(officer.OwnerClientId,out var previous);
+            if(officer.SkillReady.Value<=previous)continue;
+            attempts[officer.OwnerClientId]=officer.SkillReady.Value;
+            log.WriteLine($"ATTEMPT,{round},{t:F3},{officer.SkillReady.Value:F3},{officer.Arrests.Value},{officer.OwnerClientId}");
+        }
+""")
+bot=bot.replace('log.WriteLine($"ENERGY,', 'foreach(var officer in team.Where(p=>p.Police.Value))log.WriteLine($"ENERGY,').replace('cop.Stamina.Value','officer.Stamina.Value').replace('cop.Gait.Value','officer.Gait.Value').replace('cop.IsCarrying}', 'officer.IsCarrying},{officer.OwnerClientId}')
+bot=bot.replace('{r.TotalRescues.Value}', '{r.TotalRescues.Value},{r.TotalDeposits.Value}')
 section('            // Keep the original', '            progress=0;', '''            windows=arena.Targets.OfType<NetworkWindow>().ToArray();
             chase=FindFirstObjectByType<InGame>().chaseCamera;
             route=variant%4;
@@ -82,7 +97,7 @@ section('            // Keep the original', '            progress=0;', '''      
                 ?new[]{P(-33,10),P(-47,20),P(-12,40),P(37,34),P(47,-20),P(34,-1),P(0,-22),P(-35,-28)}
                 :new[]{P(-26,-5),P(-25,10),P(0,29),P(25,26),P(25,16),P(21,2),P(0,-12),P(-30,-18)};
 ''')
-section('            log.WriteLine($"START', '            active=true;', '''            log.WriteLine($"START,{round},{cop.OwnerClientId},{arena.gameObject.scene.name},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.thiefSpeed},{r.config.sprintSpeed},{r.config.arrestCooldown},{Time.timeScale}");
+section('            log.WriteLine($"START', '            active=true;', '''            log.WriteLine($"START,{round},{string.Join("-",team.Where(p=>p.Police.Value).Select(p=>p.OwnerClientId))},{arena.gameObject.scene.name},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.thiefSpeed},{r.config.sprintSpeed},{r.config.arrestCooldown},{Time.timeScale},{players},{police},{string.Join("-",team.Where(p=>!p.Police.Value).Select(p=>p.OwnerClientId))}");
 ''')
 bot=bot.replace('active=false;\n            yield return new WaitForSeconds(.15f);','active=false;\n            var duration=T;\n            FlushFrames(args[i+5]);\n            yield return new WaitForSeconds(.2f);').replace('{T-.15f:F2}','{duration:F3}')
 section('        var bits=market','        foreach(var p in team)', '''        var bits=doors.Count(d=>d.State.Value==NetworkDoor.DoorState.Open);
