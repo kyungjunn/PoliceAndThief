@@ -1,0 +1,7 @@
+strategy,map,matches,policeWins,medianDuration,medianFirstSeen,medianFirstArrest,arrests,gateOpens,rescueStarts,released,medianVisiblePct,escortPerDeposit
+rescue,C,4,4,90.23,7.17,11.67,16,6,8,4,39.69,5.83
+rescue,E,4,4,125.52,0.57,27.48,18,10,16,6,41.42,7.28
+survival,C,2,2,82.86,17.98,22.38,6,2,0,0,24.82,5.36
+survival,E,2,2,141.81,0.57,18.32,8,2,2,2,54.4,9.77
+cover,C,1,1,121.44,3.37,6.4,3,0,0,0,34.23,8.09
+cover,E,1,0,300.0,0.57,18.67,1,0,0,0,4.22,11.0
