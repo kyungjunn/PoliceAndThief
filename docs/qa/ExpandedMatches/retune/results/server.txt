@@ -1,0 +1,295 @@
+C0 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=22.23
+C0 [Classic] round=1 gate=Opening until=26.03
+C0 [Classic] round=1 gate=Open until=51.07
+C0 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=38.17
+C0 [Classic] round=1 hold_cancel slot=1 player=3 reason=input/state
+C0 [Classic] round=1 gate=Closing until=51.87
+C0 [Classic] round=1 gate=Resetting until=56.90
+C0 [Classic] round=1 unrescued=2 wait=32.07
+C0 [Classic] round=1 unrescued=1 wait=17.97
+C0 [Classic] round=1 unrescued=3 wait=0.00
+C1 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=57.37
+C1 [Classic] round=1 gate=Opening until=61.17
+C1 [Classic] round=1 gate=Open until=86.20
+C1 [Classic] round=1 unrescued=2 wait=22.40
+C1 [Classic] round=1 unrescued=3 wait=6.70
+C1 [Classic] round=1 unrescued=1 wait=0.00
+C2 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=44.17
+C2 [Classic] round=1 gate=Opening until=47.97
+C2 [Classic] round=1 gate=Open until=73.00
+C2 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=58.47
+C2 [Classic] round=1 hold_cancel slot=1 player=2 reason=input/state
+C2 [Classic] round=1 unrescued=1 wait=37.57
+C2 [Classic] round=1 unrescued=3 wait=17.63
+C2 [Classic] round=1 unrescued=2 wait=0.00
+C3 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=31.43
+C3 [Classic] round=1 gate=Opening until=35.27
+C3 [Classic] round=1 gate=Open until=60.30
+C3 [Classic] round=1 hold_start gate=Open slot=1 player=1 at=45.93
+C3 [Classic] round=1 release=2 at=48.43 wait=24.93
+C3 [Classic] round=1 gate=Closing until=50.47
+C3 [Classic] round=1 gate=Resetting until=55.50
+C3 [Classic] round=1 gate=Locked until=0.00
+C3 [Classic] round=1 hold_start gate=Locked slot=0 player=2 at=63.47
+C3 [Classic] round=1 gate=Opening until=67.27
+C3 [Classic] round=1 gate=Open until=92.30
+C3 [Classic] round=1 recapture=2 after=30.47
+C3 [Classic] round=1 hold_start gate=Open slot=0 player=3 at=86.40
+C3 [Classic] round=1 hold_cancel slot=0 player=3 reason=input/state
+C3 [Classic] round=1 gate=Closing until=93.10
+C3 [Classic] round=1 gate=Resetting until=98.13
+C3 [Classic] round=1 gate=Locked until=0.00
+C3 [Classic] round=1 unrescued=1 wait=42.10
+C3 [Classic] round=1 unrescued=2 wait=15.67
+C3 [Classic] round=1 unrescued=3 wait=0.00
+E0 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=80.10
+E0 [Classic] round=1 gate=Opening until=83.90
+E0 [Classic] round=1 gate=Open until=108.93
+E0 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=90.83
+E0 [Classic] round=1 release=3 at=93.33 wait=17.37
+E0 [Classic] round=1 gate=Closing until=95.37
+E0 [Classic] round=1 gate=Resetting until=100.40
+E0 [Classic] round=1 gate=Locked until=0.00
+E0 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=109.40
+E0 [Classic] round=1 gate=Opening until=113.20
+E0 [Classic] round=1 gate=Open until=138.23
+E0 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=119.50
+E0 [Classic] round=1 hold_cancel slot=1 player=3 reason=input/state
+E0 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=121.97
+E0 [Classic] round=1 hold_cancel slot=1 player=2 reason=input/state
+E0 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=130.70
+E0 [Classic] round=1 release=1 at=133.20 wait=27.60
+E0 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=135.20
+E0 [Classic] round=1 hold_cancel slot=1 player=3 reason=input/state
+E0 [Classic] round=1 gate=Closing until=139.07
+E0 [Classic] round=1 gate=Resetting until=144.10
+E0 [Classic] round=1 recapture=1 after=8.47
+E0 [Classic] round=1 gate=Locked until=0.00
+E0 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=153.97
+E0 [Classic] round=1 gate=Opening until=157.77
+E0 [Classic] round=1 gate=Open until=182.80
+E0 [Classic] round=1 hold_start gate=Open slot=0 player=3 at=164.33
+E0 [Classic] round=1 hold_cancel slot=0 player=3 reason=input/state
+E0 [Classic] round=1 recapture=3 after=79.43
+E0 [Classic] round=1 unrescued=2 wait=47.43
+E0 [Classic] round=1 unrescued=1 wait=26.73
+E0 [Classic] round=1 unrescued=3 wait=0.00
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=47.53
+E1 [Classic] round=1 gate=Opening until=51.33
+E1 [Classic] round=1 gate=Open until=76.37
+E1 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=56.70
+E1 [Classic] round=1 release=3 at=59.20 wait=15.53
+E1 [Classic] round=1 gate=Closing until=61.23
+E1 [Classic] round=1 gate=Resetting until=66.27
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 recapture=3 after=10.30
+E1 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=80.07
+E1 [Classic] round=1 gate=Opening until=83.87
+E1 [Classic] round=1 gate=Open until=108.90
+E1 [Classic] round=1 hold_start gate=Open slot=0 player=1 at=89.83
+E1 [Classic] round=1 hold_cancel slot=0 player=1 reason=input/state
+E1 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=98.40
+E1 [Classic] round=1 release=3 at=100.90 wait=23.17
+E1 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=102.93
+E1 [Classic] round=1 release=1 at=105.43 wait=7.77
+E1 [Classic] round=1 gate=Closing until=107.47
+E1 [Classic] round=1 gate=Resetting until=112.50
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 recapture=3 after=14.27
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=132.83
+E1 [Classic] round=1 gate=Opening until=136.63
+E1 [Classic] round=1 gate=Open until=161.67
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=142.50
+E1 [Classic] round=1 release=3 at=145.00 wait=18.83
+E1 [Classic] round=1 gate=Closing until=147.03
+E1 [Classic] round=1 gate=Resetting until=152.07
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=172.47
+E1 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=175.23
+E1 [Classic] round=1 gate=Opening until=176.27
+E1 [Classic] round=1 gate=Open until=201.30
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=1 at=182.33
+E1 [Classic] round=1 release=2 at=184.83 wait=19.53
+E1 [Classic] round=1 gate=Closing until=186.87
+E1 [Classic] round=1 gate=Resetting until=191.90
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 recapture=3 after=47.27
+E1 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=200.77
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=202.87
+E1 [Classic] round=1 gate=Opening until=204.57
+E1 [Classic] round=1 gate=Open until=229.60
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=211.00
+E1 [Classic] round=1 release=3 at=213.50 wait=14.20
+E1 [Classic] round=1 gate=Closing until=215.53
+E1 [Classic] round=1 gate=Resetting until=220.57
+E1 [Classic] round=1 recapture=1 after=110.60
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=233.17
+E1 [Classic] round=1 gate=Opening until=236.97
+E1 [Classic] round=1 gate=Open until=262.00
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=242.83
+E1 [Classic] round=1 release=1 at=245.33 wait=20.17
+E1 [Classic] round=1 gate=Closing until=247.37
+E1 [Classic] round=1 gate=Resetting until=252.40
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 recapture=3 after=45.40
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=275.20
+E1 [Classic] round=1 gate=Opening until=279.00
+E1 [Classic] round=1 gate=Open until=304.03
+E1 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=283.23
+E1 [Classic] round=1 recapture=1 after=39.83
+E1 [Classic] round=1 release=3 at=285.73 wait=14.80
+E1 [Classic] round=1 gate=Closing until=287.77
+E1 [Classic] round=1 gate=Resetting until=292.80
+E1 [Classic] round=1 gate=Locked until=0.00
+E1 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=297.87
+E1 [Classic] round=1 gate=Opening until=301.67
+E1 [Classic] round=1 gate=Open until=326.70
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=307.67
+E1 [Classic] round=1 hold_cancel slot=1 player=3 reason=input/state
+E1 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=308.67
+E1 [Classic] round=1 hold_cancel slot=1 player=2 reason=input/state
+E1 [Classic] round=1 recapture=3 after=25.30
+E1 [Classic] round=1 unrescued=1 wait=18.90
+E2 [Classic] round=1 hold_start gate=Locked slot=0 player=2 at=53.60
+E2 [Classic] round=1 gate=Opening until=57.40
+E2 [Classic] round=1 gate=Open until=82.43
+E2 [Classic] round=1 hold_start gate=Open slot=1 player=1 at=62.13
+E2 [Classic] round=1 hold_cancel slot=1 player=1 reason=input/state
+E2 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=63.23
+E2 [Classic] round=1 release=3 at=65.73 wait=14.33
+E2 [Classic] round=1 gate=Closing until=67.77
+E2 [Classic] round=1 gate=Resetting until=72.80
+E2 [Classic] round=1 gate=Locked until=0.00
+E2 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=84.83
+E2 [Classic] round=1 gate=Opening until=88.63
+E2 [Classic] round=1 gate=Open until=113.67
+E2 [Classic] round=1 hold_start gate=Open slot=1 player=2 at=95.03
+E2 [Classic] round=1 release=1 at=97.53 wait=21.73
+E2 [Classic] round=1 gate=Closing until=99.57
+E2 [Classic] round=1 recapture=3 after=33.10
+E2 [Classic] round=1 gate=Resetting until=104.60
+E2 [Classic] round=1 gate=Locked until=0.00
+E2 [Classic] round=1 recapture=1 after=9.87
+E2 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=116.93
+E2 [Classic] round=1 gate=Opening until=120.73
+E2 [Classic] round=1 gate=Open until=145.77
+E2 [Classic] round=1 unrescued=3 wait=39.63
+E2 [Classic] round=1 unrescued=1 wait=24.10
+E2 [Classic] round=1 unrescued=2 wait=0.00
+E3 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=42.47
+E3 [Classic] round=1 gate=Opening until=46.27
+E3 [Classic] round=1 gate=Open until=71.30
+E3 [Classic] round=1 hold_start gate=Open slot=0 player=3 at=49.80
+E3 [Classic] round=1 hold_cancel slot=0 player=3 reason=input/state
+E3 [Classic] round=1 hold_start gate=Open slot=1 player=1 at=52.33
+E3 [Classic] round=1 hold_cancel slot=1 player=1 reason=input/state
+E3 [Classic] round=1 gate=Closing until=72.10
+E3 [Classic] round=1 gate=Resetting until=77.13
+E3 [Classic] round=1 gate=Locked until=0.00
+E3 [Classic] round=1 unrescued=2 wait=41.03
+E3 [Classic] round=1 unrescued=1 wait=15.13
+E3 [Classic] round=1 unrescued=3 wait=0.00
+CS1 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=53.33
+CS1 [Classic] round=1 hold_cancel slot=0 player=3 reason=input/state
+CS1 [Classic] round=1 unrescued=1 wait=102.97
+CS1 [Classic] round=1 unrescued=2 wait=84.07
+CS1 [Classic] round=1 unrescued=3 wait=0.00
+CS2 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=46.07
+CS2 [Classic] round=1 hold_cancel slot=0 player=3 reason=input/state
+CS2 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=50.67
+CS2 [Classic] round=1 gate=Opening until=54.47
+CS2 [Classic] round=1 gate=Open until=79.50
+CS2 [Classic] round=1 gate=Closing until=80.30
+CS2 [Classic] round=1 gate=Resetting until=85.33
+CS2 [Classic] round=1 gate=Locked until=0.00
+CS2 [Classic] round=1 unrescued=1 wait=70.10
+CS2 [Classic] round=1 unrescued=3 wait=42.57
+CS2 [Classic] round=1 unrescued=2 wait=0.00
+ES1 [Classic] round=1 hold_start gate=Locked slot=0 player=2 at=55.97
+ES1 [Classic] round=1 gate=Opening until=59.77
+ES1 [Classic] round=1 gate=Open until=84.80
+ES1 [Classic] round=1 hold_start gate=Open slot=0 player=2 at=66.03
+ES1 [Classic] round=1 release=3 at=68.53 wait=15.77
+ES1 [Classic] round=1 gate=Closing until=70.57
+ES1 [Classic] round=1 gate=Resetting until=75.60
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=88.17
+ES1 [Classic] round=1 gate=Opening until=91.97
+ES1 [Classic] round=1 gate=Open until=117.00
+ES1 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=98.53
+ES1 [Classic] round=1 release=1 at=101.03 wait=19.10
+ES1 [Classic] round=1 gate=Closing until=103.07
+ES1 [Classic] round=1 gate=Resetting until=108.10
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 recapture=1 after=8.77
+ES1 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=122.63
+ES1 [Classic] round=1 gate=Opening until=126.43
+ES1 [Classic] round=1 gate=Open until=151.47
+ES1 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=132.50
+ES1 [Classic] round=1 release=1 at=135.00 wait=17.37
+ES1 [Classic] round=1 gate=Closing until=137.03
+ES1 [Classic] round=1 gate=Resetting until=142.07
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 recapture=1 after=31.60
+ES1 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=176.20
+ES1 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=176.87
+ES1 [Classic] round=1 gate=Opening until=180.00
+ES1 [Classic] round=1 gate=Open until=205.03
+ES1 [Classic] round=1 hold_start gate=Open slot=0 player=3 at=186.20
+ES1 [Classic] round=1 release=1 at=188.70 wait=15.30
+ES1 [Classic] round=1 gate=Closing until=190.73
+ES1 [Classic] round=1 gate=Resetting until=195.77
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=203.57
+ES1 [Classic] round=1 gate=Opening until=207.37
+ES1 [Classic] round=1 gate=Open until=232.40
+ES1 [Classic] round=1 hold_start gate=Open slot=0 player=1 at=213.73
+ES1 [Classic] round=1 release=2 at=216.23 wait=15.80
+ES1 [Classic] round=1 gate=Closing until=218.27
+ES1 [Classic] round=1 gate=Resetting until=223.30
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 recapture=1 after=36.07
+ES1 [Classic] round=1 hold_start gate=Locked slot=1 player=2 at=235.17
+ES1 [Classic] round=1 gate=Opening until=238.97
+ES1 [Classic] round=1 gate=Open until=264.00
+ES1 [Classic] round=1 recapture=2 after=26.33
+ES1 [Classic] round=1 gate=Closing until=264.80
+ES1 [Classic] round=1 gate=Resetting until=269.83
+ES1 [Classic] round=1 gate=Locked until=0.00
+ES1 [Classic] round=1 unrescued=1 wait=78.10
+ES1 [Classic] round=1 unrescued=2 wait=61.67
+ES2 [Classic] round=1 hold_start gate=Locked slot=0 player=1 at=73.47
+ES2 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=73.53
+ES2 [Classic] round=1 gate=Opening until=77.27
+ES2 [Classic] round=1 gate=Open until=102.30
+ES2 [Classic] round=1 hold_start gate=Open slot=1 player=3 at=83.37
+ES2 [Classic] round=1 release=2 at=85.87 wait=18.43
+ES2 [Classic] round=1 gate=Closing until=87.90
+ES2 [Classic] round=1 gate=Resetting until=92.93
+ES2 [Classic] round=1 gate=Locked until=0.00
+ES2 [Classic] round=1 recapture=2 after=9.13
+ES2 [Classic] round=1 hold_start gate=Locked slot=0 player=3 at=103.03
+ES2 [Classic] round=1 hold_start gate=Locked slot=1 player=1 at=104.87
+ES2 [Classic] round=1 gate=Opening until=106.83
+ES2 [Classic] round=1 gate=Open until=131.87
+ES2 [Classic] round=1 hold_start gate=Open slot=0 player=3 at=112.67
+ES2 [Classic] round=1 release=2 at=115.17 wait=13.97
+ES2 [Classic] round=1 gate=Closing until=117.20
+ES2 [Classic] round=1 gate=Resetting until=122.23
+ES2 [Classic] round=1 gate=Locked until=0.00
+ES2 [Classic] round=1 hold_start gate=Locked slot=1 player=3 at=134.67
+ES2 [Classic] round=1 gate=Opening until=138.47
+ES2 [Classic] round=1 gate=Open until=163.50
+ES2 [Classic] round=1 gate=Closing until=164.30
+ES2 [Classic] round=1 gate=Resetting until=169.33
+ES2 [Classic] round=1 gate=Locked until=0.00
+ES2 [Classic] round=1 recapture=2 after=94.53
+ES2 [Classic] round=1 unrescued=1 wait=88.87
+ES2 [Classic] round=1 unrescued=3 wait=57.97
+ES2 [Classic] round=1 unrescued=2 wait=0.00
+CH0 [Classic] round=1 unrescued=2 wait=132.37
+CH0 [Classic] round=1 unrescued=1 wait=88.13
+CH0 [Classic] round=1 unrescued=3 wait=0.00
+EH0 [Classic] round=1 unrescued=1 wait=262.43
+EH0 [Classic] round=1 unrescued=2 wait=200.13

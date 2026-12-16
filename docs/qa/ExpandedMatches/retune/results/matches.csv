@@ -1,0 +1,15 @@
+id,scene,route,mode,outcome,seconds,firstSeen,firstArrest,attempts,arrests,deposits,hackStarts,opened,rescueStarts,released,carryingSeconds,visibleSeconds,searchSeconds,visiblePct,policeMeters,maxWithin1mSeconds,openDoors,slides
+C0,Classic_Blockout,0,render,AllThievesCaughtOrLeft,40.84,3.37,4.57,3,3,3,1,1,1,0,17.47,10.6,23.2,45.69,244.6,0.6,6,2
+C1,Classic_Blockout,1,render,AllThievesCaughtOrLeft,66.83,20.77,38.4,3,3,3,1,1,0,0,9.46,24.4,57.2,42.66,386.2,2.2,8,4
+C2,Classic_Blockout,2,headless,AllThievesCaughtOrLeft,57.85,10.98,17.92,3,3,3,1,1,1,0,16.08,24.63,41.59,59.22,341.8,0.61,8,3
+C3,Classic_Blockout,3,headless,AllThievesCaughtOrLeft,86.2,3.37,5.44,4,4,4,2,2,2,1,17.01,24.03,69.02,34.82,512.0,0.6,8,2
+E0,ExpandedCity_Test,0,render,AllThievesCaughtOrLeft,164.94,11.94,56.37,5,5,5,3,3,6,2,29.8,47.84,135.0,35.44,984.5,1.41,8,5
+E1,ExpandedCity_Test,1,render,TimeExpired,300.0,6.77,23.77,10,10,9,10,8,11,8,74.03,97.0,225.8,42.96,1786.6,1.8,10,11
+E2,ExpandedCity_Test,2,headless,AllThievesCaughtOrLeft,124.77,15.18,28.94,5,5,5,3,3,3,2,28.22,25.79,96.37,26.76,735.7,1.0,10,3
+E3,ExpandedCity_Test,3,headless,AllThievesCaughtOrLeft,65.17,7.97,15.72,3,3,3,1,1,2,0,19.99,21.6,45.01,47.99,387.9,0.6,7,4
+CS1,Classic_Blockout,1,headless,AllThievesCaughtOrLeft,134.63,23.77,25.05,3,3,3,1,0,0,0,23.06,34.19,111.39,30.69,736.4,3.19,8,5
+CS2,Classic_Blockout,2,headless,AllThievesCaughtOrLeft,93.5,10.97,19.45,3,3,3,2,1,0,0,19.53,36.98,73.8,50.11,558.5,0.6,8,3
+ES1,ExpandedCity_Test,1,headless,TimeExpired,300.0,6.77,20.07,7,7,7,7,6,5,5,67.13,79.89,232.7,34.33,1737.0,3.4,9,9
+ES2,ExpandedCity_Test,2,headless,AllThievesCaughtOrLeft,207.2,24.54,46.73,5,5,5,5,3,2,2,49.5,50.84,157.53,32.27,1231.7,1.81,12,7
+CH0,Classic_Blockout,0,render,AllThievesCaughtOrLeft,147.84,3.37,7.83,3,3,3,0,0,0,0,29.07,34.0,118.6,28.67,803.1,3.0,8,3
+EH0,ExpandedCity_Test,0,render,TimeExpired,300.0,14.77,22.93,2,2,2,0,0,0,0,26.39,21.61,273.44,7.9,1802.3,0.6,9,1

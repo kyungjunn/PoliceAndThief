@@ -1,0 +1,15 @@
+id,route,mode,outcomeBefore,outcomeAfter,secondsBefore,secondsAfter,firstSeenBefore,firstSeenAfter,firstArrestBefore,firstArrestAfter,arrestsBefore,arrestsAfter,releasedBefore,releasedAfter,visiblePctBefore,visiblePctAfter
+C0,0,render,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,40.7,40.84,3.37,3.37,4.57,4.57,3,3,0,0,46.55,45.69
+C1,1,render,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,133.74,66.83,20.77,20.77,38.1,38.4,4,3,1,0,32.82,42.66
+C2,2,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,138.43,57.85,10.97,10.98,17.9,17.92,6,3,3,0,52.61,59.22
+C3,3,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,46.72,86.2,3.37,3.37,5.44,5.44,3,4,0,1,32.83,34.82
+CH0,0,render,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,121.44,147.84,3.37,3.37,6.4,7.83,3,3,0,0,34.23,28.67
+CS1,1,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,94.05,134.63,24.97,23.77,25.13,25.05,3,3,0,0,11.94,30.69
+CS2,2,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,71.67,93.5,10.98,10.97,19.64,19.45,3,3,0,0,37.7,50.11
+E0,0,render,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,77.23,164.94,0.57,11.94,28.67,56.37,3,5,0,2,70.83,35.44
+E1,1,render,AllThievesCaughtOrLeft,TimeExpired,242.21,300.0,0.57,6.77,19.14,23.77,8,10,5,8,33.19,42.96
+E2,2,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,144.23,124.77,0.57,15.18,95.53,28.94,3,5,0,2,35.64,26.76
+E3,3,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,106.82,65.17,0.58,7.97,26.28,15.72,4,3,1,0,47.21,47.99
+EH0,0,render,TimeExpired,TimeExpired,300.0,300.0,0.57,14.77,18.67,22.93,1,2,0,0,4.22,7.9
+ES1,1,headless,AllThievesCaughtOrLeft,TimeExpired,196.52,300.0,0.57,6.77,16.6,20.07,5,7,2,5,40.72,34.33
+ES2,2,headless,AllThievesCaughtOrLeft,AllThievesCaughtOrLeft,87.1,207.2,0.57,24.54,20.03,46.73,3,5,0,2,68.08,32.27

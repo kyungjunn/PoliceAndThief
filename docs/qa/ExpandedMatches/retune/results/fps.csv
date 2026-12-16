@@ -1,0 +1,7 @@
+id,width,height,api,gpu,quality,vsync,target,widthPx,heightPx,occlusion,frameIntervals,elapsedSeconds,meanFPS,p95ms,p99ms,low1FPS,above16ms67,above33ms33
+C0,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,True,7240,40.822,177.35,6.428,6.836,133.07,1,0
+C1,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,True,11886,66.821,177.88,6.494,6.95,133.74,1,0
+E0,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,False,29206,164.923,177.09,6.42,6.83,133.85,2,1
+E1,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,False,53284,299.988,177.62,6.359,6.716,142.39,1,0
+CH0,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,True,27124,147.826,183.49,6.349,6.788,139.75,1,0
+EH0,1920,1080,Metal,Apple M5,PC,0,-1,1920,1080,False,55082,299.992,183.61,6.442,6.753,142.36,1,0
