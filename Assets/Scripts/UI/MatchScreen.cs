@@ -110,8 +110,8 @@ namespace CatchMe
             if (done)
             {
                 outcome.text = round.Result.Value switch { Outcome.TimeExpired => "도둑 승리 · 시간 만료", Outcome.AllThievesCaughtOrLeft => "경찰 승리 · 전원 수감 또는 이탈", _ => "무효 경기 · 경찰 이탈" };
-                totals.text = $"팀 체포 {round.TotalArrests.Value} · 구출 {round.TotalRescues.Value}";
-                personalTotals.text = $"내 체포 {p.Arrests.Value} · 구출 {p.Rescues.Value}";
+                totals.text = $"팀 체포 {round.TotalArrests.Value} · 수감 {round.TotalDeposits.Value} · 구출 {round.TotalRescues.Value}";
+                personalTotals.text = $"내 체포 {p.Arrests.Value} · 수감 {p.Deposits.Value} · 구출 {p.Rescues.Value}";
                 rematch.SetActive(p.OwnerClientId == round.RoomLeader.Value);
                 return;
             }

@@ -3,29 +3,34 @@ using UnityEngine;
 
 namespace CatchMe
 {
-    // Classic has one officer. This ordered list contains only that officer's in-transit prisoners.
     public partial class RoundController
     {
-        readonly List<ChasePlayer> escorts = new();
-        ChasePlayer carrier;
-        double nextEscapeCheck;
+        sealed class Escort
+        {
+            public ChasePlayer officer;
+            public readonly List<ChasePlayer> prisoners = new();
+            public double nextEscapeCheck;
+        }
+
+        readonly Dictionary<ulong, Escort> escorts = new();
 
         void AttachPrisoner(ChasePlayer officer, ChasePlayer prisoner, double now)
         {
-            carrier = officer;
-            escorts.Add(prisoner);
+            if (!escorts.TryGetValue(officer.OwnerClientId, out var group))
+                escorts.Add(officer.OwnerClientId, group = new Escort { officer = officer });
+            group.prisoners.Add(prisoner);
             prisoner.EscortingOfficer.Value = new Unity.Netcode.NetworkObjectReference(officer.NetworkObject);
             prisoner.Dragged.Value = true;
-            prisoner.Relocate(DragPosition(officer, escorts.Count - 1));
-            EscortChanged(now);
+            prisoner.Relocate(DragPosition(officer, group.prisoners.Count - 1));
+            EscortChanged(group, now);
         }
 
-        void EscortChanged(double now)
+        void EscortChanged(Escort group, double now)
         {
-            if (carrier && carrier.IsSpawned) carrier.EscortedCount.Value = escorts.Count;
-            if (escorts.Count < config.escapeRequiredCapturedCount) nextEscapeCheck = 0;
-            else if (nextEscapeCheck == 0) nextEscapeCheck = now + config.escapeCheckInterval;
-            if (escorts.Count == 0) carrier = null;
+            int count = group.prisoners.Count;
+            if (group.officer && group.officer.IsSpawned) group.officer.EscortedCount.Value = count;
+            if (count < config.escapeRequiredCapturedCount) group.nextEscapeCheck = 0;
+            else if (group.nextEscapeCheck == 0) group.nextEscapeCheck = now + config.escapeCheckInterval;
         }
 
         Vector3 DragPosition(ChasePlayer officer, int slot)
@@ -43,25 +48,28 @@ namespace CatchMe
             return position;
         }
 
-        void UpdateEscort(double now)
+        void UpdateEscort(ChasePlayer[] players, double now)
         {
-            if (escorts.Count == 0) return;
-            if (!carrier || !carrier.IsSpawned) { ClearEscort(); return; }
-            for (int i = 0; i < escorts.Count; i++)
+            foreach (var group in escorts.Values)
             {
-                var prisoner = escorts[i];
-                var position = DragPosition(carrier, i);
-                var facing = carrier.transform.position - position;
-                facing.y = 0;
-                prisoner.transform.SetPositionAndRotation(position,
-                    facing.sqrMagnitude > .01f ? Quaternion.LookRotation(facing) : carrier.transform.rotation);
+                var carrier = group.officer;
+                if (group.prisoners.Count == 0) continue;
+                if (!carrier || !carrier.IsSpawned) { DropGroup(group, players, false); continue; }
+                for (int i = 0; i < group.prisoners.Count; i++)
+                {
+                    var position = DragPosition(carrier, i);
+                    var facing = carrier.transform.position - position;
+                    facing.y = 0;
+                    group.prisoners[i].transform.SetPositionAndRotation(position,
+                        facing.sqrMagnitude > .01f ? Quaternion.LookRotation(facing) : carrier.transform.rotation);
+                }
+                if (group.nextEscapeCheck == 0 || now < group.nextEscapeCheck) continue;
+                group.nextEscapeCheck = now + config.escapeCheckInterval;
+                if (config.escapeProbability <= 0 ||
+                    (config.escapeProbability < 1 && Random.value >= config.escapeProbability)) continue;
+                carrier.EscapeNoticeRpc();
+                DropGroup(group, players, true);
             }
-            if (nextEscapeCheck == 0 || now < nextEscapeCheck) return;
-            nextEscapeCheck = now + config.escapeCheckInterval;
-            if (escorts.Count < config.escapeRequiredCapturedCount || config.escapeProbability <= 0 ||
-                (config.escapeProbability < 1 && Random.value >= config.escapeProbability)) return;
-            carrier.EscapeNoticeRpc();
-            ClearEscort(true);
         }
 
         static void Detach(ChasePlayer prisoner, Vector3 position)
@@ -71,35 +79,53 @@ namespace CatchMe
             prisoner.Relocate(position);
         }
 
-        void DepositPrisoner(ChasePlayer[] players, double now)
+        bool DepositPrisoner(ChasePlayer officer, ChasePlayer[] players, double now)
         {
-            var prisoner = escorts[0];
-            escorts.RemoveAt(0);
+            if (!escorts.TryGetValue(officer.OwnerClientId, out var group) || group.prisoners.Count == 0 ||
+                arena.CheckIntake(officer.transform.position, officer.Grounded, config.jailIntakeRange) != ClassicArena.IntakeStatus.Ready)
+                return false;
+            var prisoner = group.prisoners[0];
+            if (!arena.TryPrisonerPosition(players, prisoner, out var spot))
+            {
+                officer.InteriorNoticeRpc("감옥에 빈자리가 없어요. 잠시 후 다시 시도하세요.");
+                return false;
+            }
+            group.prisoners.RemoveAt(0);
             prisoner.Captured.Value = true;
-            Detach(prisoner, arena.PrisonerPosition(players, prisoner));
+            Detach(prisoner, spot);
             prisoner.JailedAt = LastDepositAt.Value = now;
             jail.Enqueue(prisoner);
-            EscortChanged(now);
+            officer.Deposits.Value++;
+            TotalDeposits.Value++;
+            EscortChanged(group, now);
+            return true;
         }
 
-        void ClearEscort(bool escaped = false)
+        void DropGroup(Escort group, ChasePlayer[] players, bool escaped)
         {
-            foreach (var prisoner in escorts)
+            foreach (var prisoner in group.prisoners)
             {
-                if (!prisoner || !prisoner.IsSpawned || !prisoner.Dragged.Value || prisoner.Captured.Value) continue;
-                Detach(prisoner, prisoner.transform.position);
+                if (!prisoner || !prisoner.IsSpawned || !prisoner.Dragged.Value) continue;
+                Detach(prisoner, arena.DropPosition(prisoner, players));
                 if (escaped) prisoner.EscapeNoticeRpc();
             }
+            group.prisoners.Clear();
+            EscortChanged(group, 0);
+        }
+
+        void ClearEscort()
+        {
+            var players = Roster();
+            foreach (var group in escorts.Values) DropGroup(group, players, false);
             escorts.Clear();
-            EscortChanged(NetworkManager.ServerTime.FixedTime);
         }
 
         void DisconnectEscort(ulong id)
         {
-            if (escorts.Count == 0) return;
-            if (!carrier || !carrier.IsSpawned || carrier.OwnerClientId == id) { ClearEscort(); return; }
-            if (escorts.RemoveAll(p => !p || !p.IsSpawned || p.OwnerClientId == id) > 0)
-                EscortChanged(NetworkManager.ServerTime.FixedTime);
+            if (escorts.Remove(id, out var leaving)) DropGroup(leaving, Roster(), false);
+            foreach (var group in escorts.Values)
+                if (group.prisoners.RemoveAll(p => !p || !p.IsSpawned || p.OwnerClientId == id) > 0)
+                    EscortChanged(group, NetworkManager.ServerTime.FixedTime);
         }
     }
 }

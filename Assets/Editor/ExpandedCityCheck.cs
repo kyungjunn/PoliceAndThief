@@ -42,7 +42,8 @@ public static class ExpandedCityCheck
     {
         Require(arena.thiefSpawns.Length == 7 && arena.terminals.Length == 2 && arena.directRescuePoints.Length == 2,
             "spawn or rescue anchors");
-        var starts = arena.thiefSpawns.Append(arena.policeSpawn).ToArray();
+        Require(arena.SpawnError(3, 7) == null, "all team starts");
+        var starts = arena.thiefSpawns.Concat(arena.policeSpawns).ToArray();
         foreach (var start in starts)
         {
             var p = start.position;

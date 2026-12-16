@@ -166,7 +166,7 @@ namespace CatchMe
             RoundId.Value++;
             mapRequested = loadComplete = loadFailed = false;
             if (NetworkManager.SceneManager.LoadScene(InGame.SceneName, LoadSceneMode.Additive) != SceneEventProgressStatus.Started)
-                ReturnToLobby();
+                AbortStart("경기 화면을 불러오지 못했어요.");
         }
 
         [Rpc(SendTo.Server, InvokePermission = RpcInvokePermission.Everyone)]

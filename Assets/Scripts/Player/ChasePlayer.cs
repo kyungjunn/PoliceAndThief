@@ -14,7 +14,7 @@ namespace CatchMe
         public NetworkVariable<double> BoostUntil = new(), SkillReady = new();
         public NetworkVariable<float> Stamina = new();
         public NetworkVariable<bool> Winded = new(readPerm: NetworkVariableReadPermission.Owner);
-        public NetworkVariable<int> Arrests = new(), Rescues = new();
+        public NetworkVariable<int> Arrests = new(), Deposits = new(), Rescues = new();
         public NetworkVariable<Motion> Pose = new();
         public NetworkVariable<RescueTerminal.Status> RescueStatus =
             new(readPerm: NetworkVariableReadPermission.Owner);
@@ -59,7 +59,7 @@ namespace CatchMe
         int lastInputTick;
         uint lastState, lastAction;
         double regenAt, slideUntil;
-        Vector3 slideDirection;
+        Vector3 slideDirection, preparationOrigin;
         byte pending;
         public const byte Jump = 1, Skill = 2, Arrest = 4, Deposit = 8;
         public bool Grounded => motor && (motor.enabled ? motor.isGrounded :
@@ -149,6 +149,7 @@ namespace CatchMe
 
         public void ResetRound(bool police, Vector3 start, RoundConfig config)
         {
+            preparationOrigin = start;
             Police.Value = police;
             Captured.Value = Dragged.Value = false;
             EscortingOfficer.Value = NoOfficer;
@@ -156,7 +157,7 @@ namespace CatchMe
             BoostUntil.Value = HelpReadyAt.Value = HelpNoticeUntil.Value = ActionEndsAt.Value = SkillReady.Value = regenAt = 0;
             Stamina.Value = config.staminaMax;
             Winded.Value = false;
-            Arrests.Value = Rescues.Value = 0;
+            Arrests.Value = Deposits.Value = Rescues.Value = 0;
             lastState = lastAction = 0;
             rescueInput = default;
             HoldInterrupted = false;
@@ -316,7 +317,7 @@ namespace CatchMe
             if (now < BoostUntil.Value) delta *= c.escapeMultiplier;
             if (!playing && Police.Value)
             {
-                var offset = transform.position + delta - arena.policeSpawn.position;
+                var offset = transform.position + delta - preparationOrigin;
                 offset.y = 0;
                 delta += Vector3.ClampMagnitude(offset, 3) - offset;
             }

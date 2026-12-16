@@ -12,12 +12,14 @@ namespace CatchMe
         public ChasePlayer policePrefab, thiefPrefab;
         public NetworkVariable<Phase> State = new();
         public NetworkVariable<bool> HasPrisoner = new();
-        public NetworkVariable<int> RoundId = new(), TotalArrests = new(), TotalRescues = new();
+        public NetworkVariable<int> RoundId = new(), TotalArrests = new(), TotalDeposits = new(), TotalRescues = new();
         public NetworkVariable<Outcome> Result = new();
         public NetworkVariable<double> Deadline = new();
         readonly Dictionary<ulong, int> policeTurns = new();
         readonly Queue<ChasePlayer> jail = new();
-        ulong lastPolice;
+        readonly HashSet<ulong> lastPolice = new(), selectedPolice = new();
+        readonly List<(ChasePlayer officer, byte action)> actions = new();
+        readonly Dictionary<ChasePlayer, (ChasePlayer officer, float distance)> arrests = new();
         bool mapRequested, loadComplete, loadFailed, unloading, unloadStarted;
         ClassicArena arena;
 
@@ -34,8 +36,10 @@ namespace CatchMe
             Result.Value = Outcome.None;
             RoundId.Value = 0;
             escorts.Clear();
-            carrier = null;
-            nextEscapeCheck = 0;
+            lastPolice.Clear();
+            selectedPolice.Clear();
+            jail.Clear();
+            TotalArrests.Value = TotalDeposits.Value = TotalRescues.Value = 0;
             HasPrisoner.Value = false;
             InitLobby();
             policeTurns.Clear();
@@ -63,9 +67,9 @@ namespace CatchMe
 
         void Loaded(string name, LoadSceneMode mode, List<ulong> complete, List<ulong> timedOut)
         {
-            if (name != ArenaName && name != InGame.SceneName) return;
+            if (unloading || State.Value != Phase.Loading || name != (mapRequested ? ArenaName : InGame.SceneName)) return;
             loadComplete = true;
-            loadFailed |= timedOut.Count != 0 || !starters.SetEquals(complete);
+            loadFailed |= timedOut.Count != 0 || complete.Count != starters.Count || !starters.SetEquals(complete);
         }
 
         void Disconnected(ulong id)
@@ -76,8 +80,8 @@ namespace CatchMe
             if (arena)
                 foreach (var target in arena.Targets)
                     if (target is NoiseBeacon beacon && beacon.IsSpawned) beacon.Disconnected(id);
-            if (State.Value == Phase.Loading) loadFailed = true;
-            if (State.Value == Phase.Preparing) ReturnToLobby();
+            if (starters.Contains(id) && State.Value is Phase.Loading or Phase.Preparing)
+                loadFailed = true;
         }
 
         void Tick()
@@ -101,25 +105,30 @@ namespace CatchMe
                         break;
                     }
                     if (!loadComplete) break;
-                    if (loadFailed || !starters.SetEquals(players.Select(p => p.OwnerClientId))) { ReturnToLobby(); break; }
+                    if (!StartIntact(players)) { AbortStart("입장 인원이 변경됐거나 로딩 시간이 초과됐어요."); break; }
                     if (!mapRequested)
                     {
                         loadComplete = false;
                         mapRequested = true;
                         var game = FindFirstObjectByType<InGame>();
                         if (!game || game.LoadMap(NetworkManager, Map(ResolvedMapId.Value.ToString())) != SceneEventProgressStatus.Started)
-                            ReturnToLobby();
+                            AbortStart("맵을 불러오지 못했어요.");
                         break;
                     }
                     Prepare(players, now);
                     break;
                 case Phase.Preparing:
-                    if (!starters.SetEquals(players.Select(p => p.OwnerClientId))) { ReturnToLobby(); break; }
+                    if (!StartIntact(players)) { AbortStart("준비 중 참가자가 나갔어요."); break; }
                     if (now >= Deadline.Value)
                     {
                         State.Value = Phase.Playing;
                         Deadline.Value = now + config.matchSeconds;
-                        policeTurns[lastPolice]++;
+                        lastPolice.Clear();
+                        foreach (var id in selectedPolice)
+                        {
+                            policeTurns[id]++;
+                            lastPolice.Add(id);
+                        }
                     }
                     Simulate(players, now);
                     break;
@@ -132,30 +141,40 @@ namespace CatchMe
             }
         }
 
+        bool StartIntact(ChasePlayer[] players) => !loadFailed && players.Length == starters.Count &&
+            starters.SetEquals(NetworkManager.ConnectedClientsIds) && starters.SetEquals(players.Select(p => p.OwnerClientId));
+
+        void AbortStart(string reason)
+        {
+            NoticeRpc(reason);
+            ReturnToLobby();
+        }
+
         void Prepare(ChasePlayer[] players, double now)
         {
             arena = FindFirstObjectByType<ClassicArena>();
-            if (!arena || !arena.policeSpawn || arena.thiefSpawns.Length < players.Length - 1) { ReturnToLobby(); return; }
+            string error = arena ? arena.SpawnError(startingPolice, players.Length - startingPolice) : "맵 정보를 찾지 못했어요.";
+            if (error != null) { AbortStart(error); return; }
             arena.PrepareRoutes();
             ResetInteractions();
             hacking = arena.terminals.Select(_ => new RescueTerminal.Hold()).ToArray();
             ResetSecurity();
             foreach (var p in players) policeTurns.TryAdd(p.OwnerClientId, 0);
-            var police = policeTurns.Values.All(n => n == 0) ? players[Random.Range(0, players.Length)] :
-                players.OrderBy(p => policeTurns[p.OwnerClientId]).ThenBy(p => p.OwnerClientId <= lastPolice).First();
-            lastPolice = police.OwnerClientId;
-            int thief = 0;
+            selectedPolice.Clear();
+            selectedPolice.UnionWith(starters.OrderBy(id => policeTurns[id]).ThenBy(id => lastPolice.Contains(id))
+                .ThenBy(_ => Random.value).Take(startingPolice));
+            int thief = 0, officer = 0;
             foreach (var p in players)
             {
-                bool isPolice = p == police;
-                var start = isPolice ? arena.policeSpawn.position : arena.thiefSpawns[thief++].position;
+                bool isPolice = selectedPolice.Contains(p.OwnerClientId);
+                var start = isPolice ? arena.policeSpawns[officer++].position : arena.thiefSpawns[thief++].position;
                 var avatar = ReplacePlayer(p, isPolice ? policePrefab : thiefPrefab, start);
                 avatar.ResetRound(isPolice, start, config);
             }
             jail.Clear();
             HasPrisoner.Value = false;
             Result.Value = Outcome.None;
-            TotalArrests.Value = TotalRescues.Value = 0;
+            TotalArrests.Value = TotalDeposits.Value = TotalRescues.Value = 0;
             Deadline.Value = now + config.preparationSeconds;
             State.Value = Phase.Preparing;
         }
@@ -180,30 +199,38 @@ namespace CatchMe
                 foreach (var target in arena.Targets) target.Advance(players, now);
                 Physics.SyncTransforms();
             }
-            ChasePlayer officer = null;
-            byte action = 0;
+            actions.Clear();
             foreach (var player in players)
             {
                 byte requested = player.Step(now, 1f / NetworkManager.NetworkConfig.TickRate, config, arena, playing);
-                if (requested == 0) continue;
-                officer = player;
-                action = requested;
+                if (requested != 0) actions.Add((player, requested));
             }
             if (!playing) return;
             Physics.SyncTransforms();
-            if (officer && officer == carrier && (action & ChasePlayer.Deposit) != 0 &&
-                arena.CheckIntake(carrier.transform.position, carrier.Grounded, config.jailIntakeRange) == ClassicArena.IntakeStatus.Ready)
-                DepositPrisoner(players, now);
-            else if (officer && (action & ChasePlayer.Arrest) != 0)
-                TryArrest(officer, players, now);
-            UpdateEscort(now);
+            ResolvePoliceActions(players, now);
+            UpdateEscort(players, now);
             UpdateRescue(players, now);
             ResolveInteractions(players, now);
             Physics.SyncTransforms();
             if (players.All(p => p.Police.Value || p.Captured.Value)) Finish(Outcome.AllThievesCaughtOrLeft);
         }
 
-        void TryArrest(ChasePlayer officer, ChasePlayer[] players, double now)
+        // Roster is ordered by owner ID. Reserve cells in that order and defer all
+        // attachments until every arrest has chosen its target from the same snapshot.
+        void ResolvePoliceActions(ChasePlayer[] players, double now)
+        {
+            arrests.Clear();
+            foreach (var (officer, action) in actions)
+            {
+                if ((action & ChasePlayer.Deposit) != 0 && DepositPrisoner(officer, players, now)) continue;
+                if ((action & ChasePlayer.Arrest) != 0) RequestArrest(officer, players, now);
+            }
+            foreach (var entry in arrests) Arrest(entry.Value.officer, entry.Key, now);
+            arrests.Clear();
+            actions.Clear();
+        }
+
+        void RequestArrest(ChasePlayer officer, ChasePlayer[] players, double now)
         {
             officer.SkillReady.Value = now + config.arrestCooldown;
             float closest = float.PositiveInfinity;
@@ -221,6 +248,13 @@ namespace CatchMe
                 target = p;
             }
             if (!target) return;
+            if (!arrests.TryGetValue(target, out var best) || closest < best.distance ||
+                (closest == best.distance && officer.OwnerClientId < best.officer.OwnerClientId))
+                arrests[target] = (officer, closest);
+        }
+
+        void Arrest(ChasePlayer officer, ChasePlayer target, double now)
+        {
             if (target.BoostUntil.Value > 0)
                 Debug.Log($"[Classic] round={RoundId.Value} recapture={target.OwnerClientId} after={now-target.BoostUntil.Value+config.boostSeconds:F2}");
             target.BoostUntil.Value = 0;
@@ -238,6 +272,7 @@ namespace CatchMe
             foreach (var p in jail)
                 if (p && p.IsSpawned && p.Captured.Value)
                     Debug.Log($"[Classic] round={RoundId.Value} unrescued={p.OwnerClientId} wait={NetworkManager.ServerTime.FixedTime-p.JailedAt:F2}");
+            jail.Clear();
             Result.Value = outcome;
             State.Value = Phase.Finished;
             HasPrisoner.Value = false;
@@ -252,6 +287,10 @@ namespace CatchMe
         {
             if (!IsServer || unloading) return;
             ResetInteractions();
+            ClearEscort();
+            jail.Clear();
+            ResetSecurity();
+            HasPrisoner.Value = false;
             var previous = State.Value;
             unloading = true;
             unloadStarted = false;
@@ -282,6 +321,13 @@ namespace CatchMe
         {
             unloading = unloadStarted = false;
             starters.Clear();
+            selectedPolice.Clear();
+            arena = null;
+            hacking = System.Array.Empty<RescueTerminal.Hold>();
+            Result.Value = Outcome.None;
+            TotalArrests.Value = TotalDeposits.Value = TotalRescues.Value = 0;
+            Deadline.Value = 0;
+            LobbyRevision.Value++;
             RecheckRoom(true);
             ResolvedMapId.Value = default;
             State.Value = Phase.Waiting;

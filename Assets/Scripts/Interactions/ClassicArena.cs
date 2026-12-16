@@ -19,7 +19,38 @@ namespace CatchMe
             return Mathf.Abs(p.x) < 5 && Mathf.Abs(p.z) < 4 && p.y >= -.1f && p.y < 3.3f;
         }
         public Transform policeSpawn, jail, jailIntake, fallbackExit;
-        public Transform[] thiefSpawns, exits, terminals;
+        public Transform[] policeSpawns, thiefSpawns, exits, terminals;
+
+        public string SpawnError(int police, int thieves)
+        {
+            if (policeSpawns == null || policeSpawns.Length < police ||
+                thiefSpawns == null || thiefSpawns.Length < thieves)
+                return "팀 시작 위치가 부족해요.";
+            if (!jail || !jailIntake || !Station || !fallbackExit || exits == null || exits.Length == 0 ||
+                terminals == null || terminals.Length == 0 || directRescuePoints == null || directRescuePoints.Length == 0 ||
+                System.Array.Exists(terminals, t => !t) || System.Array.Exists(directRescuePoints, t => !t) ||
+                System.Array.Exists(exits, t => !t)) return "감옥 또는 구출 지점이 누락됐어요.";
+            Physics.SyncTransforms();
+            var points = new Vector3[police + thieves];
+            for (int i = 0; i < points.Length; i++)
+            {
+                var marker = i < police ? policeSpawns[i] : thiefSpawns[i - police];
+                if (!marker) return "시작 위치가 누락됐어요.";
+                var at = points[i] = marker.position;
+                if (!ClearCapsule(at, System.Array.Empty<ChasePlayer>()) ||
+                    !Physics.Raycast(at + Vector3.up * .3f, Vector3.down, .6f, 1, QueryTriggerInteraction.Ignore))
+                    return $"시작 위치가 막혀 있어요 ({marker.name}).";
+                for (int j = 0; j < i; j++)
+                {
+                    if ((at - points[j]).sqrMagnitude < 1) return "시작 위치가 겹쳐요.";
+                    if (j >= police || i < police) continue;
+                    var eye = points[j] + Vector3.up * 1.45f;
+                    if (Visible(eye, at + Vector3.up) || Visible(eye, at + Vector3.up * 1.45f))
+                        return $"경찰에게 시작 위치가 노출돼요 ({marker.name}).";
+                }
+            }
+            return null;
+        }
         [Tooltip("Left and right approach markers outside the common station.")]
         public Transform[] directRescuePoints;
 
@@ -55,22 +86,39 @@ namespace CatchMe
 
         static bool ClearCapsule(Vector3 position, ChasePlayer[] players, ChasePlayer ignore = null)
         {
-            if (Physics.CheckCapsule(position + Vector3.up * .39f, position + Vector3.up * 1.43f,
-                .34f, 1, QueryTriggerInteraction.Ignore)) return false;
+            if (Physics.CheckCapsule(position + Vector3.up * .39f, position + Vector3.up * 1.45f,
+                .35f, 1, QueryTriggerInteraction.Ignore)) return false;
             foreach (var p in players)
                 if (p != ignore && (p.transform.position - position).sqrMagnitude < 1f) return false;
             return true;
         }
 
-        public Vector3 PrisonerPosition(ChasePlayer[] players, ChasePlayer prisoner)
+        public bool TryPrisonerPosition(ChasePlayer[] players, ChasePlayer prisoner, out Vector3 spot)
         {
             for (int row = 0; row < 3; row++)
-                for (int column = -1; column <= 1; column++)
+                for (int column = -2; column <= 2; column++)
                 {
-                    var spot = jail.TransformPoint(new Vector3(column * 1.3f, 0, 1.25f - row * 1.15f));
-                    if (ClearCapsule(spot, players, prisoner)) return spot;
+                    spot = jail.TransformPoint(new Vector3(column * 1.1f, 0, 1.25f - row * 1.15f));
+                    if (ClearCapsule(spot, players, prisoner)) return true;
                 }
-            return jail.position;
+            spot = default;
+            return false;
+        }
+
+        public Vector3 DropPosition(ChasePlayer prisoner, ChasePlayer[] players)
+        {
+            var origin = prisoner.transform.position;
+            for (int ring = 0; ring <= 5; ring++)
+                for (int i = 0; i < (ring == 0 ? 1 : 12); i++)
+                {
+                    var point = origin + Quaternion.Euler(0, i * 30, 0) * Vector3.forward * ring;
+                    if (!Physics.Raycast(point + Vector3.up * .5f, Vector3.down, out var hit, 2.5f, 1,
+                        QueryTriggerInteraction.Ignore)) continue;
+                    point = hit.point + Vector3.up * .06f;
+                    if (ClearCapsule(point, players, prisoner) && Visible(origin + Vector3.up, point + Vector3.up))
+                        return point;
+                }
+            return ReleasePosition(players);
         }
 
         [Tooltip("Skip InGame's shared occlusion bake when this arena was not included in it.")]
@@ -111,8 +159,12 @@ namespace CatchMe
                 if (!ClearCapsule(exit.position, players)) continue;
                 float distance = float.MaxValue;
                 foreach (var player in players)
-                    if (player.Police.Value && !TryWalkDistance(player.transform.position, exit.position, out distance))
-                        distance = Vector3.Distance(exit.position, player.transform.position);
+                {
+                    if (!player.Police.Value) continue;
+                    if (!TryWalkDistance(player.transform.position, exit.position, out float route))
+                        route = Vector3.Distance(exit.position, player.transform.position);
+                    distance = Mathf.Min(distance, route);
+                }
                 if (distance <= bestDistance) continue;
                 best = exit.position;
                 bestDistance = distance;
