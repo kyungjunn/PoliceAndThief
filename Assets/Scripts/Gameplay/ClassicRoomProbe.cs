@@ -24,7 +24,7 @@ namespace CatchMe
         RoundController round;
         bool host;
         int count;
-        string map, plan;
+        string map, plan, captureFolder;
         float started;
         readonly List<float> frames = new();
         static string Ids(IEnumerable<ChasePlayer> players) => string.Join("-", players.Select(p => p.OwnerClientId));
@@ -60,6 +60,8 @@ namespace CatchMe
             count = int.Parse(args[++i]);
             map = args[++i];
             plan = args[++i];
+            int capture = Array.IndexOf(args, "-roomCapture");
+            if (host && capture >= 0) captureFolder = args[capture + 1];
             Application.targetFrameRate = 60;
             QualitySettings.vSyncCount = 0;
             yield return new WaitForSecondsRealtime(.5f);
@@ -115,6 +117,14 @@ namespace CatchMe
             Application.Quit();
         }
 
+        IEnumerator Capture(string view)
+        {
+            yield return new WaitForSeconds(.4f);
+            string name = $"{view}-{Screen.width}x{Screen.height}-{count}.png";
+            ScreenCapture.CaptureScreenshot(System.IO.Path.Combine(captureFolder, name));
+            yield return new WaitForSeconds(.4f);
+        }
+
         void PrintResult(ChasePlayer[] roster)
         {
             float average = frames.Count > 0 ? frames.Average() : 0;
@@ -136,6 +146,7 @@ namespace CatchMe
             Require(round.Settings.Value.Equals(before) && round.LobbyRevision.Value == revision, "invalid settings");
             var panel = FindFirstObjectByType<RoomSettingsPanel>();
             Require(panel, "lobby");
+            if (captureFolder != null) yield return Capture("lobby");
             panel.Open();
             if (count == 8 && police == 3)
             {
@@ -144,9 +155,19 @@ namespace CatchMe
                 panel.plus.onClick.Invoke();
                 yield return null;
             }
+            if (captureFolder != null) yield return Capture("panel");
             panel.cancel.onClick.Invoke();
             Require(round.Settings.Value.Equals(before) && round.CanStart(0, round.Roster()), "cancel");
-            round.ApplyRoomSettingsRpc(map, police, revision);
+            if (before.MapId.ToString() != map || before.PoliceCount != police)
+            {
+                panel.Open();
+                panel.maps[map == "expanded_city" ? 0 : 1].onClick.Invoke();
+                for (int i = before.PoliceCount; i < police; i++) panel.plus.onClick.Invoke();
+                for (int i = before.PoliceCount; i > police; i--) panel.minus.onClick.Invoke();
+                Require(panel.apply.interactable, "apply button");
+                panel.apply.onClick.Invoke();
+                Require(!panel.IsOpen, "apply reply");
+            }
             Require(round.SelectedMapId == map && round.PoliceCount == police, "settings");
             if (!before.Equals(round.Settings.Value))
             {
@@ -155,6 +176,8 @@ namespace CatchMe
                 Require(round.State.Value == Phase.Waiting, "stale start");
             }
             yield return new WaitUntil(() => round.CanStart(0, round.Roster()));
+            round.StartGameRpc(round.LobbyRevision.Value - 1);
+            Require(round.State.Value == Phase.Waiting, "stale start when ready");
             round.ApplyRoomSettingsRpc(map, police, round.LobbyRevision.Value);
             Require(round.CanStart(0, round.Roster()), "duplicate");
             round.StartGameRpc(round.LobbyRevision.Value);
@@ -168,6 +191,7 @@ namespace CatchMe
                 roster.Select(p => p.OwnerClientId).Distinct().Count() == count, "assignment");
             Debug.Log($"[RoomQA] START {map} {count} {police} {Ids(officers)}");
             yield return new WaitUntil(() => round.State.Value == Phase.Playing);
+            if (captureFolder != null) yield return Capture("hud");
             var arena = FindFirstObjectByType<ClassicArena>();
             var centre = arena.jailIntake.position;
             for (int j = 0; j < officers.Length; j++)

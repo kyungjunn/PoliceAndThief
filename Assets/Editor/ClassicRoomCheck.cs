@@ -101,13 +101,15 @@ public static class ClassicRoomCheck
         var prisoners = new List<ChasePlayer>();
         try
         {
-            for (int i = 0; i < 7; i++)
+            for (int i = 0; i < 15; i++)
             {
-                Check(arena.TryPrisonerPosition(prisoners.ToArray(), null, out var spot), $"jail slot {i}");
+                if (!arena.TryPrisonerPosition(prisoners.ToArray(), null, out var spot)) break;
                 var prisoner = new GameObject("RoomCheck prisoner").AddComponent<ChasePlayer>();
                 prisoner.transform.position = spot;
                 prisoners.Add(prisoner);
             }
+            Check(prisoners.Count >= 7 && !arena.TryPrisonerPosition(prisoners.ToArray(), null, out _),
+                "jail capacity or occupied fallback");
         }
         finally
         {

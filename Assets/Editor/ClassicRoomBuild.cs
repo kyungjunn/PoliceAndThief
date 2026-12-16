@@ -9,6 +9,13 @@ public static class ClassicRoomBuild
         if (UnityEngine.Application.isBatchMode)
             UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/Bootstrap.unity");
         ClassicRoomCheck.Verify();
+        foreach (string name in new[] { "ExpandedCity_Test", "Classic_Blockout" })
+        {
+            var scene = UnityEditor.SceneManagement.EditorSceneManager.OpenScene("Assets/Scenes/" + name + ".unity",
+                UnityEditor.SceneManagement.OpenSceneMode.Additive);
+            try { ClassicRoomCheck.CheckArena(scene.GetRootGameObjects().Single().GetComponent<CatchMe.ClassicArena>()); }
+            finally { UnityEditor.SceneManagement.EditorSceneManager.CloseScene(scene, true); }
+        }
         ExpandedCityCheck.Verify();
         ClassicInteriorCheck.Verify();
         ClassicScaleCheck.CheckMap();

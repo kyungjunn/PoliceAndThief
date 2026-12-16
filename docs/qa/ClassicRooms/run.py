@@ -11,6 +11,7 @@ parser.add_argument('output', type=Path)
 parser.add_argument('rooms', nargs='*', default=['41', '81', '52', '83', '51', '612', '7123', '82'])
 parser.add_argument('--binary', type=Path, default=Path('/private/tmp/PatRoomQA/Classic.app/Contents/MacOS/ThiefTag'))
 parser.add_argument('--port', type=int, default=28465)
+parser.add_argument('--capture', type=int, choices=(1280, 1920))
 args = parser.parse_args()
 args.output.mkdir(parents=True, exist_ok=False)
 
@@ -25,7 +26,11 @@ def room(index, code):
         for seat in range(n):
             log = (folder / f'{seat}.log').resolve()
             logs.append(log)
-            cmd = [str(args.binary), '-batchmode', '-nographics', '-noaudio', '-logFile', str(log),
+            mode = ['-batchmode', '-nographics']
+            if seat == 0 and args.capture:
+                mode = ['-screen-fullscreen', '0', '-screen-width', str(args.capture), '-screen-height',
+                        str(args.capture * 9 // 16), '-roomCapture', str(folder.resolve())]
+            cmd = [str(args.binary), *mode, '-noaudio', '-logFile', str(log),
                    '-roomQA', str(args.port+index), str(seat), str(n), args.map, plan]
             processes.append(subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.STDOUT))
             if seat == 0:
