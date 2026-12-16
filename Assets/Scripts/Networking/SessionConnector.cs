@@ -9,17 +9,37 @@ namespace CatchMe
 {
     public class SessionConnector : MonoBehaviour
     {
-        const byte ProtocolVersion = 25;
+        const byte ProtocolVersion = 26;
         public NetworkManager manager;
         public RoundController round;
         public string Notice { get; private set; }
         readonly HashSet<ulong> seats = new();
+        readonly Dictionary<ulong, float> pending = new();
         bool leaving;
+
+        public bool FullyJoined(int count) => seats.Count == count && pending.Count == 0 && manager.PendingClients.Count == 0;
+
+        void Connected(ulong id) => pending.Remove(id);
+
+        void Update()
+        {
+            if (!manager.IsServer || pending.Count == 0) return;
+            foreach (var pair in pending)
+            {
+                if (Time.realtimeSinceStartup < pair.Value) continue;
+                pending.Remove(pair.Key);
+                seats.Remove(pair.Key);
+                if (manager.ConnectedClients.ContainsKey(pair.Key))
+                    manager.DisconnectClient(pair.Key, "입장 시간이 초과됐어요");
+                break;
+            }
+        }
 
         void Start()
         {
             Application.runInBackground = true;
             manager.ConnectionApprovalCallback = Approve;
+            manager.OnClientConnectedCallback += Connected;
             manager.OnClientDisconnectCallback += Disconnected;
             manager.OnClientStopped += Stopped;
         }
@@ -28,14 +48,16 @@ namespace CatchMe
         {
             string reason = "";
             if (request.Payload.Length != 1 || request.Payload[0] != ProtocolVersion) reason = "Incompatible game version.";
-            else if (round.State.Value != Phase.Waiting) reason = "Round in progress.";
-            else if (seats.Count >= round.config.capacity) reason = "Room is full.";
+            else if (round.State.Value != Phase.Waiting) reason = "경기가 진행 중이에요";
+            else if (seats.Count >= round.config.maxPlayers) reason = "방이 가득 찼어요";
             reply.Reason = reason;
             reply.Approved = reason.Length == 0;
             reply.CreatePlayerObject = reply.Approved;
             if (reply.Approved)
             {
                 seats.Add(request.ClientNetworkId);
+                if (request.ClientNetworkId != NetworkManager.ServerClientId)
+                    pending[request.ClientNetworkId] = Time.realtimeSinceStartup + manager.NetworkConfig.LoadSceneTimeOut;
                 reply.Position = RoundController.LobbyPosition(request.ClientNetworkId);
             }
         }
@@ -50,6 +72,8 @@ namespace CatchMe
             }
             leaving = false;
             seats.Clear();
+            pending.Clear();
+            if (host) seats.Add(NetworkManager.ServerClientId);
             manager.NetworkConfig.ConnectionData = new byte[] { ProtocolVersion };
             var transport = manager.GetComponent<UnityTransport>();
             transport.SetConnectionData(ip.ToString(), transport.ConnectionData.Port, "0.0.0.0");
@@ -65,6 +89,7 @@ namespace CatchMe
 
         void Disconnected(ulong id)
         {
+            pending.Remove(id);
             seats.Remove(id);
             if (!manager.IsServer && !string.IsNullOrEmpty(manager.DisconnectReason)) Notice = manager.DisconnectReason;
         }
@@ -73,7 +98,7 @@ namespace CatchMe
         {
             if (leaving || wasHost) Notice = "Room closed.";
             else if (!string.IsNullOrEmpty(manager.DisconnectReason)) Notice = manager.DisconnectReason;
-            else Notice = "Host disconnected or unreachable.";
+            else Notice = "호스트와 연결이 끊겼어요";
             Debug.Log($"[Classic] {(wasHost ? "Host" : "Client")} session stopped: {Notice}");
             var game = SceneManager.GetSceneByName(InGame.SceneName);
             if (game.isLoaded) SceneManager.UnloadSceneAsync(game);
@@ -95,6 +120,7 @@ namespace CatchMe
         void OnDestroy()
         {
             if (!manager) return;
+            manager.OnClientConnectedCallback -= Connected;
             manager.OnClientDisconnectCallback -= Disconnected;
             manager.OnClientStopped -= Stopped;
             manager.ConnectionApprovalCallback = null;

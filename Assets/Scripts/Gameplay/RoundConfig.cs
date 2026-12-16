@@ -9,7 +9,8 @@ namespace CatchMe
     public class RoundConfig : ScriptableObject
     {
         public MapData[] maps = System.Array.Empty<MapData>();
-        public int capacity = 4, preparationSeconds = 10, matchSeconds = 300;
+        public int minPlayers = ClassicRules.Minimum, maxPlayers = ClassicRules.Maximum;
+        public int preparationSeconds = 10, matchSeconds = 300;
         public float policeSpeed = 5.8f, thiefSpeed = 5.5f, sprintSpeed = 7.5f;
         [Header("Movement and footsteps")]
         [Range(.05f, 1)] public float stealthWalkMultiplier = .5f;

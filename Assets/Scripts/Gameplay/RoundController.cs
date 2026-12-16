@@ -65,7 +65,7 @@ namespace CatchMe
         {
             if (name != ArenaName && name != InGame.SceneName) return;
             loadComplete = true;
-            loadFailed |= timedOut.Count != 0 || complete.Count != config.capacity;
+            loadFailed |= timedOut.Count != 0 || !starters.SetEquals(complete);
         }
 
         void Disconnected(ulong id)
@@ -101,7 +101,7 @@ namespace CatchMe
                         break;
                     }
                     if (!loadComplete) break;
-                    if (loadFailed || players.Length != config.capacity) { ReturnToLobby(); break; }
+                    if (loadFailed || !starters.SetEquals(players.Select(p => p.OwnerClientId))) { ReturnToLobby(); break; }
                     if (!mapRequested)
                     {
                         loadComplete = false;
@@ -114,7 +114,7 @@ namespace CatchMe
                     Prepare(players, now);
                     break;
                 case Phase.Preparing:
-                    if (players.Length != config.capacity) { ReturnToLobby(); break; }
+                    if (!starters.SetEquals(players.Select(p => p.OwnerClientId))) { ReturnToLobby(); break; }
                     if (now >= Deadline.Value)
                     {
                         State.Value = Phase.Playing;
@@ -281,6 +281,8 @@ namespace CatchMe
         void FinishReturn()
         {
             unloading = unloadStarted = false;
+            starters.Clear();
+            RecheckRoom(true);
             ResolvedMapId.Value = default;
             State.Value = Phase.Waiting;
         }

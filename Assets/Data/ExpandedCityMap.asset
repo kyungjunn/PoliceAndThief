@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: ExpandedCityMap
   m_EditorClassIdentifier: Assembly-CSharp::CatchMe.MapData
   mapId: expanded_city
-  displayName: "\uD655\uC7A5 \uB3C4\uC2DC (Test)"
+  displayName: 대도시
   sceneName: ExpandedCity_Test
   thumbnail: {fileID: 0}
   minPlayers: 4

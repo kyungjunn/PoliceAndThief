@@ -45,14 +45,14 @@ namespace CatchMe
         {
             var round = session.round;
             var maps = round.config.maps;
-            int index = Array.FindIndex(maps, m => m && m.mapId == round.SelectedMapId.Value.ToString());
+            int index = Array.FindIndex(maps, m => m && m.mapId == round.SelectedMapId);
             for (int i = index + 1; i < maps.Length; i++)
-                if (maps[i] && maps[i].Supports(round.config.capacity))
+                if (maps[i] && round.ValidSelection(maps[i].mapId, round.Roster().Length))
                 {
-                    round.SelectMapRpc(maps[i].mapId);
+                    round.ApplyRoomSettingsRpc(maps[i].mapId, round.PoliceCount, round.LobbyRevision.Value);
                     return;
                 }
-            round.SelectMapRpc(RoundController.RandomMap);
+            round.ApplyRoomSettingsRpc(RoundController.RandomMap, round.PoliceCount, round.LobbyRevision.Value);
         }
         public void Costume(int index)
         {
@@ -82,7 +82,7 @@ namespace CatchMe
                 startButton.gameObject.SetActive(leader);
                 startButton.interactable = round.CanStart(p.OwnerClientId, roster);
                 mapButton.interactable = leader && waiting;
-                var mapId = waiting ? round.SelectedMapId.Value : round.ResolvedMapId.Value;
+                var mapId = waiting ? round.SelectedMapId : round.ResolvedMapId.Value.ToString();
                 mapLabel.text = "맵 · " + (round.Map(mapId.ToString())?.displayName ?? "랜덤");
                 int readyMembers = 0;
                 for (int i = 0; i < seats.Length; i++)
@@ -96,7 +96,7 @@ namespace CatchMe
                     seats[i].text = occupant ? $"플레이어 {occupant.OwnerClientId + 1}{(occupant == p ? " · 나" : "")}" : "빈 자리";
                     seatStates[i].text = !occupant ? "" : seatLeader ? "방장" : occupant.Ready.Value ? "준비 완료" : "대기";
                 }
-                heading.text = $"팀 대기실  {roster.Length}/{round.config.capacity}    준비  {readyMembers}/{Mathf.Max(0, roster.Length - 1)}";
+                heading.text = $"팀 대기실  {roster.Length}/{round.config.maxPlayers}    준비  {readyMembers}/{Mathf.Max(0, roster.Length - 1)}";
                 readyLabel.text = p.Ready.Value ? "준비 취소" : "준비하기";
                 var w = p.GetComponent<PlayerWardrobe>();
                 for (int i = 0; i < costumes.Length; i++)

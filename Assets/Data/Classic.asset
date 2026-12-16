@@ -15,7 +15,8 @@ MonoBehaviour:
   maps:
   - {fileID: 11400000, guid: d3ad50e202c854fbc8a8aab72adaf7c3, type: 2}
   - {fileID: 11400000, guid: 030a05399dcf4bcf9208bbaa8193e086, type: 2}
-  capacity: 4
+  minPlayers: 4
+  maxPlayers: 8
   preparationSeconds: 10
   matchSeconds: 300
   policeSpeed: 5.8

@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: CityMap
   m_EditorClassIdentifier: Assembly-CSharp::CatchMe.MapData
   mapId: city
-  displayName: "\uB3C4\uC2DC"
+  displayName: 소도시
   sceneName: Classic_Blockout
   thumbnail: {fileID: 0}
   minPlayers: 4
