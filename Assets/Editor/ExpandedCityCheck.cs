@@ -87,6 +87,21 @@ public static class ExpandedCityCheck
 
     static void CheckSightlines(ClassicArena arena)
     {
+        // Opening sightlines from the first four recorded patrols, after leaving spawn.
+        foreach (float x in new[] { -9.72f, -9.23f })
+        foreach (float officer in new[] { 2.09f, 2.30f })
+            Require(!ClassicArena.Visible(new Vector3(officer, 1.08f, 6.77f),
+                new Vector3(x, 1.08f, 27.4f)), "north approach exposed");
+
+        // Preserve a view into the two rear lanes from their respective junctions.
+        Require(ClassicArena.Visible(new Vector3(25, 1.08f, 26), new Vector3(30, 1.08f, 51)),
+            "garage west lane");
+        Require(ClassicArena.Visible(new Vector3(-35, 1.08f, -28), new Vector3(-51, 1.08f, -33)),
+            "diner west lane");
+        foreach (var keypad in arena.directRescuePoints)
+            Require(!ClassicArena.Visible(keypad.position + 4.5f * Vector3.forward, keypad.position),
+                "keypad exposed to north approach");
+
         int free = 0, west = 0, east = 0, both = 0, exposed = 0;
         var spawn = arena.policeSpawn.position + Vector3.up * 1.45f;
         for (float x = -59.875f; x < 60; x += .25f)
@@ -149,6 +164,16 @@ public static class ExpandedCityCheck
             for (int i = 0; i < corners.Length; i++)
                 Require(Walk(corners[i], corners[(i + 1) % 4]) < 110.1f, "ring road");
             var rules = AssetDatabase.LoadAssetAtPath<RoundConfig>("Assets/Data/Classic.asset");
+            foreach (var keypad in arena.directRescuePoints)
+            foreach (var side in new[] { Vector3.left, Vector3.right })
+            {
+                var feet = keypad.position - Vector3.up + side * .85f;
+                Walk(police, feet);
+                Require(!Physics.CheckCapsule(feet + Vector3.up * .5f, feet + Vector3.up * 1.5f,
+                        .35f, 1, QueryTriggerInteraction.Ignore) &&
+                    RescueTerminal.CheckApproach(keypad.position, feet, -side, rules.rescueRange)
+                        == RescueTerminal.Status.Holding, keypad.name + " side approach");
+            }
             foreach (var point in arena.thiefSpawns.Concat(arena.exits).Append(arena.fallbackExit))
                 Walk(police, point.position);
             foreach (var door in arena.GetComponentsInChildren<NetworkDoor>())
