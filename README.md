@@ -1,64 +1,88 @@
 # ThiefTag
 
-경찰 1명과 도둑 3명이 참여하는 Unity 멀티플레이 추격 게임입니다.
+**4~8명이 함께하는 3D 멀티플레이 추격 게임**입니다. 경찰은 도둑을 체포해 감옥까지 호송하고, 도둑은 도시의 지름길과 은신처를 활용해 추격을 피하며 수감된 동료를 구출합니다.
 
-## 실행
+| 8인 방 세팅 | 경기 화면 · 경찰 1명과 도둑 7명 |
+|---|---|
+| ![대도시와 경찰 3명을 선택한 방 세팅](docs/qa/ClassicRooms/screens/panel-1280x720-8.png) | ![도둑 7명의 상태를 보여 주는 경기 화면](docs/qa/ClassicRooms/screens/hud-1920x1080-8.png) |
 
-Unity 6000.3.10f1에서 프로젝트를 엽니다. 새로 복제했다면 MINIMO Starter Pack을 원본 GUID를 유지해 `Assets/Minimo`에 임포트하세요. 클래식 맵에서 사용하는 ZENRIN 도시·차량 모델과 텍스처는 [MIT 라이선스](docs/ZENRIN-LICENSE.txt)와 함께 저장소에 포함됩니다.
+## 실행과 접속
 
-`Assets/Scenes/Bootstrap.unity`에서 시작합니다. 한 명이 방을 만들고 나머지 세 명은 호스트 IPv4 주소로 참가합니다. 같은 컴퓨터에서는 `127.0.0.1`을 사용합니다. 에디터 4인 실행 시 Play Mode 시나리오에서 **Classic 4 Editor Players**를 선택합니다.
+1. Unity **6000.3.10f1**에서 프로젝트를 엽니다. 처음 복제했다면 아래 [외부 에셋](#외부-에셋)을 준비하세요.
+2. [Bootstrap](Assets/Scenes/Bootstrap.unity) 씬에서 플레이하고 한 명이 방을 만듭니다. 나머지 참가자는 호스트의 IPv4 주소를 입력합니다. 같은 컴퓨터에서는 `127.0.0.1`을 사용합니다.
+3. 방장이 **방 세팅**에서 맵과 경찰 수를 정합니다. 방장을 포함해 4명 이상 입장하고 방장 외 참가자가 모두 준비하면 방장이 경기를 시작할 수 있습니다.
 
-## 화면과 카메라
+참가자 전원이 같은 빌드를 사용하세요. 네트워크 호환 버전은 **26**이며 경기 도중에는 입장할 수 없습니다. 에디터에서 4인으로 실행하려면 Play Mode 시나리오에서 **Classic 4 Editor Players**를 선택합니다.
 
-`Bootstrap`은 네트워크 세션과 입력 이벤트를 유지합니다. 실제 시작 화면은 `Intro`이며, 에디터에서 이 씬을 직접 열어도 플레이할 수 있습니다. 방에 접속하면 `TeamLobby`가 열립니다. 방장이 경기를 시작하면 서버가 `InGame`을 Additive로 로드하고, 참가자 전원이 로드를 마치면 선택된 `MapData.sceneName`의 맵을 추가로 로드합니다. 네 피어가 맵 로드를 마친 뒤 준비 시간이 시작됩니다.
+## 클래식 방 세팅
 
-`InGame`은 경기 중 활성 씬이며 `MainCanvas`와 `Chase Camera`를 소유합니다. `Classic_Blockout`은 지형·구조물, 문·은신처, 경찰서·구출 장치, 스폰·석방 마커와 맵 설정을 소유합니다. 로비에서도 필요한 NGO 세션과 `RoundController`는 `Bootstrap`에 유지됩니다. 재경기 시 서버가 맵과 인게임 씬을 차례로 언로드합니다. 학교 등 같은 규칙의 맵을 추가하려면 맵 씬에 `ClassicArena`의 필수 경찰서·스폰·구출 참조를 설정하고 Build Settings 및 `RoundConfig.maps`에 새 `MapData`를 등록하세요.
+**소도시**와 **대도시** 모두 아래 11가지 팀 구성을 지원합니다. 일반 빌드는 두 맵 중 랜덤으로, 에디터와 개발 빌드는 대도시로 기본 설정됩니다.
 
-`Assets/Prefabs/UI/Canvases`의 `IntroCanvas`, `TeamLobbyCanvas`, `MainCanvas`를 Prefab Mode에서 열어 각 화면의 배치를 편집할 수 있습니다. 세 캔버스 모두 Screen Space – Overlay와 1920×1080 기준 해상도를 사용합니다. 인트로와 로비의 카메라는 고정되어 있고 경기의 독립된 `Chase Camera`가 로컬 플레이어를 따라갑니다.
+| 참가자 | 선택 가능한 경찰 수 | 경찰 대 도둑 |
+|---|---|---|
+| 4명 | 1명 | 1:3 |
+| 5명 | 1~2명 | 1:4, 2:3 |
+| 6명 | 1~2명 | 1:5, 2:4 |
+| 7명 | 1~3명 | 1:6, 2:5, 3:4 |
+| 8명 | 1~3명 | 1:7, 2:6, 3:5 |
 
-## 프리팹
+- 팀 로비는 [4명까지 한 줄](docs/qa/ClassicRooms/screens/lobby-1280x720-4.png)이고 [5명부터 아래에 네 칸](docs/qa/ClassicRooms/screens/lobby-1920x1080-5.png)이 추가됩니다. 인원이 4명으로 줄면 한 줄로 돌아갑니다.
+- 맵이나 경찰 수를 변경해 적용하면 준비가 해제됩니다. 취소하거나 같은 설정을 다시 적용하면 준비 상태가 유지됩니다. 퇴장으로 경찰 수가 상한을 넘으면 서버가 자동으로 조정합니다.
+- 방장은 경찰 수를 정하고 서버가 역할을 배정합니다. 경찰을 맡은 횟수가 적은 참가자를 우선하며, 동률이면 직전 경기에서 경찰을 맡지 않은 참가자를 우선합니다.
 
-- `UI/Canvases`에는 화면별 캔버스, `UI/Controls`에는 버튼과 주소 입력칸, `UI/Panels`에는 배경과 슬롯 등 공통 UI를 둡니다.
-- `Players`에는 `BasePlayer`와 경찰·도둑 Variant를 둡니다.
-- `Gameplay`에는 구출 장치와 감옥 창살, `Environment`에는 도로 표시와 공원 소품을 둡니다.
+## 경기 규칙과 조작
 
-## 클래식 도시 V3
+준비 **10초** 후 최대 **5분** 동안 추격합니다. 모든 도둑이 수감되거나 이탈하면 경찰이 승리합니다. 시간이 끝날 때 수감되지 않은 도둑이 한 명이라도 남아 있으면 도둑이 승리합니다. 호송 중인 도둑도 여기에 포함됩니다. 마지막 경찰이 이탈하면 경기는 무효가 됩니다.
 
-[맵 배치와 건물 평면도, 4인 실행 검증](docs/ClassicCityV3.md)에서 구역별 동선과 성능 측정을 확인할 수 있습니다. 북쪽 주택과 정비소에 창문을 추가한 빌드의 네트워크 호환 버전은 23입니다. 같은 버전으로 접속하세요.
+| 역할 | 입력 | 동작 |
+|---|---|---|
+| 공통 | WASD · Shift · Ctrl | 이동 · 스태미나를 쓰는 질주 · 무음 걷기 |
+| 공통 | E · 이동 + Space | 문과 창문 조작 · 열린 창문이나 표시된 장애물 넘기 |
+| 경찰 | 좌클릭 · E | 전방의 도둑 체포 · 감옥 앞 노란 원에서 한 명씩 수감 |
+| 도둑 | Q · T | 지상에서 3m 슬라이딩(재사용 12초) · 옷장이나 책상에 숨기 및 나오기 |
+| 도둑 | E 길게 · G | 외곽 장치 해킹 또는 동료 구출 · 수감 중 구조 요청 |
 
-[카페 1차 개선과 4인 재검증](docs/qa/CafePhase1/README.md)에서 동문 호송길과 새 차단봉 위치를 확인할 수 있습니다.
+### 체포와 호송
 
-준비 10초 후 **5분** 동안 추격합니다. 경찰이 도둑을 모두 수감하면 일찍 끝납니다. [카페 동선과 배치도](docs/ClassicCafeTraversal.md)에서 지름길 위치를 확인할 수 있습니다.
+체포를 시도하면 성공 여부와 관계없이 4초 뒤에 다시 시도할 수 있습니다. 여러 경찰이 같은 순간에 한 도둑을 노리면 가까운 경찰이 우선합니다. 각 경찰은 여러 도둑을 호송할 수 있으며, 호송 인원에 따른 감속과 집단 탈출 판정은 경찰별로 처리합니다. 경찰이 이탈하면 해당 경찰이 호송하던 도둑만 풀려납니다.
 
-- **E**로 카페 동·서쪽, 상점 동쪽, 주택과 정비소 서쪽의 청록색 창을 열고 닫습니다. 열린 창을 향해 이동하면서 **Space**로 넘습니다. 다른 사람이 통과하는 동안에는 닫을 수 없습니다.
-- 경찰과 도둑 모두 **이동 + Space**로 중앙 공원의 화단 두 곳과 경찰서 바깥 차단물 두 곳을 넘을 수 있습니다. 청록색 위쪽 화살표를 향해 뛰세요.
-- 도둑은 지상에서 **Q**로 3m를 슬라이딩합니다. 재사용 시간은 12초입니다. 카페 골목·테라스와 경찰서 양쪽 주차장의 노란 화살표 아래를 통과할 수 있습니다.
+### 협동 구출
 
-[2차 동선과 4인 경기 결과](docs/qa/ParkPhase2/README.md)에서 새 통로의 위치와 양방향 통과 검사를 확인할 수 있습니다.
+외곽 장치에서 E를 3초간 누르면 셔터가 열립니다. 완전히 열린 뒤 25초 안에 경찰서 측면 조작점에서 E를 2.5초간 누르면 가장 오래 수감된 동료 한 명이 풀려납니다. 두 단계를 서로 다른 도둑이 맡아도 됩니다. 석방 직후 3초간 이동 속도가 15% 증가하며 즉시 다시 체포될 수 있습니다.
 
-[동쪽 주차장과 경찰 밸런스 테스트](docs/qa/EastParking/README.md)에서 경로별 결과를 비교할 수 있습니다. 동쪽 주차장 출구에서는 서쪽 차단물을 넘거나, 화단 사이로 꺾거나, 택시 오른쪽을 따라 카페로 달릴 수 있습니다.
+### 은신과 교란
 
-경찰의 걷기 속도는 5.8m/s, 달리기 속도는 6.6m/s입니다. 체포를 시도하면 성공 여부와 관계없이 4초 뒤에 다시 시도할 수 있습니다. 도둑은 5.5m/s로 걷고 체력이 있을 때 7.5m/s로 달립니다.
+옷장 앞에서 E로 문을 열고 T로 숨은 뒤 E로 닫습니다. 경찰은 옷장을 열어 도둑이 보이면 체포할 수 있습니다. 소도시 서쪽 상점에서는 도둑이 E로 사이렌을 작동해 추적을 교란하고 경찰이 E로 끌 수 있습니다.
 
-경찰도 **Shift + 이동**으로 달릴 때 스태미나를 사용합니다. 최대 100에서 초당 25씩 소모하고, 마지막 달리기 후 1초가 지나면 초당 20씩 회복합니다. 호송 중에도 적용됩니다. 완전히 소진하면 체력 표시가 **회복 0/25**로 바뀝니다. 25까지 차면 다시 달릴 수 있습니다. [경찰 스태미나 검사와 4인 경기 비교](docs/qa/PoliceStamina/README.md)에서 결과를 확인할 수 있습니다.
+## 씬과 네트워크 구조
 
-[3차 북쪽 동선과 4인 경기](docs/qa/NorthPhase3/README.md)에서 주택 거실 옆 서창과 정비소 서창을 확인할 수 있습니다. 정비소에서 서창을 넘어 오른쪽으로 꺾으면 택시 북쪽으로 돌아 주택 옆길로 이어집니다.
+Unity Netcode for GameObjects **2.13.3**과 Unity Transport를 사용합니다. 호스트가 이동·체포·수감·구출과 승패를 판정합니다. 방장 권한을 위임해도 네트워크 호스트는 유지됩니다.
 
-청록색 문턱의 주택·상점·카페·정비소를 통과할 수 있습니다. 도둑은 서쪽 상점 안의 SIREN 앞에서 E로 3초 동안 소음을 내고, 경찰은 작동 중 E로 끌 수 있습니다. 재사용 간격은 25초입니다. Ctrl 무음 이동과 기존 구출 조작은 유지됩니다.
+- `Bootstrap`은 네트워크 세션과 `RoundController`를 유지합니다. `Intro`에서 방을 만들거나 참가하면 `TeamLobby`가 열립니다.
+- 서버는 경기 시작 명단을 확정하고 `InGame`과 선택한 맵을 차례로 추가 로드합니다. 각 씬의 로드 완료 명단을 시작 명단과 대조합니다. 로딩이나 준비 중 이탈하면 로비로 돌아갑니다.
+- `InGame`은 경기 화면과 추적 카메라를 관리합니다. [소도시](Assets/Scenes/Classic_Blockout.unity)와 [대도시](Assets/Scenes/ExpandedCity_Test.unity) 씬에는 지형, 상호작용 장치, 경찰서, 스폰 및 석방 지점이 있습니다.
+- 경기 종료 화면에서 팀과 개인의 체포·수감·구출 기록을 확인할 수 있습니다. 재경기 시 서버가 맵과 경기 씬을 차례로 내리고 로비에서 새 명단을 받습니다.
 
-`Classic_Blockout`은 남쪽 경찰서와 도시 공원으로 구성됩니다. 서쪽 산책길과 동쪽 카페 골목의 장치는 북쪽 순환로로 연결됩니다. 맵을 다른 체크아웃에서 열 때는 Elementary Dungeon Pack Lite, Mini World Studio City Starter Pack, Rozity Urban Props Pack의 원본 GUID를 유지해 임포트하세요.
+<details>
+<summary>프리팹과 맵 편집</summary>
 
-[PoliceStation.prefab](Assets/Prefabs/Gameplay/PoliceStation.prefab)에는 이중문, 수감 원, 좌우 구출 위치와 석방 위치가 들어 있습니다. 새 맵에서 경찰서를 회전하거나 옮길 때는 프리팹 루트를 배치하고 해당 인스턴스의 위치 마커를 `ClassicArena`에 연결하세요. 자유 도둑이 외곽 장치에서 E를 3초 유지하면 검은 셔터가 열립니다. 완전히 열린 뒤 25초 안에 경찰서 측면 조작점에서 E를 2.5초 유지하면 가장 오래 수감된 동료 한 명이 석방됩니다. 두 단계를 서로 다른 도둑이 맡을 수 있습니다.
+- [화면별 캔버스](Assets/Prefabs/UI/Canvases)의 IntroCanvas, TeamLobbyCanvas, MainCanvas는 1920×1080 기준 Screen Space Overlay를 사용합니다. 공통 버튼과 슬롯은 UI/Controls와 UI/Panels에서 편집합니다.
+- [플레이어 프리팹](Assets/Prefabs/Players)은 BasePlayer와 경찰·도둑 Variant로 구성됩니다. [클래식 설정](Assets/Data/Classic.asset)에서 기본 수치와 지원 맵을 관리합니다.
+- 새 맵은 ClassicArena에 스폰·경찰서·구출 참조를 연결하고 Build Settings와 RoundConfig.maps에 등록합니다. [경찰서](Assets/Prefabs/Gameplay/PoliceStation.prefab)를 옮기면 해당 인스턴스의 위치 마커를 연결하세요.
+- 충돌 구조를 바꾼 뒤에는 **Tools → ThiefTag → Bake classic release routes**로 석방 경로를 갱신하고 **Check classic map scale**로 주요 지점 사이의 보행 거리를 확인합니다.
 
-수감자는 유치장 안에서 WASD로 이동하고 G로 자유 상태 동료에게 구조 요청을 보낼 수 있습니다. 석방된 도둑은 3초간 이동속도가 15% 증가하며 즉시 재체포될 수 있습니다.
+</details>
 
-[V2.0 구현 순서와 검증 기록](docs/ClassicJailV2.md)에서 서버 판정과 4인 시나리오 결과를 확인할 수 있습니다. 맵 충돌 구조를 수정한 뒤에는 **Tools → ThiefTag → Bake classic release routes**로 석방 경로 데이터를 갱신하세요. **Tools → ThiefTag → Check classic map scale**에서 수감 원과 각 장치 사이, 좌우 구출 지점 사이의 보행거리를 확인할 수 있습니다.
+## 외부 에셋
 
-모든 건물의 출입문은 경찰과 도둑 모두 E로 조작합니다. 문을 바라보면 손잡이를 따로 조준할 필요 없이 반대편으로 열립니다. 문이 막혔다는 안내가 뜨면 문짝이 회전할 공간을 비워 주세요. 호송 중에도 건물 출입문을 사용할 수 있습니다.
+원본 GUID를 유지해 MINIMO Starter Pack은 `Assets/Minimo`, 카페 가구는 `Assets/LowPolyInteriorsFree`에 임포트하세요. 도시 환경에는 Elementary Dungeon Pack Lite, Mini World Studio City Starter Pack, Rozity Urban Props Pack을 사용합니다. ZENRIN 도시·차량 모델과 텍스처는 [MIT 라이선스](docs/ZENRIN-LICENSE.txt)와 함께 저장소에 포함됩니다.
 
-- **E**로 옷장의 양쪽 문을 함께 열고 닫습니다. 도둑은 옷장 안에서도 문만 조작할 수 있습니다. 경찰은 옷장을 열어 도둑이 보이면 좌클릭으로 체포합니다.
-- 도둑은 열린 옷장이나 책상 앞에서 **T**로 숨고, 다시 **T**로 나옵니다. 옷장에 들어가도 문은 열려 있으므로 숨은 뒤 **E**로 닫으세요. 닫힌 옷장에서 **T**를 누르면 문과 출구가 안전할 때 문을 열고 나옵니다.
+## 검증 기록
 
-카페 가구는 `Assets/LowPolyInteriorsFree`에 원본 GUID를 유지해 임포트하세요. 프로젝트 소유 프리팹과 원본 의존성, 검사 항목은 [카페 구현 및 검증 기록](docs/ClassicCityInteriorAndHiding.md#실제-구현-기록)에 정리했습니다.
+macOS에서 참가자별로 Unity 프로세스를 실행해 **두 맵의 22개 팀 조합**을 검증했습니다. 참가자 기록 **142건**에서 같은 경기의 맵·역할·승패·팀 통계가 모두 일치했습니다. 조합 검사는 위치와 입력을 제어한 기능 테스트입니다. 실제 이동 봇을 사용한 대도시 5인 경기와 경찰 역할 순환 결과는 별도로 기록했습니다.
 
-[게임 기획서](docs/GameDesign.md)
+- [4~8인 검증 결과·예외 처리·실행 화면·재현 방법](docs/qa/ClassicRooms/README.md)
+- [대도시 초기 배치](docs/ExpandedCity.md) · [시야와 구출 동선 조정 후 재경기](docs/qa/ExpandedMatches/retune/README.md)
+- [소도시 평면도](docs/ClassicCityV3.md) · [실내와 은신](docs/ClassicCityInteriorAndHiding.md) · [카페 지름길](docs/ClassicCafeTraversal.md) · [협동 구출](docs/ClassicJailV2.md)
+- [카페](docs/qa/CafePhase1/README.md) · [공원](docs/qa/ParkPhase2/README.md) · [동쪽 주차장](docs/qa/EastParking/README.md) · [북쪽 창문](docs/qa/NorthPhase3/README.md) · [경찰 스태미나](docs/qa/PoliceStamina/README.md)
+- [초기 게임 기획서](docs/GameDesign.md)
