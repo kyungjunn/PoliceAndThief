@@ -46,6 +46,8 @@ try:
         add(4)
         wait_for('FULL')
         add(1, 'full')
+        wait_for('REJOIN')
+        add(1)
     elif args.scenario == 'failures':
         add(4)
         wait_for('LATE')

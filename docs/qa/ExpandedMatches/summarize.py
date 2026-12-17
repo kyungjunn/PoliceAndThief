@@ -36,7 +36,63 @@ def performance(ms):
             round(p(.95),3),round(p(.99),3),round(1000/mean(values[-math.ceil(len(ms)*.01):]),2),
             sum(x>1000/60 for x in ms),sum(x>1000/30 for x in ms)]
 
+def classic_room(room):
+    # Protocol 26 records both teams explicitly. Keep the historical four-seat
+    # reports below for older captures whose police camera was always owner 0.
+    with (room/'h.csv').open() as stream:
+        start = next(csv.reader(stream))
+    players, police = map(int, start[14:16])
+    cops, thieves = (set(field.split('-')) for field in (start[2], start[16]))
+    assert 4 <= players <= 8 and 1 <= police and 2 * police < players, start
+    assert len(cops) == police and len(thieves) == players - police and not cops & thieves, start
+    owners, outcomes, durations = set(), set(), []
+    attempts = defaultdict(list)
+    for seat in ['h', *map(str, range(1, players))]:
+        with (room/(seat+'.csv')).open() as stream:
+            rows = list(csv.reader(stream))
+        first, end = rows[0], rows[-1]
+        assert first[:5] == start[:5] and first[6:] == start[6:] and end[0] == 'END', seat
+        assert not re.search(r'\w+Exception:|\[Netcode\].*(?:[Ee]rror|[Ff]ailed)|TIMEOUT',
+                             (room/(seat+'.log')).read_text(errors='replace')), seat
+        owners.add(first[5])
+        outcomes.add((end[2], *end[4:7]))
+        durations.append(float(end[3]))
+        if seat == 'h':
+            for row in rows:
+                if row[0] == 'ATTEMPT':
+                    assert row[5] in cops, row
+                    attempts[row[5]].append(float(row[3]))
+    assert owners == cops | thieves and len(outcomes) == 1, (owners, outcomes)
+    assert max(durations) - min(durations) < .5, durations
+    for times in attempts.values():
+        assert all(b - a >= float(start[12]) - .06 for a,b in zip(times,times[1:])), times
+    outcome, arrests, rescues, deposits = outcomes.pop()
+    assert outcome in ('TimeExpired', 'AllThievesCaughtOrLeft')
+    assert int(arrests) >= int(deposits) >= int(rescues)
+    if outcome == 'AllThievesCaughtOrLeft':
+        assert int(deposits) - int(rescues) == len(thieves)
+    with (room/'h.csv.frames').open() as stream:
+        intervals = [float(f['ms']) for f in csv.DictReader(stream)]
+    map_id = {'ExpandedCity_Test':'expanded_city', 'Classic_Blockout':'city'}[start[3]]
+    return [room.name, map_id, players, police, start[2], start[16], outcome, durations[0],
+            arrests, deposits, rescues, sum(map(len, attempts.values())),
+            round(mean(intervals), 3) if intervals else '']
+
+
+current, historical = [], []
 for folder in sys.argv[1:]:
+    with (Path(folder)/'h.csv').open() as stream:
+        header = next(csv.reader(stream))
+    if len(header) >= 17 and header[0] == 'START':
+        current.append(classic_room(Path(folder)))
+    else:
+        historical.append(folder)
+if current:
+    write('classic_rooms.csv', 'id map players police police_ids thief_ids outcome seconds arrests deposits rescues attempts mean_render_ms', current)
+    if not historical:
+        sys.exit(0)
+
+for folder in historical:
     room=Path(folder)
     name=room.name
     results=set(); ids=set(); durations=[]

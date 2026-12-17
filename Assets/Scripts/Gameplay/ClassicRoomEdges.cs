@@ -1,6 +1,7 @@
 #if CLASSIC_ROOM_QA
 using System.Collections;
 using System.Linq;
+using Unity.Netcode;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -36,6 +37,29 @@ namespace CatchMe
             yield return null;
         }
 
+        IEnumerator Reservations()
+        {
+            var manager = session.manager;
+            NetworkManager.ConnectionApprovalResponse Approve(ulong id, byte[] payload)
+            {
+                var response = new NetworkManager.ConnectionApprovalResponse();
+                manager.ConnectionApprovalCallback(new NetworkManager.ConnectionApprovalRequest {
+                    ClientNetworkId = id, Payload = payload
+                }, response);
+                return response;
+            }
+            Require(!Approve(90, new byte[] { 25 }).Approved && session.FullyJoined(4), "old protocol");
+            var timeout = manager.NetworkConfig.LoadSceneTimeOut;
+            manager.NetworkConfig.LoadSceneTimeOut = 0;
+            for (ulong id = 91; id <= 94; id++)
+                Require(Approve(id, manager.NetworkConfig.ConnectionData).Approved, "reservation");
+            manager.NetworkConfig.LoadSceneTimeOut = timeout;
+            Require(!Approve(95, manager.NetworkConfig.ConnectionData).Approved &&
+                !round.CanStart(0, round.Roster()), "overbook or start with pending seats");
+            yield return ReadyCount(4);
+            Debug.Log("[RoomQA] RESERVATIONS PASS");
+        }
+
         IEnumerator Edges()
         {
             yield return new WaitUntil(() => round.Roster().Count(p => p.Ready.Value) == 2);
@@ -49,6 +73,7 @@ namespace CatchMe
             Require(panel.IsOpen && !panel.plus.interactable && !panel.minus.interactable, "4 player controls");
             panel.Close();
             yield return ReadyCount(4);
+            yield return Reservations();
             yield return RunRound(1);
             Debug.Log("[RoomQA] JOIN 4");
             yield return ReadyCount(8);
@@ -69,6 +94,11 @@ namespace CatchMe
             round.ApplyRoomSettingsRpc(map, 1, rev);
             Require(round.PoliceCount == 2, "7 to 6");
             yield return ReadyCount(6);
+            Debug.Log("[RoomQA] REJOIN");
+            yield return ReadyCount(7);
+            Require(round.PoliceCount == 2, "no automatic increase");
+            yield return Remove(round.Roster().Last().OwnerClientId);
+            yield return ReadyCount(6);
             round.StartGameRpc(round.LobbyRevision.Value);
             yield return Remove(round.Roster().Last().OwnerClientId);
             yield return ReadyCount(5);
@@ -86,6 +116,13 @@ namespace CatchMe
             yield return ReadyCount(4);
             Require(round.PoliceCount == 1, "rematch cap");
             yield return RunRound(1);
+            yield return ReadyCount(4);
+            var successor = round.Roster().Last().OwnerClientId;
+            round.TransferLeaderRpc(successor, round.LobbyRevision.Value);
+            Require(round.RoomLeader.Value == successor, "handoff before departure");
+            yield return Remove(successor);
+            Require(round.RoomLeader.Value == 0 && !round.CanStart(0, round.Roster()) &&
+                round.PoliceCount == 1, "leader succession and minimum");
             Debug.Log("[RoomQA] CHURN PASS");
         }
 
