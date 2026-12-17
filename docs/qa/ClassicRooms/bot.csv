@@ -1,0 +1,2 @@
+id,map,players,police,police_ids,thief_ids,outcome,seconds,arrests,deposits,rescues,attempts,mean_render_ms
+E52,expanded_city,5,2,0-2,1-3-4,AllThievesCaughtOrLeft,98.001,4,4,1,4,
