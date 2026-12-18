@@ -239,11 +239,12 @@ namespace CatchMe
             var round = session.round;
             bool direct = round.Security.Value == GatePhase.Open;
             string action = direct ? "직접 구출" : "외곽 해킹";
+            var timing = round.RescueRules;
+            float duration = direct ? timing.rescueTime : timing.hackTime;
             arena.NearestPoint(local.transform.position, direct, out var point);
             float distance = Vector3.Distance(point.position, local.transform.position + Vector3.up);
             if (local.ActionEndsAt.Value > now)
             {
-                float duration = direct ? config.rescueTime : config.hackTime;
                 float progress = Mathf.Clamp01(1 - (float)(local.ActionEndsAt.Value - now) / duration);
                 return $"[ E ] {action} {progress:P0}";
             }
@@ -263,7 +264,7 @@ namespace CatchMe
                 RescueTerminal.Status.Busy => "팀원이 조작 중",
                 RescueTerminal.Status.CoolingDown => "잠금장치 재설정 중",
                 RescueTerminal.Status.TooLate => "개방 시간이 부족합니다",
-                _ => $"[ E ] 길게 눌러 {action}"
+                _ => $"[ E ] {duration:0.#}초 눌러 {action}"
             };
         }
     }

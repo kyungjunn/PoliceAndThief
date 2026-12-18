@@ -9,6 +9,23 @@ namespace CatchMe.Editor
         [MenuItem("Tools/ThiefTag/Check rescue input ordering")]
         public static void Verify()
         {
+            var config = AssetDatabase.LoadAssetAtPath<RoundConfig>("Assets/Data/Classic.asset");
+            var previous = config.RescueFor(1);
+            for (int police = 1; police <= ClassicRules.Limit(config.maxPlayers); police++)
+            {
+                var timing = config.RescueFor(police);
+                Check(timing.hackTime > 0 && timing.rescueTime > 0 && timing.openSeconds > timing.rescueTime &&
+                      timing.rescueCooldown >= config.grilleCycle, $"valid timing for {police} police");
+                Check(!timing.CanStartRescue(timing.rescueTime) &&
+                      timing.CanStartRescue(timing.rescueTime + 1.0 / 30), "last available tick");
+                if (police > 1)
+                    Check(timing.hackTime < previous.hackTime && timing.rescueTime < previous.rescueTime &&
+                          timing.openSeconds > previous.openSeconds && timing.rescueCooldown < previous.rescueCooldown,
+                          $"easier rescue with {police} police");
+                previous = timing;
+            }
+            Check(previous.Equals(config.threeOfficers) && config.RescueFor(1).Equals(config.oneOfficer),
+                  "switching rooms preserves timing");
             var input = new RescueHoldInput();
             Check(!input.Apply(1, 0, true, 10) && input.Holding, "first press");
             Check(!input.Apply(2, 0, true, 11), "uninterrupted hold");

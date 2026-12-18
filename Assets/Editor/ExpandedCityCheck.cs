@@ -186,15 +186,20 @@ public static class ExpandedCityCheck
                 var pos = t.position - Vector3.up;
                 float patrol = Walk(arena.jailIntake.position, pos);
                 float rescue = arena.directRescuePoints.Min(p => Walk(pos, p.position - Vector3.up));
-                float margin = rules.openSeconds - rescue / rules.thiefSpeed - rules.rescueTime;
-                Require(margin > 0 && patrol / rules.thiefSpeed is >= 7 and <= 12, t.name + " timing");
+                Require(patrol / rules.thiefSpeed is >= 7 and <= 12, t.name + " patrol timing");
+                for (int count = 1; count <= ClassicRules.Limit(rules.maxPlayers); count++)
+                {
+                    var timing = rules.RescueFor(count);
+                    float margin = timing.openSeconds - rescue / rules.thiefSpeed - timing.rescueTime;
+                    Require(margin > 0, $"{t.name} timing with {count} police");
+                    Debug.Log($"{t.name} ({count} police) patrol {patrol:F2}m, rescue {rescue:F2}m, margin {margin:F2}s");
+                }
                 foreach (var side in new[] { Vector3.forward, Vector3.back })
                 {
                     Walk(police, pos + side);
                     Require(RescueTerminal.CheckApproach(t.position, pos + side, -side, rules.rescueRange)
                         == RescueTerminal.Status.Holding, t.name + " approach");
                 }
-                Debug.Log($"{t.name} patrol {patrol:F2}m, rescue {rescue:F2}m, margin {margin:F2}s");
             }
         }
         finally

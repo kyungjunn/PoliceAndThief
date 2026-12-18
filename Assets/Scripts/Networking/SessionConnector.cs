@@ -9,7 +9,7 @@ namespace CatchMe
 {
     public class SessionConnector : MonoBehaviour
     {
-        const byte ProtocolVersion = 26;
+        const byte ProtocolVersion = 27;
         public NetworkManager manager;
         public RoundController round;
         public string Notice { get; private set; }

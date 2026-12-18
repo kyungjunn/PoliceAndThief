@@ -5,6 +5,22 @@ namespace CatchMe
     public enum Phase : byte { Waiting, Loading, Preparing, Playing, Finished }
     public enum Outcome : byte { None, AllThievesCaughtOrLeft, TimeExpired, PoliceLeft }
 
+    [System.Serializable]
+    public struct RescueTiming
+    {
+        [Min(.1f)] public float hackTime, rescueTime, openSeconds, rescueCooldown;
+
+        public RescueTiming(float hack, float rescue, float open, float cooldown)
+        {
+            hackTime = hack;
+            rescueTime = rescue;
+            openSeconds = open;
+            rescueCooldown = cooldown;
+        }
+
+        public bool CanStartRescue(double remaining) => remaining > rescueTime;
+    }
+
     [CreateAssetMenu(menuName = "ThiefTag/Classic rules")]
     public class RoundConfig : ScriptableObject
     {
@@ -36,7 +52,17 @@ namespace CatchMe
         public float interactionRange = 1.6f, interactionHalfAngle = 60, hideCooldown = 1.5f;
 
         public float jailIntakeRange = 2.25f;
-        public float rescueRange = 1.5f, hackTime = 3, gateTravel = .8f, openSeconds = 25, resetSeconds = 5;
-        public float rescueTime = 2.5f, rescueCooldown = 2, grilleCycle = 1.2f;
+        [Header("Rescue timing by police count (seconds)")]
+        public float rescueRange = 1.5f, gateTravel = .8f, resetSeconds = 5, grilleCycle = 1.2f;
+        public RescueTiming oneOfficer = new(3.5f, 3, 18, 4);
+        public RescueTiming twoOfficers = new(1.8f, 1.2f, 30, 1.5f);
+        public RescueTiming threeOfficers = new(1, .8f, 35, 1.2f);
+
+        public RescueTiming RescueFor(int policeCount) => policeCount switch
+        {
+            2 => twoOfficers,
+            3 => threeOfficers,
+            _ => oneOfficer
+        };
     }
 }

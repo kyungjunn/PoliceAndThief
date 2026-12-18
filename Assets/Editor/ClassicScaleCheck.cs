@@ -121,9 +121,13 @@ public static class ClassicScaleCheck
                     float shortest = float.PositiveInfinity;
                     foreach (var point in arena.directRescuePoints)
                         shortest = Mathf.Min(shortest, WalkDistance(terminal.position - Vector3.up, point.position - Vector3.up));
-                    float margin = rules.openSeconds - shortest / rules.thiefSpeed - rules.rescueTime;
-                    measurements.Add(FormattableString.Invariant($"{terminal.name} to direct rescue: {shortest:F2} m, {margin:F2} s spare including hold"));
-                    if (margin <= 0) throw new InvalidOperationException("Insufficient rescue time at " + terminal.name);
+                    for (int count = 1; count <= ClassicRules.Limit(rules.maxPlayers); count++)
+                    {
+                        var timing = rules.RescueFor(count);
+                        float margin = timing.openSeconds - shortest / rules.thiefSpeed - timing.rescueTime;
+                        measurements.Add(FormattableString.Invariant($"{terminal.name} to direct rescue ({count} police): {shortest:F2} m, {margin:F2} s spare including hold"));
+                        if (margin <= 0) throw new InvalidOperationException("Insufficient rescue time at " + terminal.name);
+                    }
                 }
                 float distance = WalkDistance(arena.directRescuePoints[0].position - Vector3.up,
                     arena.directRescuePoints[1].position - Vector3.up);

@@ -50,10 +50,21 @@ MonoBehaviour:
   escapeProbability: 0.005
   jailIntakeRange: 2.25
   rescueRange: 1.5
-  hackTime: 3
   gateTravel: 0.8
-  openSeconds: 25
   resetSeconds: 5
-  rescueTime: 2.5
-  rescueCooldown: 2
   grilleCycle: 1.2
+  oneOfficer:
+    hackTime: 3.5
+    rescueTime: 3
+    openSeconds: 18
+    rescueCooldown: 4
+  twoOfficers:
+    hackTime: 1.8
+    rescueTime: 1.2
+    openSeconds: 30
+    rescueCooldown: 1.5
+  threeOfficers:
+    hackTime: 1
+    rescueTime: 0.8
+    openSeconds: 35
+    rescueCooldown: 1.2

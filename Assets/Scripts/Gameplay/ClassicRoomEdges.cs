@@ -48,7 +48,7 @@ namespace CatchMe
                 }, response);
                 return response;
             }
-            Require(!Approve(90, new byte[] { 25 }).Approved && session.FullyJoined(4), "old protocol");
+            Require(!Approve(90, new byte[] { 26 }).Approved && session.FullyJoined(4), "old protocol");
             var timeout = manager.NetworkConfig.LoadSceneTimeOut;
             manager.NetworkConfig.LoadSceneTimeOut = 0;
             for (ulong id = 91; id <= 94; id++)
@@ -179,8 +179,10 @@ namespace CatchMe
             officers[0].ProbePress(ChasePlayer.Deposit);
             yield return new WaitForSeconds(.2f);
             Require(thieves[0].Captured.Value, "first prisoner");
+            var timing = round.RescueRules;
+            Require(timing.Equals(round.config.twoOfficers), "two-officer rescue timing");
             round.Security.Value = GatePhase.Open;
-            round.PhaseEndsAt.Value = round.NetworkManager.ServerTime.Time + 20;
+            round.PhaseEndsAt.Value = round.NetworkManager.ServerTime.Time + timing.openSeconds;
             for (int i = 0; i < 2; i++)
                 thieves[i+1].Relocate(arena.directRescuePoints[i].position - Vector3.up + Vector3.left * .85f);
             float until = Time.time + 3.3f;
@@ -191,6 +193,8 @@ namespace CatchMe
                 yield return null;
             }
             Require(round.TotalRescues.Value == 1 && !thieves[0].Captured.Value, "simultaneous rescue");
+            Require(System.Math.Abs(round.InnerReadyAt.Value - round.LastReleaseAt.Value - timing.rescueCooldown) < .001,
+                "shared rescue cooldown");
             for (int i = 0; i < 2; i++)
             {
                 thieves[i+3].Relocate(officers[i].transform.position + Vector3.forward * 1.2f);
@@ -200,6 +204,7 @@ namespace CatchMe
             Require(officers.All(p => p.IsCarrying), "two escorts");
             int gone = officers[0].IsOwner ? 1 : 0;
             yield return Remove(officers[gone].OwnerClientId);
+            Require(round.RescueRules.Equals(timing), "officer departure changed rescue timing");
             Require(!thieves[gone+3].Dragged.Value && thieves[4-gone].Dragged.Value &&
                 officers[1-gone].EscortedCount.Value == 1, "independent drop");
             if (!officers[1-gone].IsOwner)

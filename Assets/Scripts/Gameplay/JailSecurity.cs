@@ -14,6 +14,8 @@ namespace CatchMe
         public NetworkVariable<float> ClosingFrom = new(1);
         public NetworkVariable<bool> Rescuing = new();
         public NetworkVariable<double> LastDepositAt = new(-100);
+        // Room settings stay fixed until the lobby reopens, even if an officer leaves.
+        public RescueTiming RescueRules => config.RescueFor(PoliceCount);
         readonly RescueTerminal.Hold inner = new();
         RescueTerminal.Hold[] hacking = Array.Empty<RescueTerminal.Hold>();
 
@@ -95,6 +97,7 @@ namespace CatchMe
 
         void UpdateRescue(ChasePlayer[] players, double now)
         {
+            var timing = RescueRules;
             while (jail.Count > 0 && (!jail.Peek() || !jail.Peek().IsSpawned || !jail.Peek().Captured.Value)) jail.Dequeue();
             HasPrisoner.Value = jail.Count > 0;
             switch (Security.Value)
@@ -103,7 +106,7 @@ namespace CatchMe
                     for (int i = 0; i < hacking.Length; i++)
                     {
                         if (!HasPrisoner.Value) { hacking[i].Cancel(); continue; }
-                        AdvanceHold(hacking[i], arena.terminals, i, 1, players, now, config.hackTime, true);
+                        AdvanceHold(hacking[i], arena.terminals, i, 1, players, now, timing.hackTime, true);
                         if (!hacking[i].Complete(now)) continue;
                         foreach (var hold in hacking) hold.Cancel();
                         ChangeGate(GatePhase.Opening, now + config.gateTravel);
@@ -112,7 +115,7 @@ namespace CatchMe
                     break;
                 case GatePhase.Opening:
                     if (!HasPrisoner.Value) CloseGate(now);
-                    else if (now >= PhaseEndsAt.Value) ChangeGate(GatePhase.Open, now + config.openSeconds);
+                    else if (now >= PhaseEndsAt.Value) ChangeGate(GatePhase.Open, now + timing.openSeconds);
                     break;
                 case GatePhase.Open:
                     if (now >= PhaseEndsAt.Value || (!HasPrisoner.Value && now >= LastReleaseAt.Value + config.grilleCycle))
@@ -122,7 +125,7 @@ namespace CatchMe
                     }
                     if (!HasPrisoner.Value || now < InnerReadyAt.Value) break;
                     AdvanceHold(inner, arena.directRescuePoints, 0, arena.directRescuePoints.Length, players, now,
-                        config.rescueTime, PhaseEndsAt.Value - now > config.rescueTime);
+                        timing.rescueTime, timing.CanStartRescue(PhaseEndsAt.Value - now));
                     Rescuing.Value = inner.User;
                     if (inner.Complete(now))
                     {
@@ -134,7 +137,7 @@ namespace CatchMe
                         TotalRescues.Value++;
                         Debug.Log($"[Classic] round={RoundId.Value} release={freed.OwnerClientId} at={now:F2} wait={now-freed.JailedAt:F2}");
                         LastReleaseAt.Value = now;
-                        InnerReadyAt.Value = now + config.rescueCooldown;
+                        InnerReadyAt.Value = now + timing.rescueCooldown;
                         HasPrisoner.Value = jail.Count > 0;
                         inner.Cancel();
                         Rescuing.Value = false;
@@ -157,7 +160,7 @@ namespace CatchMe
                     status = Approach(p, point, now);
                     if (status == Status.Holding)
                     {
-                        if (direct && inner.User != p && PhaseEndsAt.Value - now <= config.rescueTime) status = Status.TooLate;
+                        if (direct && inner.User != p && !timing.CanStartRescue(PhaseEndsAt.Value - now)) status = Status.TooLate;
                         else if (direct && now < InnerReadyAt.Value || !direct && Security.Value != GatePhase.Locked) status = Status.CoolingDown;
                         else if ((direct ? inner : hacking[slot]).User is ChasePlayer other && other != p) status = Status.Busy;
                     }
