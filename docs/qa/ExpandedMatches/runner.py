@@ -1,11 +1,15 @@
-"""Supplemental paired trials only. Run after prepare.py, in the scratch build."""
+"""Run after prepare.py in the scratch build. Use --recovery-only for rescue trials."""
+import argparse
 from pathlib import Path
+parser = argparse.ArgumentParser(description=__doc__)
+parser.add_argument("--recovery-only", action="store_true")
+recovery_only = parser.parse_args().recovery_only
 assert not Path('.git').exists()
 p=Path('Assets/BalanceBot.cs')
 s=p.read_text()
 needle='    void Thief(float t)'
-assert s.count(needle)==1 and 'void Evade(' not in s
-s=s.replace(needle,'''    // The last free thief prioritizes survival. Track the last position actually
+assert s.count(needle)==1 and 'void Evade(' not in s and 'recoverUntil' not in s
+evade='''    // The last free thief prioritizes survival. Track the last position actually
     // seen, favor open escape lanes, then rotate to another part of the map.
     float threatUntil=-10, turnAt=-10;
     Vector3 flight;
@@ -44,16 +48,19 @@ s=s.replace(needle,'''    // The last free thief prioritizes survival. Track the
             Walk(goal);run=false;
         }
     }
-''' +needle)
+'''
 start='        if(r.HasPrisoner.Value && !danger'
 assert s.count(start)==1
 walk='        if(T<until && !interact)dir=memoryUnstick;'
 assert s.count(walk)==1
 s=s.replace('    Vector3 memoryUnstick;', '''    Vector3 memoryUnstick, anchor, recovery;
     float since=-100, recoverUntil=-100, lastWalk=-100;''')
-s=s.replace(walk,walk+'''
-        // Only for sustained attempts to walk within the same two metres.
-        if(T-lastWalk>.4f || D(Here,anchor)>2){anchor=Here;since=T;recoverUntil=-100;}
+# Circling the diner doorway can take a bot over 2 m from its anchor.
+# For rescue trials allow more room and let the detour run its full duration.
+reset = ('if(T-lastWalk>.4f || D(Here,anchor)>3){anchor=Here;since=T;}'
+         if recovery_only else
+         'if(T-lastWalk>.4f || D(Here,anchor)>2){anchor=Here;since=T;recoverUntil=-100;}')
+s=s.replace(walk,walk+'\n        '+reset+'''
         lastWalk=T;
         if(T-since>3.5f){
             since=T;
@@ -68,6 +75,9 @@ s=s.replace(walk,walk+'''
             if(best>1)recoverUntil=T+.85f;
         }
         if(T<recoverUntil){dir=recovery;face=recovery;interact=null;}''')
-p.write_text(s.replace(start,'        if(team.Count(Free)==1){Evade(t,gap);return;}\n'+start))
-b=Path('Assets/Editor/BalanceBuild.cs')
-b.write_text(b.read_text().replace('Game/Classic.app','Survival/Classic.app'))
+if not recovery_only:
+    s=s.replace(needle,evade+needle)
+    s=s.replace(start,'        if(team.Count(Free)==1){Evade(t,gap);return;}\n'+start)
+    b=Path('Assets/Editor/BalanceBuild.cs')
+    b.write_text(b.read_text().replace('Game/Classic.app','Survival/Classic.app'))
+p.write_text(s)

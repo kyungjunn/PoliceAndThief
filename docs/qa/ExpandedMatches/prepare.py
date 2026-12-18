@@ -8,6 +8,9 @@ def patch(name,old,new):
     s=p.read_text()
     assert s.count(old)==1
     p.write_text(s.replace(old,new))
+# Log the authoritative tick and deadline, including unsuccessful attempts.
+patch('Gameplay/RoundController.cs', 'officer.SkillReady.Value = now + ArrestCooldown;',
+      'officer.SkillReady.Value = now + ArrestCooldown;\n            Debug.Log(System.FormattableString.Invariant($"[Balance] arrest,{officer.OwnerClientId},{now:F6},{officer.SkillReady.Value:F6}"));')
 patch('Networking/SessionConnector.cs','transport.ConnectionData.Port, "0.0.0.0"','transport.ConnectionData.Port, "127.0.0.1"')
 patch('Player/ThirdPersonControls.cs','NetworkManager.NetworkTickSystem.Tick += SendInput;', 'controls.Disable();')
 patch('Player/ThirdPersonControls.cs','if (engaged != InRound)','if (BalanceBot.Automatic) { yaw = BalanceBot.Look; return; }\n            if (engaged != InRound)')
@@ -97,7 +100,7 @@ section('            // Keep the original', '            progress=0;', '''      
                 ?new[]{P(-33,10),P(-47,20),P(-12,40),P(37,34),P(47,-20),P(34,-1),P(0,-22),P(-35,-28)}
                 :new[]{P(-26,-5),P(-25,10),P(0,29),P(25,26),P(25,16),P(21,2),P(0,-12),P(-30,-18)};
 ''')
-section('            log.WriteLine($"START', '            active=true;', '''            log.WriteLine($"START,{round},{string.Join("-",team.Where(p=>p.Police.Value).Select(p=>p.OwnerClientId))},{arena.gameObject.scene.name},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.thiefSpeed},{r.config.sprintSpeed},{r.config.arrestCooldown},{Time.timeScale},{players},{police},{string.Join("-",team.Where(p=>!p.Police.Value).Select(p=>p.OwnerClientId))}");
+section('            log.WriteLine($"START', '            active=true;', '''            log.WriteLine($"START,{round},{string.Join("-",team.Where(p=>p.Police.Value).Select(p=>p.OwnerClientId))},{arena.gameObject.scene.name},{route},{me.OwnerClientId},{r.config.matchSeconds},{r.NetworkManager.NetworkConfig.TickRate},{r.config.policeSpeed},{r.config.policeSprintSpeed},{r.config.thiefSpeed},{r.config.sprintSpeed},{r.ArrestCooldown},{Time.timeScale},{players},{police},{string.Join("-",team.Where(p=>!p.Police.Value).Select(p=>p.OwnerClientId))},{r.RescueRules.hackTime},{r.RescueRules.rescueTime},{r.RescueRules.openSeconds},{r.RescueRules.rescueCooldown}");
 ''')
 bot=bot.replace('active=false;\n            yield return new WaitForSeconds(.15f);','active=false;\n            var duration=T;\n            FlushFrames(args[i+5]);\n            yield return new WaitForSeconds(.2f);').replace('{T-.15f:F2}','{duration:F3}')
 section('        var bits=market','        foreach(var p in team)', '''        var bits=doors.Count(d=>d.State.Value==NetworkDoor.DoorState.Open);
