@@ -232,9 +232,12 @@ namespace CatchMe
             actions.Clear();
         }
 
+        // Use the room setting for the entire match, including after a disconnect.
+        public float ArrestCooldown => config.ArrestCooldownFor(PoliceCount);
+
         void RequestArrest(ChasePlayer officer, ChasePlayer[] players, double now)
         {
-            officer.SkillReady.Value = now + config.arrestCooldown;
+            officer.SkillReady.Value = now + ArrestCooldown;
             float closest = float.PositiveInfinity;
             ChasePlayer target = null;
             foreach (var p in players)

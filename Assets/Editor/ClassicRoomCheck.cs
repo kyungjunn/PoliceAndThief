@@ -28,6 +28,9 @@ public static class ClassicRoomCheck
                     Check(ClassicRules.Valid(n, police, true) == (police == 1), "reserved police");
             }
         Check(valid == 11, "combination count");
+        var rules = AssetDatabase.LoadAssetAtPath<RoundConfig>("Assets/Data/Classic.asset");
+        Check(rules.ArrestCooldownFor(1) == 4 && rules.ArrestCooldownFor(2) == 6 &&
+              rules.ArrestCooldownFor(3) == 8, "arrest cooldown by police count");
         foreach (int width in new[] { 1280, 1920 }) CheckCanvas(width);
         Debug.Log("[RoomCheck] rules, lobby, modal and HUD passed");
     }

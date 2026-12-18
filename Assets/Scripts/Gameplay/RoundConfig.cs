@@ -37,7 +37,14 @@ namespace CatchMe
         public float PoliceSprintResume => Mathf.Min(staminaMax, staminaDrain);
         [Header("Thief slide")]
         [Min(.1f)] public float slideDistance = 3, slideSeconds = .35f, slideCooldown = 12;
-        public float arrestRange = 1.6f, arrestHalfAngle = 50, arrestCooldown = 4f;
+        [Header("Arrest")]
+        public float arrestRange = 1.6f, arrestHalfAngle = 50;
+        [Min(.1f)] public float arrestCooldown = 4f;
+        [Min(0)] public float extraOfficerCooldown = 2f;
+
+        public float ArrestCooldownFor(int policeCount) =>
+            arrestCooldown + extraOfficerCooldown * Mathf.Max(0, policeCount - 1);
+
         public float prisonerSpeed = 3, helpCooldown = 10, boostSeconds = 3, escapeMultiplier = 1.15f;
         [Header("Escort")]
         [Min(2)] public int escortPenaltyStartCount = 2, escapeRequiredCapturedCount = 2;

@@ -48,7 +48,7 @@ namespace CatchMe
                 }, response);
                 return response;
             }
-            Require(!Approve(90, new byte[] { 26 }).Approved && session.FullyJoined(4), "old protocol");
+            Require(!Approve(90, new byte[] { 27 }).Approved && session.FullyJoined(4), "old protocol");
             var timeout = manager.NetworkConfig.LoadSceneTimeOut;
             manager.NetworkConfig.LoadSceneTimeOut = 0;
             for (ulong id = 91; id <= 94; id++)
@@ -176,6 +176,8 @@ namespace CatchMe
             yield return new WaitForSeconds(.2f);
             Require(round.TotalArrests.Value == 1 && officers[0].IsCarrying && !officers[1].IsCarrying &&
                 officers.All(p => p.SkillReady.Value > round.NetworkManager.ServerTime.Time), "tie");
+            Require(round.ArrestCooldown == 6 && officers[0].SkillReady.Value == officers[1].SkillReady.Value,
+                "same cooldown on winning and losing a contested arrest");
             officers[0].ProbePress(ChasePlayer.Deposit);
             yield return new WaitForSeconds(.2f);
             Require(thieves[0].Captured.Value, "first prisoner");
@@ -205,6 +207,7 @@ namespace CatchMe
             int gone = officers[0].IsOwner ? 1 : 0;
             yield return Remove(officers[gone].OwnerClientId);
             Require(round.RescueRules.Equals(timing), "officer departure changed rescue timing");
+            Require(round.ArrestCooldown == 6, "officer departure changed arrest cooldown");
             Require(!thieves[gone+3].Dragged.Value && thieves[4-gone].Dragged.Value &&
                 officers[1-gone].EscortedCount.Value == 1, "independent drop");
             if (!officers[1-gone].IsOwner)

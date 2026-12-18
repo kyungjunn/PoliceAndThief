@@ -38,6 +38,7 @@ MonoBehaviour:
   arrestRange: 1.6
   arrestHalfAngle: 50
   arrestCooldown: 4
+  extraOfficerCooldown: 2
   prisonerSpeed: 3
   helpCooldown: 10
   boostSeconds: 3
