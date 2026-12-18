@@ -37,6 +37,12 @@ def wait_for(marker):
 
 try:
     add(1)
+    # A fresh macOS build may need more than two seconds to launch Unity.
+    deadline = time.monotonic() + 60
+    while not (args.output / '0.log').exists():
+        if peers[0].poll() is not None or time.monotonic() >= deadline:
+            raise RuntimeError('Host did not create its Unity log')
+        time.sleep(.1)
     time.sleep(2)
     if args.scenario == 'edges':
         add(2)
