@@ -1,0 +1,4 @@
+id,map,players,police,police_ids,thief_ids,outcome,seconds,arrests,deposits,rescues,attempts,route,first_arrest_s,jailed_at_end,gate_opens,rescue_starts,police_arrests,police_attempts,max_escort_s,max_sample_gap_s
+E810,expanded_city,8,1,2,0-1-3-4-5-6-7,TimeExpired,300.0,2,1,1,5,0,30.633,0,1,1,2,5,231.46,0.22
+C810,city,8,1,0,1-2-3-4-5-6-7,TimeExpired,300.016,21,21,18,21,0,4.6,3,8,34,21,21,9.6,0.22
+E520,expanded_city,5,2,1-4,0-2-3,TimeExpired,300.001,3,2,0,6,0,22.75,2,0,0,1-2,3-3,247.77,0.22
